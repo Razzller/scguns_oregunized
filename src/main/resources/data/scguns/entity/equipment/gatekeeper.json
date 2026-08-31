@@ -1,0 +1,22 @@
+{
+  "id": "scguns_oregunized:gatekeeper",
+  "equipment_chance": 1.0,
+  "items": [
+    {
+      "item": "scguns_oregunized:mauvite_sledgehammer",
+      "weight": 16.0,
+      "drop_chance": 0.1,
+      "min_durability": 0.3,
+      "max_durability": 0.8,
+      "slot": "mainhand"
+    },
+    {
+      "item": "scguns_oregunized:chimera",
+      "weight": 8.0,
+      "drop_chance": 0.05,
+      "min_durability": 0.2,
+      "max_durability": 0.6,
+      "slot": "mainhand"
+    }
+  ]
+}

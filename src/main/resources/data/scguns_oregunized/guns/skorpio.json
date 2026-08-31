@@ -1,0 +1,108 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 3.9,
+      "zOffset": -3.5,
+      "textureLocation": "muzzle_flash_1"
+    }
+  },
+  "general": {
+    "weaponType": "pistol",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:one_handed",
+    "rate": 8,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 10,
+    "meleeReach": 2.5,
+    "hotBarrelRate": 24,
+    "usesCustomMeleeAnimation": true,
+    "isRevolver": true,
+    "allowAmmoChange": true
+  },
+  "modules": {
+    "attachments": {
+      "scope": {
+        "size": 0.8,
+        "yOffset": 7.05,
+        "zOffset": 3.3
+      },
+      "barrel": {
+        "yOffset": 3.9,
+        "zOffset": -6.1
+      },
+      "stock": {
+        "scale": 0.0
+      }
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 7.1,
+      "zOffset": 0.75
+    }
+  },
+  "projectile": {
+    "projectileAmount": 8,
+    "alwaysSpread": true,
+    "recoilAngle": 10.0,
+    "recoilKick": 4.0,
+    "spread": 7.0,
+    "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.1,
+    "knockbackStrength": 0.5,
+    "damageFalloffStart": 6.0,
+    "damageFalloffEnd": 18.0,
+    "damageFalloffMinMultiplier": 0.35,
+    "advantage": "scguns:none",
+    "damage": 17.5,
+    "ejectsCasing": true,
+    "item": "scguns_oregunized:lead_slug",
+    "casingType": "scguns_oregunized:small_mauvite_casing",
+    "casingParticle": "scguns_oregunized:mauvite_casing",
+    "life": 40,
+    "size": 0.05,
+    "speed": 5.0,
+    "trailLengthMultiplier": 2.0,
+    "trailThickness": 0.5
+  },
+  "projectile_1": {
+    "projectileAmount": 5,
+    "alwaysSpread": true,
+    "recoilAngle": 10.0,
+    "recoilKick": 3.0,
+    "spread": 6.0,
+    "criticalChance": 0.1,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.1,
+    "knockbackStrength": 0.6,
+    "advantage": "scguns:none",
+    "damage": 18.0,
+    "damageFalloffStart": 9.0,
+    "damageFalloffEnd": 24.0,
+    "damageFalloffMinMultiplier": 0.35,
+    "ejectsCasing": true,
+    "item": "scguns:shatter_round",
+    "casingType": "scguns:medium_brass_casing",
+    "casingParticle": "scguns:shell",
+    "life": 40,
+    "size": 0.05,
+    "speed": 5.0,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 45,
+    "maxAmmo": 6,
+    "reloadItem": "scguns:compact_copper_round",
+    "reloadTimer": 50,
+    "reloadType": "scguns:manual"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.skorpio.fire",
+    "fire": "scguns_oregunized:item.skorpio.fire",
+    "reload": "scguns:item.gauss.reload",
+    "silencedFire": "scguns_oregunized:item.skorpio.silenced_fire"
+  }
+}

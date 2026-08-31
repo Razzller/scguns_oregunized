@@ -128,6 +128,54 @@
       }
     ]
   },
+  "item.mauvite_carbine.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/mauvite_carbine/fire"
+      }
+    ]
+  },
+  "item.atlatl.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/atlatl/fire"
+      }
+    ]
+  },
+  "item.atlatl.pre_fire": {
+    "subtitle": "subtitle.scguns.pre_fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/atlatl/fuse"
+      }
+    ]
+  },
+  "item.neodymath.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/neodymath/fire"
+      }
+    ]
+  },
+  "item.skorpio.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/skorpio/fire"
+      }
+    ]
+  },
+  "item.skorpio.silenced_fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/skorpio/silenced_fire"
+      }
+    ]
+  },
 
 
 
@@ -173,6 +221,20 @@
       }
     ]
   },
+  "entity.shredder.loop": {
+    "subtitle": "subtitle.scguns_oregunized.shredder_idle",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/shredder/loop_1"
+      },
+      {
+        "name": "scguns_oregunized:entity/shredder/loop_2"
+      },
+      {
+        "name": "scguns_oregunized:entity/shredder/loop_3"
+      }
+    ]
+  },
 
   "entity.tirone.idle": {
     "subtitle": "subtitle.scguns_oregunized.tirone_idle",
@@ -207,6 +269,62 @@
     "sounds": [
       {
         "name": "scguns_oregunized:entity/tirone/death1"
+      }
+    ]
+  },
+  "entity.gatekeeper.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_step_1"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_step_2"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_step_3"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_step_4"
+      }
+    ]
+  },
+  "entity.gatekeeper.hurt": {
+    "subtitle": "subtitle.scguns_oregunized.gatekeeper.hurt",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_hurt_1"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_hurt_2"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_hurt_3"
+      }
+    ]
+  },
+  "entity.gatekeeper.deflect": {
+    "subtitle": "subtitle.scguns_oregunized.gatekeeper.deflect",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_1"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_2"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_3"
+      },
+      {
+        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_4"
+      }
+    ]
+  },
+  "item.squeak.squeak": {
+    "subtitle": "subtitle.scguns_oregunized.gatekeeper.deflect",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/squeak/squeak"
       }
     ]
   }

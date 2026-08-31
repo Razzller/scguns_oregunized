@@ -49,6 +49,7 @@
     "recoilKick": 4.0,
     "spread": 7.5,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "playerKnockBack": true,
     "playerKnockBackStrength": 0.35,
     "knockbackStrength": 0.65,
@@ -71,7 +72,7 @@
     "emptyMagTimer": 50,
     "maxAmmo": 6,
     "reloadItem": "scguns_oregunized:incendiary_round",
-    "reloadTimer": 20,
+    "reloadTimer": 60,
     "reloadType": "scguns:manual"
   },
   "sounds": {

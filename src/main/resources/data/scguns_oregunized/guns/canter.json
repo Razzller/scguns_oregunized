@@ -34,7 +34,7 @@
     },
     "zoom": {
       "fovModifier": 0.6,
-      "yOffset": 6.8,
+      "yOffset": 6.85,
       "zOffset": 1.35
     }
   },
@@ -64,7 +64,7 @@
     "emptyMagTimer": 10,
     "maxAmmo": 10,
     "reloadItem": "scguns:gibbs_round",
-    "reloadTimer": 30,
+    "reloadTimer": 80,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {

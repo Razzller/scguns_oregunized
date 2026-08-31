@@ -65,7 +65,7 @@
     "emptyMagTimer": 10,
     "maxAmmo": 16,
     "reloadItem": "scguns:compact_advanced_round",
-    "reloadTimer": 30,
+    "reloadTimer": 40,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {

@@ -40,6 +40,7 @@
     "spread": 3.0,
     "energyUse": 25.0,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 22.0,
     "armorPen": 3.0,
@@ -64,7 +65,7 @@
     "maxAmmo": 8,
     "reloadAmount": 1,
     "reloadItem": "scguns:flechette",
-    "reloadTimer": 15,
+    "reloadTimer": 80,
     "reloadType": "scguns:manual"
   },
   "sounds": {

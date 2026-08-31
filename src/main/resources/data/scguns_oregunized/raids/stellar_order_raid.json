@@ -4,9 +4,9 @@
   "boss": {
     "entity_type": "scguns_oregunized:archon",
     "custom_name": "Archon Gabriel",
-    "fixed_health": 125.0,
+    "fixed_health": 60.0,
     "weapon": {
-      "item": "scguns_oregunized:canter",
+      "item": "scguns_oregunized:hermes",
       "drop_chance": 0.35
     },
     "armor": [],
@@ -14,7 +14,7 @@
       {
         "effect": "minecraft:glowing",
         "amplifier": 0,
-        "duration": -1,
+        "duration": 10,
         "ambient": true,
         "visible": false
       },
@@ -23,13 +23,6 @@
         "amplifier": 0,
         "duration": -1,
         "ambient": false,
-        "visible": false
-      },
-      {
-        "effect": "minecraft:speed",
-        "amplifier": 0,
-        "duration": -1,
-        "ambient": true,
         "visible": false
       }
     ],
@@ -65,12 +58,53 @@
         ],
         "ai_difficulty": 4,
         "ai_type": "TACTICAL"
+      },
+      {
+        "entity_type": "scguns_oregunized:manadel",
+        "weight": 3.0,
+        "health_multiplier": 1.0,
+        "weapons": [
+          "scguns_oregunized:canter",
+          "scguns_oregunized:avian"
+        ],
+        "armor": [],
+        "effects": [
+          {
+            "effect": "minecraft:regeneration",
+            "amplifier": 0,
+            "duration": -1,
+            "ambient": true,
+            "visible": false
+          }
+        ],
+        "ai_difficulty": 4,
+        "ai_type": "TACTICAL"
+      },
+      {
+        "entity_type": "scguns_oregunized:shredder",
+        "weight": 3.0,
+        "health_multiplier": 1.0,
+        "weapons": [],
+        "armor": [],
+        "effects": [],
+        "ai_difficulty": 4,
+        "ai_type": "TACTICAL"
+      },
+      {
+        "entity_type": "scguns_oregunized:bomber",
+        "weight": 2.0,
+        "health_multiplier": 1.0,
+        "weapons": [],
+        "armor": [],
+        "effects": [],
+        "ai_difficulty": 4,
+        "ai_type": "TACTICAL"
       }
     ],
-    "spawn_interval_ticks": 300,
-    "max_alive": 6,
+    "spawn_interval_ticks": 1000,
+    "max_alive": 9,
     "spawn_radius": 20,
-    "spawn_attempts_per_wave": 4
+    "spawn_attempts_per_wave": 9
   },
   "spawn_conditions": {
     "min_players_nearby": 1,

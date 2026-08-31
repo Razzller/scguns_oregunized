@@ -10,14 +10,18 @@
   "item.scguns_oregunized.mactricia": "Мактрисия",
   "item.scguns_oregunized.amperbreaker": "Ампертрон",
   "item.scguns_oregunized.jupiter-7": "Юпитер-7",
+  "item.scguns_oregunized.neodymath": "Неодимат",
 
   "item.scguns_oregunized.wolfhound": "Волкодав",
   "item.scguns_oregunized.warthog": "Бородавочник",
+  "item.scguns_oregunized.rival": "Соперник",
   "item.scguns_oregunized.tirone_smg": "Тирон ПП",
   "item.scguns_oregunized.tirone_conversion": "Тирон Преобразованный",
+  "item.scguns_oregunized.skorpio": "Скорпио",
   "item.scguns_oregunized.prospector": "Старатель",
   "item.scguns_oregunized.chimera": "Химера",
   "item.scguns_oregunized.apotheosis": "Апофеоз",
+  "item.scguns_oregunized.atlatl": "Атлатль",
   "item.scguns_oregunized.sabretusk": "Саблезуб",
   "item.scguns_oregunized.nemesis": "Немезиз",
   "item.scguns_oregunized.megatherium": "Мегатерий",
@@ -114,6 +118,7 @@
   "item.scguns_oregunized.archon_spawn_egg": "Яйцо призыва Архонта",
 
   "entity.scguns_oregunized.tirone": "Тирон",
+  "entity.scguns_oregunized.gatekeeper": "Часовой",
   "entity.scguns_oregunized.centurion": "Центурион",
   "entity.scguns_oregunized.arphilem": "Арфилем",
   "entity.scguns_oregunized.archon": "Архонт"

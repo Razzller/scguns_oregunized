@@ -19,6 +19,14 @@
       "slot": "mainhand"
     },
     {
+      "item": "scguns_oregunized:rival",
+      "weight": 8.0,
+      "drop_chance": 0.05,
+      "min_durability": 0.2,
+      "max_durability": 0.6,
+      "slot": "mainhand"
+    },
+    {
       "item": "scguns_oregunized:duster",
       "weight": 8.0,
       "drop_chance": 0.05,
@@ -44,7 +52,7 @@
     },
     {
       "item": "scguns_oregunized:prospector",
-      "weight": 6.0,
+      "weight": 5.0,
       "drop_chance": 0.05,
       "min_durability": 0.2,
       "max_durability": 0.6,

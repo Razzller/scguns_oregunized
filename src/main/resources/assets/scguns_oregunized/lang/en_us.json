@@ -5,19 +5,26 @@
   "item.scguns_oregunized.avantrima": "Avantrima",
   "item.scguns_oregunized.jackrabbit": "Jackrabbit",
   "item.scguns_oregunized.canter": "Canter",
+  "item.scguns_oregunized.avian": "Avian M27",
   "item.scguns_oregunized.haretrot": "Haretrot",
+  "item.scguns_oregunized.nanowatt": "Nanowatt",
   "item.scguns_oregunized.volter_sp": "Volter SP",
   "item.scguns_oregunized.mactricia": "Mactricia",
   "item.scguns_oregunized.amperbreaker": "Amperbreaker",
   "item.scguns_oregunized.jupiter-7": "Jupiter-7",
+  "item.scguns_oregunized.neodymath": "Neodymath",
 
   "item.scguns_oregunized.wolfhound": "Wolfhound",
   "item.scguns_oregunized.warthog": "Warthog",
+  "item.scguns_oregunized.rival": "Rival",
   "item.scguns_oregunized.tirone_smg": "Tirone SMG",
   "item.scguns_oregunized.tirone_conversion": "Tirone Conversion",
+  "item.scguns_oregunized.skorpio": "Skorpio",
   "item.scguns_oregunized.prospector": "Prospector",
   "item.scguns_oregunized.chimera": "Chimera",
   "item.scguns_oregunized.apotheosis": "Apotheosis",
+  "item.scguns_oregunized.firefly": "Firefly",
+  "item.scguns_oregunized.atlatl": "Atlatl",
   "item.scguns_oregunized.sabretusk": "Sabretusk",
   "item.scguns_oregunized.nemesis": "Nemesis",
   "item.scguns_oregunized.megatherium": "Megatherium",
@@ -37,10 +44,18 @@
   "item.scguns_oregunized.mauvite_sledgehammer": "Mauvite Sledgehammer",
     "item.sledgehammer.tooltip": "Landing critical hits applies Brain Damage",
   "item.scguns_oregunized.mauvite_bludgeon": "Mauvite Bludgeon",
+  "item.scguns_oregunized.sturdy_handle": "Sturdy Handle",
+  "item.scguns_oregunized.sturdy_handle.tooltip": "A high quality durable handle, often used as a shaft for gun-lances, a favored weapon of Centurions.",
+  "item.scguns_oregunized.found_in_structures": "Found in structures",
 
   "item.scguns_oregunized.lead_round": "Lead Round",
   "item.scguns_oregunized.lead_slug": "Lead Slug",
   "item.scguns_oregunized.incendiary_round": "Incendiary Round",
+  "item.scguns_oregunized.flare_round": "Flare Round",
+  "item.scguns_oregunized.neurotoxin_flask_round": "Neurotoxin Flask Round",
+  "item.scguns_oregunized.exposure_flask_round": "Exposure Flask Round",
+  "item.scguns_oregunized.shimmer_flask_round": "Shimmer Flask Round",
+
 
   "item.scguns_oregunized.union_blueprint": "Union Blueprint",
   "item.scguns_oregunized.union_flare": "Union Flare",
@@ -88,11 +103,14 @@
   "scguns.desc.mactricia": "Standard Issue of the Volter's Sector strike force, a subdivision organized by the brilliant engineer and commander Volter to simplify the management of the Order.",
   "scguns.desc.amperbreaker": "Production of this weapon was a pain to the Stellar Order, but that doesn't compare to the pain of those who had to suffer through the horrors of the soul harvesting.",
   "scguns.desc.jupiter-7": "Directed Redstone flux energy conducted through the amethyst crystal creates a powerful light beam capable of scorching the enemy flesh.",
+  "scguns.desc.neodymath": "This weapon frees the trapped energy from the core and propels it using internal magnetic coils, allowing for more efficient ammo conservation. An Asgharian engineer would call this weapon blasphemous",
 
   "scguns.desc.wolfhound": "Standard issue sidearm of the White Wolf Union's newly formed standing army. Helical magazine design was innovative, but inconvenient.",
   "scguns.desc.warthog": "Civilian use carbine with a stylish lever. Despite its outdated design, this weapon was still popular on the front lines.",
+  "scguns.desc.rival": "Classic side-by-side double rifle. An excellent choice for small game hunting",
   "scguns.desc.tirone_smg": "Adapted design of the first ever recoil-operated \"Machine Rifle\" produced by the FAC. Energy from the recoil automatically ejected spent casings and loaded new rounds.",
   "scguns.desc.tirone_conversion": "Tirone SMG conversion variant for close quarter combat. It trades long-range accuracy for immense firepower.",
+  "scguns.desc.skorpio": "WIP WIP WIP.",
   "scguns.desc.chimera": "Light machine gun constructed early in the war. Slow to maneuver, but is capable of delivering long bursts tearing through groups of Federal soldiers.",
   "scguns.desc.prospector": "Heavily armored Federal units created an urgent need for powerful yet portable weapons. This heavy duty battle rifle sacrifices controllability for greater lethality.",
   "scguns.desc.apotheosis": "Straight bolt design allowed for quick yet precise firing, making it ideal for maintaining continuous pressure on the enemy even on long ranges.",
@@ -100,13 +118,16 @@
   "scguns.desc.megatherium": "Heavy machine gun designed for firing from fortified positions. Production of Megatherium could be considered an unwise waste of resources.",
   "scguns.desc.duster": "Desperate pneumatic SMG cobbled from leftover resources. Its production signaled the war's nearing end.",
   "scguns.desc.trenchbroom": "Air powered pump-action shotgun for close-quarter trench warfare. Its sharp flechettes fired under high pressure, struck terror into the enemy.",
+  "scguns.desc.atlatl": "Trench mortar on a long grip for holding in the hand. Its wide barrel can be used to shove away approaching enemies, or even yourself.                                   PS: Not for throwing spears",
 
   "tooltip.lead_round.description": "Deals extra damage to targets with Brain Damage effect",
   "tooltip.incendiary_round.description": "Sets on fire and deals extra damage to targets with Brain Damage effect",
+  "tooltip.flare_round.description": "Marks and explodes on impact with burning targets",
 
   "attribute.scguns_oregunized.bullet_damage_reduction": "Bullet Resistance",
 
   "item.scguns_oregunized.super_poisonous_potato": "Super Poisonous Potato",
+  "message.lead_vent.too_many_active": "Too many active vents in the area, dust supply is depleted",
 
   "item.scguns_oregunized.tirone_spawn_egg": "Tirone Spawn Egg",
   "item.scguns_oregunized.centurion_spawn_egg": "Centurion Spawn Egg",
@@ -114,7 +135,9 @@
   "item.scguns_oregunized.archon_spawn_egg": "Archon Spawn Egg",
 
   "entity.scguns_oregunized.tirone": "Tirone",
+  "entity.scguns_oregunized.gatekeeper": "Gatekeeper",
   "entity.scguns_oregunized.centurion": "Centurion",
   "entity.scguns_oregunized.arphilem": "Arphilem",
+  "entity.scguns_oregunized.manadel": "Manadel",
   "entity.scguns_oregunized.archon": "Archon"
 }

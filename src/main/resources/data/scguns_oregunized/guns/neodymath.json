@@ -1,0 +1,84 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 5.0,
+      "zOffset": -13.0,
+      "textureLocation": "muzzle_flash_9"
+    }
+  },
+  "general": {
+    "weaponType": "lmg",
+    "fireMode": "scguns:automatic",
+    "gripType": "scguns:two_handed",
+    "baseGripType": "scguns:two_handed",
+    "rate": 2,
+    "speedModifier": 1.0,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 20,
+    "hotBarrelRate": 10
+  },
+  "modules": {
+    "attachments": {
+
+      "stock": {
+        "scale": 0.0
+      },
+      "underBarrel": {
+        "yOffset": 5.5,
+        "zOffset": -2.5
+      },
+      "magazine": {
+        "scale": 0.0
+      },
+      "scope": {
+        "size": 0.85,
+        "yOffset": 5.1,
+        "zOffset": 4.5
+      }
+
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 5.5,
+      "zOffset": 0.4
+    }
+  },
+  "projectile": {
+    "alwaysSpread": true,
+    "projectileAmount": 3,
+    "recoilAngle": 2.0,
+    "recoilKick": 2.0,
+    "spread": 2.0,
+    "criticalChance": 0.05,
+    "critDamageMultiplier": 1.1,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.1,
+    "advantage": "scguns:none",
+    "damage": 5.0,
+    "damageFalloffStart": 12.0,
+    "damageFalloffEnd": 32.0,
+    "damageFalloffMinMultiplier": 0.5,
+    "ejectsCasing": false,
+    "gravity": false,
+    "item": "scguns:energy_core",
+    "life": 25,
+    "size": 0.05,
+    "speed": 2.0,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 90,
+    "reloadTimer": 60,
+    "reloadByproduct": "scguns:depleted_energy_core",
+    "byproductChance": 0.5,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.makeshift_rifle.cock",
+    "enchantedFire": "scguns_oregunized:item.neodymath.fire",
+    "fire": "scguns_oregunized:item.neodymath.fire",
+    "reload": "scguns:item.gauss.reload"
+  }
+}

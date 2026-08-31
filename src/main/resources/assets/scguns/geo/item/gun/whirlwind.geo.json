@@ -13,7 +13,7 @@
 			"bones": [
 				{
 					"name": "gun_body2",
-					"pivot": [-0.475, -4.775, 2.5]
+					"pivot": [-0.475, -2.775, 6.5]
 				},
 				{
 					"name": "gun_body",
@@ -861,7 +861,7 @@
 				},
 				{
 					"name": "attachment_bone",
-					"parent": "gun_body",
+					"parent": "main",
 					"pivot": [-0.47688, -6.00375, 5.74059]
 				}
 			]

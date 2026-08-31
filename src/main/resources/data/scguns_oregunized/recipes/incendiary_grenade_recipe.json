@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "scguns_oregunized:mauvite_nugget"
+    },
+    "L": {
+      "item": "oreganized:lead_ingot"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+    "pattern": [
+    " LC",
+    " ML",
+    "M  "
+  ],
+  "result": {
+    "item": "scguns_oregunized:incendiary_grenade",
+    "count": 2
+  }
+}

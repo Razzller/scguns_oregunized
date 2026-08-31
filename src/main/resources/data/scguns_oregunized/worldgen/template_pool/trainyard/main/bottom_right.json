@@ -1,0 +1,19 @@
+{
+  "name": "scguns_oregunized:trainyard/main/bottom_right",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 10,
+      "element": {
+        "location": "scguns_oregunized:trainyard/main/bottom_right",
+        "processors": [
+          {
+            "processor_type": "scguns_oregunized:waterlogged_processor"
+          }
+        ],
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

@@ -16,9 +16,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.razetka.scguns_oregunized.attributes.ModAttributes;
 import net.razetka.scguns_oregunized.client.ClientHandler;
-import net.razetka.scguns_oregunized.common.entity.DummyProjectileEntity;
-import net.razetka.scguns_oregunized.common.entity.IncendiaryRoundProjectileEntity;
-import net.razetka.scguns_oregunized.common.entity.LeadRoundProjectileEntity;
+import net.razetka.scguns_oregunized.common.entity.*;
 import net.razetka.scguns_oregunized.events.ElectrumWeaponEventHandler;
 import net.razetka.scguns_oregunized.init.*;
 import org.slf4j.Logger;
@@ -60,11 +58,10 @@ public class ScGunsOregunized
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             ClientHandler.registerClientHandlers(modEventBus);
-            BlueprintScreen.registerLoreOnlyItem(new ResourceLocation(MOD_ID, "union_blueprint"), "sabretusk");
             BlueprintScreen.registerGunOrder(List.of(
                     "whirlwind", "hermes", "avantrima", "jackrabbit", "canter", "haretrot", "volter_sp", "mactricia", "amperbreaker", "jupiter-7",
 
-                    "wolfhound", "warthog", "tirone_smg", "tirone_conversion", "prospector", "chimera", "apotheosis", "nemesis", "megatherium", "duster", "trenchbroom", "sabretusk"
+                    "wolfhound",  "tirone_smg", "tirone_conversion", "warthog", "rival", "skorpio", "prospector", "chimera", "apotheosis", "nemesis", "megatherium", "duster", "trenchbroom", "atlatl", "sabretusk"
                     ));
         });
 
@@ -76,8 +73,16 @@ public class ScGunsOregunized
 
     private void commonSetup(final FMLCommonSetupEvent event)
     {
-        GunTierRegistry.register("stellar_order", 6, "stellar_order_gun_tier", 4);
-        GunTierRegistry.register("white_wolf", 4, "union_gun_tier", 3);
+        GunTierRegistry.register("white_wolf", 4, "union_gun_tier", 3)
+                .addPreviousTier("copper")
+                .addPreviousTier("frontier")
+                .addPreviousTier("antique");
+        GunTierRegistry.register("stellar_order", 6, "stellar_order_gun_tier", 4)
+                .addPreviousTier("iron")
+                .addPreviousTier("white_wolf")
+                .addPreviousTier("copper")
+                .addPreviousTier("frontier")
+                .addPreviousTier("antique");
 
         ProjectileManager.getInstance().registerFactory(OItems.LEAD_BOLT.get(), (worldIn, entity, weapon, item, modifiedGun) ->
                 new DummyProjectileEntity(ModEntities.DUMMY_PROJECTILE.get(), worldIn, entity, weapon, item, modifiedGun));
@@ -93,19 +98,12 @@ public class ScGunsOregunized
 
         ProjectileManager.getInstance().registerFactory(ModItems.INCENDIARY_ROUND.get(), (worldIn, entity, weapon, item, modifiedGun) ->
                 new IncendiaryRoundProjectileEntity(ModEntities.INCENDIARY_ROUND_PROJECTILE.get(), worldIn, entity, weapon, item, modifiedGun));
-    }
 
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event)
-    {
+        ProjectileManager.getInstance().registerFactory(ModItems.FLARE_ROUND.get(), (worldIn, entity, weapon, item, modifiedGun) ->
+                new FlareRoundProjectileEntity(ModEntities.FLARE_ROUND_PROJECTILE.get(), worldIn, entity, weapon, item, modifiedGun));
 
-    }
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event)
-    {
-
+        ProjectileManager.getInstance().registerFactory(ModItems.NEODYMATH_ROUND.get(), (worldIn, entity, weapon, item, modifiedGun) ->
+                new RedstoneProjectileEntity(ModEntities.REDSTONE_PROJECTILE.get(), worldIn, entity, weapon, item, modifiedGun));
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent

@@ -44,6 +44,7 @@
     "recoilKick": 1.5,
     "spread": 0.75,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 9,
     "armorPen": 3.0,
@@ -64,13 +65,13 @@
     "emptyMagTimer": 50,
     "maxAmmo": 7,
     "reloadItem": "scguns_oregunized:lead_round",
-    "reloadTimer": 22,
+    "reloadTimer": 40,
     "reloadType": "scguns:manual"
   },
   "sounds": {
     "cock": "scguns:item.pistol.cock",
     "enchantedFire": "scguns:item.cowboy.fire",
-    "fire": "scguns:item.cowboy.fire",
+    "fire": "scguns_oregunized:item.mauvite_carbine.fire",
     "silencedFire": "scguns:item.bruiser.silenced_fire",
     "reload": "scguns:item.gauss.reload",
     "flyby": "scguns:bullet.flyby1"

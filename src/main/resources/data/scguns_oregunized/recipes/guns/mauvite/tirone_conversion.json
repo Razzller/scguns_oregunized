@@ -28,6 +28,9 @@
     },
     "gun_top_barrel_1": {
       "item": "scguns_oregunized:mauvite_ingot"
+    },
+    "gun_magazine": {
+      "item": "scguns:gun_magazine"
     }
   }
 }

@@ -51,6 +51,7 @@
     "recoilKick": 1.3,
     "spread": 1.5,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "playerKnockBack": true,
     "playerKnockBackStrength": 0.1,
     "advantage": "scguns:none",

@@ -108,7 +108,7 @@ public class LeadRoundProjectileEntity extends ProjectileEntity {
             for (int i = 0; i < count; ++i) {
                 ((ServerLevel)level).sendParticles(ModParticleTypes.LEAD_HIT_PARTICLE.get(),
                         entity.getRandomX(0.75), entity.getRandomY(), entity.getRandomZ(0.75),
-                        3, 0, 0, 0,0);
+                        1, 0, 0, 0,0);
             }
         }
     }

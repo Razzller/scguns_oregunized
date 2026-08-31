@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.Items;
 import top.ribs.scguns.item.GunItem;
 
 public class TironeModel<T extends TironeEntity> extends HierarchicalModel<T> implements ArmedModel {
@@ -118,21 +119,40 @@ public class TironeModel<T extends TironeEntity> extends HierarchicalModel<T> im
 		this.right_arm.xRot += armSwing;
 		this.left_arm.xRot -= armSwing;
 
+
 		float clampedYaw = Mth.clamp(netHeadYaw, -60.0F, 60.0F);
 		float clampedPitch = Mth.clamp(headPitch, -25.0F, 25.0F);
-		this.head.yRot += clampedYaw * ((float)Math.PI / 180F);
-		this.head.xRot += clampedPitch * ((float)Math.PI / 180F) * 0.5F;
+		if (entity.isReloading()) {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot = 0.610865238f;
+		}
+		else {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot += clampedPitch * ((float) Math.PI / 180F) * 0.5F;
+		}
+
 
 		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem;
 
-		if (holdingGun) {
-			this.right_arm.xRot = -1.5708F;
-			this.right_arm.yRot = 0.0F;
-			this.right_arm.zRot = 0.0F;
+		if (holdingGun && entity.isAggressive()) {
+			if (entity.isReloading()) {
+				this.right_arm.xRot = -1.2708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
 
-			this.left_arm.xRot = -1.3F;
-			this.left_arm.yRot = 0.6F;
-			this.left_arm.zRot = 0.3F;
+				this.left_arm.xRot = -1.1F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+			else {
+				this.right_arm.xRot = -1.5708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
+
+				this.left_arm.xRot = -1.3F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
 		}
 	}
 

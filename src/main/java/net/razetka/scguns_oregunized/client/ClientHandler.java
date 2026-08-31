@@ -23,8 +23,9 @@ public class ClientHandler {
     public static void setup() {
         registerModelOverrides();
     }
+
     private static void registerModelOverrides() {
-        ModelOverrides.register(ModItems.WHIRLWIND.get(), new WhirlwindModel());
+        ModelOverrides.register(ModItems.WHIRLWIND.get(), new   WhirlwindModel());
         ModelOverrides.register(ModItems.HERMES.get(), new HermesModel());
         ModelOverrides.register(ModItems.AVANTRIMA.get(), new AvantrimaModel());
         ModelOverrides.register(ModItems.JACKRABBIT.get(), new JackrabbitModel());

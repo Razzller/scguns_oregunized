@@ -6,6 +6,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.razetka.scguns_oregunized.client.ModModelLayers;
@@ -27,10 +29,24 @@ public class ArchonRenderer extends MobRenderer<ArchonEntity, ArchonModel<Archon
     }
 
     @Override
-    public void render(ArchonEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
+    public void render(ArchonEntity archon, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
         pPoseStack.pushPose();
         pPoseStack.scale(1.0625F, 1.0625F, 1.0625F);
-        super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
+        super.render(archon, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
         pPoseStack.popPose();
+
+        if (archon.getIllusionTicks() > 0) {
+            Vec3[] avec3 = archon.getIllusionOffsets(pPartialTicks);
+            float f = this.getBob(archon, pPartialTicks);
+
+            for(int i = 0; i < avec3.length; ++i) {
+                pPoseStack.pushPose();
+                pPoseStack.translate(avec3[i].x + (double) Mth.cos((float)i + f * 0.5F) * 0.025D, avec3[i].y + (double)Mth.cos((float)i + f * 0.75F) * 0.0125D, avec3[i].z + (double)Mth.cos((float)i + f * 0.7F) * 0.025D);
+                super.render(archon, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
+                pPoseStack.popPose();
+            }
+        } else {
+            super.render(archon, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
+        }
     }
 }

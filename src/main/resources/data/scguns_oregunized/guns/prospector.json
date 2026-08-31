@@ -10,7 +10,6 @@
   "general": {
     "weaponType": "rifle",
     "fireMode": "scguns:automatic",
-
     "gripType": "scguns:two_handed",
     "baseGripType": "scguns:two_handed",
     "rate": 6,
@@ -48,9 +47,10 @@
   },
   "projectile": {
     "recoilAngle": 6.0,
-    "recoilKick": 2.5,
+    "recoilKick": 1.5,
     "spread": 3.0,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 10.0,
     "armorPen": 3.0,
@@ -60,7 +60,7 @@
     "ejectsCasing": true,
     "gravity": false,
     "item": "scguns_oregunized:lead_slug",
-    "casingType": "scguns_oregunized:small_mauvite_casing",
+    "casingType": "scguns_oregunized:medium_mauvite_casing",
     "casingParticle": "scguns_oregunized:mauvite_casing",
     "life": 50,
     "size": 0.05,
@@ -70,7 +70,7 @@
   "reloads": {
     "emptyMagTimer": 10,
     "maxAmmo": 18,
-    "reloadTimer": 70,
+    "reloadTimer": 60,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {

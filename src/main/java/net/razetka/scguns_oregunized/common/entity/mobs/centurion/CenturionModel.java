@@ -126,13 +126,22 @@ public class CenturionModel<T extends CenturionEntity> extends HierarchicalModel
 		this.head.xRot += clampedPitch * ((float)Math.PI / 180F) * 0.5F;
 
 		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem;
-
-		if (holdingGun) {
+		boolean holdingSabretusk = entity.getMainHandItem().getItem() == ModItems.SABRETUSK.get();
+		if (holdingGun && !holdingSabretusk) {
 			this.right_arm.xRot = -1.5708F;
 			this.right_arm.yRot = 0.0F;
 			this.right_arm.zRot = 0.0F;
 
 			this.left_arm.xRot = -1.3F;
+			this.left_arm.yRot = 0.6F;
+			this.left_arm.zRot = 0.3F;
+		}
+		if (holdingSabretusk) {
+			this.right_arm.xRot = -0.508F;
+			this.right_arm.yRot = 0.0F;
+			this.right_arm.zRot = 0.0F;
+
+			this.left_arm.xRot = -0.6F;
 			this.left_arm.yRot = 0.6F;
 			this.left_arm.zRot = 0.3F;
 		}

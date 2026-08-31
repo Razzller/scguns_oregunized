@@ -36,18 +36,13 @@ public class ElectrumWeaponEventHandler {
     private static void attemptAddEffect(Player player) {
         ItemStack mainHandItem = player.getMainHandItem();
         ItemStack offHandItem = player.getOffhandItem();
-        MobEffectInstance effect = player.getEffect(MobEffects.MOVEMENT_SPEED);
 
         boolean isHoldingSpecialItem = isElectrumWeapon(mainHandItem) || isElectrumWeapon(offHandItem);
 
         if (isHoldingSpecialItem) {
-            if (isWearingFullSet(player) && isCorrectArmor(player)) {
-                player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, 1, false, false));
-            }
-            else {
-                player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, 0, false, false));
-            } //
-              // Is there a better way to do this? There is. Am I going to fix this? Nah
+            int amplifier = (isWearingFullSet(player) && isCorrectArmor(player)) ? 1 : 0;
+
+            player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, amplifier, false, false));
         }
     }
 

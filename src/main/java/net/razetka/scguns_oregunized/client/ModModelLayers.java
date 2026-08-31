@@ -10,8 +10,22 @@ public class ModModelLayers {
             new ResourceLocation(MOD_ID, "argonaut_layer"), "main");
     public static final ModelLayerLocation CENTURION_LAYER = new ModelLayerLocation(
             new ResourceLocation(MOD_ID, "centurion_layer"), "main");
+    public static final ModelLayerLocation INCINERATOR_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "incinerator_layer"), "main");
+    public static final ModelLayerLocation GATEKEEPER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "gatekeeper_layer"), "main");
+    public static final ModelLayerLocation BRAZEN_BULL_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "brazen_bull_layer"), "main");
     public static final ModelLayerLocation ARPHILEM_LAYER = new ModelLayerLocation(
             new ResourceLocation(MOD_ID, "arphilem_layer"), "main");
+    public static final ModelLayerLocation SHREDDER_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "shredder_layer"), "main");
+    public static final ModelLayerLocation HIJACKED_SHREDDER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "hijacked_shredder_layer"), "main");
+    public static final ModelLayerLocation BOMBER_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "bomber_layer"), "main");
+    public static final ModelLayerLocation MANADEL_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "manadel_layer"), "main");
     public static final ModelLayerLocation ARCHON_LAYER = new ModelLayerLocation(
             new ResourceLocation(MOD_ID, "archon_layer"), "main");
 }

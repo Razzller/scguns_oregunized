@@ -1,0 +1,157 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 5.0,
+      "zOffset": -12.0,
+      "textureLocation": "muzzle_flash_1"
+    }
+  },
+  "general": {
+    "weaponType": "sniper",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:two_handed",
+    "baseGripType": "scguns:two_handed",
+    "rate": 12,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 20,
+    "meleeReach": 3.5,
+    "hotBarrelRate": 22,
+    "allowAmmoChange": true
+  },
+  "modules": {
+    "attachments": {
+      "barrel": {
+        "yOffset": 4.75,
+        "zOffset": -12.25
+      },
+      "scope": {
+        "size": 0.7,
+        "yOffset": 6.0,
+        "zOffset": 4.5
+      },
+      "stock": {
+        "scale": 0.0
+      },
+      "underBarrel": {
+        "yOffset": 5.5,
+        "zOffset": -2.5
+      }
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 6.2,
+      "zOffset": 2.0
+    }
+  },
+  "projectile": {
+    "alwaysSpread": false,
+    "recoilAngle": 6.5,
+    "recoilKick": 1.0,
+    "spread": 1.0,
+    "advantage": "scguns:none",
+    "damageFalloffStart": 35.0,
+    "damageFalloffEnd": 90.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "damage": 8.0,
+    "ejectsCasing": true,
+    "gravity": false,
+    "item": "scguns_oregunized:neurotoxin_flask_round",
+    "casingType": "scguns_oregunized:large_silver_casing",
+    "casingParticle": "scguns_oregunized:silver_casing",
+    "life": 50,
+    "size": 0.05,
+    "speed": 8.0,
+    "trailLengthMultiplier": 2.0,
+    "impactEffect": "scguns:sulfur_poisoning",
+    "impactEffectDuration": 1200,
+    "impactEffectChance": 1.0,
+    "impactEffectAmplifier": 0
+  },
+  "projectile_1": {
+    "alwaysSpread": false,
+    "recoilAngle": 6.5,
+    "recoilKick": 1.0,
+    "spread": 1.0,
+    "advantage": "scguns:none",
+    "damageFalloffStart": 35.0,
+    "damageFalloffEnd": 90.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "damage": 8.0,
+    "ejectsCasing": true,
+    "gravity": false,
+    "item": "scguns_oregunized:exposure_flask_round",
+    "casingType": "scguns_oregunized:large_silver_casing",
+    "casingParticle": "scguns_oregunized:silver_casing",
+    "life": 50,
+    "size": 0.05,
+    "speed": 8.0,
+    "trailLengthMultiplier": 2.0,
+    "impactEffect": "scguns_oregunized:exposure",
+    "impactEffectDuration": 1200,
+    "impactEffectChance": 1.0,
+    "impactEffectAmplifier": 0
+  },
+  "projectile_2": {
+    "alwaysSpread": false,
+    "recoilAngle": 6.5,
+    "recoilKick": 1.0,
+    "spread": 1.0,
+    "advantage": "scguns:none",
+    "damageFalloffStart": 35.0,
+    "damageFalloffEnd": 90.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "damage": 8.0,
+    "ejectsCasing": true,
+    "gravity": false,
+    "item": "scguns_oregunized:shimmer_flask_round",
+    "casingType": "scguns_oregunized:large_silver_casing",
+    "casingParticle": "scguns_oregunized:silver_casing",
+    "life": 50,
+    "size": 0.05,
+    "speed": 8.0,
+    "trailLengthMultiplier": 2.0,
+    "impactEffect": "minecraft:glowing",
+    "impactEffectDuration": 1200,
+    "impactEffectChance": 1.0,
+    "impactEffectAmplifier": 0
+  },
+  "projectile_3": {
+    "alwaysSpread": false,
+    "recoilAngle": 6.5,
+    "recoilKick": 1.0,
+    "spread": 1.0,
+    "advantage": "scguns:none",
+    "damageFalloffStart": 35.0,
+    "damageFalloffEnd": 90.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "damage": 8.0,
+    "ejectsCasing": true,
+    "gravity": false,
+    "item": "scguns_oregunized:vulnerability_flask_round",
+    "casingType": "scguns_oregunized:large_silver_casing",
+    "casingParticle": "scguns_oregunized:silver_casing",
+    "life": 50,
+    "size": 0.05,
+    "speed": 8.0,
+    "trailLengthMultiplier": 2.0,
+    "impactEffect": "scguns_oregunized:vulnerability",
+    "impactEffectDuration": 1200,
+    "impactEffectChance": 1.0,
+    "impactEffectAmplifier": 0
+  },
+  "reloads": {
+    "emptyMagTimer": 5,
+    "maxAmmo": 1,
+    "reloadTimer": 40,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.makeshift_rifle.cock",
+    "enchantedFire": "scguns:item.new_rifle.fire_2",
+    "fire": "scguns:item.new_rifle.fire_2",
+    "reload": "scguns:item.gauss.reload",
+    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "flyby": "scguns:bullet.flyby1"
+  }
+}

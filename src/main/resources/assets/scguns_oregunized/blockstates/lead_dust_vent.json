@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "vent_type=base": { "model": "scguns_oregunized:block/lead_vent" },
+    "vent_type=middle": { "model": "scguns_oregunized:block/lead_vent_middle" },
+    "vent_type=top": { "model": "scguns_oregunized:block/lead_vent_top" }
+  }
+}

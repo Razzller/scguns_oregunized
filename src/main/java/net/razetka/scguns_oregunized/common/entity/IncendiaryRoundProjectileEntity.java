@@ -83,7 +83,6 @@ public class IncendiaryRoundProjectileEntity extends ProjectileEntity {
             if (entity instanceof Player player && this.random.nextFloat() < SHIELD_IGNITE_CHANCE) {
                 ItemStack shield = player.getUseItem();
                 if (shield.getItem() instanceof ShieldItem) {
-                    player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.AIR));
                     player.level().addFreshEntity(new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), shield));
                     player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 }

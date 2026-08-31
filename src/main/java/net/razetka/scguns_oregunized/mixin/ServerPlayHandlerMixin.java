@@ -5,14 +5,23 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import galena.oreganized.content.entity.LeadBoltEntity;
 import galena.oreganized.index.OEntityTypes;
 import galena.oreganized.index.OItems;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.razetka.scguns_oregunized.common.entity.IncendiaryRoundProjectileEntity;
+import net.razetka.scguns_oregunized.common.entity.RedstoneProjectileEntity;
+import net.razetka.scguns_oregunized.init.ModEntities;
+import net.razetka.scguns_oregunized.init.ModItems;
 import org.spongepowered.asm.mixin.Mixin;
 import top.ribs.scguns.common.Gun;
+import top.ribs.scguns.common.ProjectileManager;
 import top.ribs.scguns.common.network.ServerPlayHandler;
+import top.ribs.scguns.entity.projectile.ProjectileEntity;
+import top.ribs.scguns.interfaces.IProjectileFactory;
 import top.ribs.scguns.item.GunItem;
 import net.minecraft.world.entity.projectile.Arrow;
 
@@ -48,15 +57,36 @@ public abstract class ServerPlayHandlerMixin {
             arrow.yRotO = arrow.getYRot();
             arrow.xRotO = arrow.getXRot();
 
-            arrow.setBaseDamage(modifiedGun.getProjectile().getDamage() * 0.1);
+            //arrow.setBaseDamage(modifiedGun.getProjectile().getDamage() * 0.1);  Base damage value is hard coded
 
             arrow.pickup = Arrow.Pickup.ALLOWED;
 
             world.addFreshEntity(arrow);
+
+
+        } else if (heldItem.is(ModItems.NEODYMATH.get())) {
+            CompoundTag tag = heldItem.getOrCreateTag();
+            int currentAmmo = tag.getInt("AmmoCount");
+
+            int volley = modifiedGun.getProjectile().getProjectileAmount();
+
+            for (int i = 0; i < volley; ++i) {
+                if (!player.isCreative() && !tag.getBoolean("IgnoreAmmo")) {
+                    tag.putInt("AmmoCount", Math.max(0, currentAmmo - (volley - 1)));
+                }
+                IProjectileFactory factory = ProjectileManager.getInstance().getFactory(ForgeRegistries.ITEMS.getKey(ModItems.NEODYMATH_ROUND.get()));
+                ProjectileEntity projectile = factory.create(world, player, heldItem, item, modifiedGun);
+                projectile.setWeapon(heldItem);
+                float currentDamage = modifiedGun.getProjectile().getDamage();
+                projectile.setAdditionalDamage(currentDamage * volley - currentDamage);
+                world.addFreshEntity(projectile);
+                projectile.tick();
+            }
         }
         else {
             original.call(world, player, heldItem, item, modifiedGun);
         }
     }
 }
+
 
