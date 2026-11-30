@@ -28,7 +28,7 @@
     },
     {
       "item": "scguns_oregunized:sabretusk",
-      "weight": 6.0,
+      "weight": 12.0,
       "drop_chance": 0.1,
       "min_durability": 0.2,
       "max_durability": 0.6,

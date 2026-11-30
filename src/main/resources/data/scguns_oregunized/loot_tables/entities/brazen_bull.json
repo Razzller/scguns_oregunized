@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [],
+          "name": "scguns_oregunized:medal_of_honor"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "scguns_oregunized:entities/brazen_bull"
+}

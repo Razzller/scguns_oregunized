@@ -42,7 +42,7 @@
     "recoilKick": 1.5,
     "alwaysSpread": true,
     "spread": 2.0,
-    "criticalChance": 0.05,
+    "criticalChance": 0.1,
     "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 10.0,

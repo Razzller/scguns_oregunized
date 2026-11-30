@@ -1,5 +1,6 @@
 package net.razetka.scguns_oregunized.init;
 
+import galena.oreganized.index.OTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -11,7 +12,13 @@ import java.util.function.Supplier;
 
 public enum ModArmorMaterials implements ArmorMaterial {
     MAUVITE("potin", 26, new int[]{2, 7, 6, 2}, 5,
-            SoundEvents.ARMOR_EQUIP_IRON, 0f, 0.1f, () -> Ingredient.of(ModItems.MAUVITE_INGOT.get()));
+            SoundEvents.ARMOR_EQUIP_IRON, 0f, 0.1f, () -> Ingredient.of(ModItems.MAUVITE_INGOT.get())),
+
+    LEAD_MASK("mauvite_mask", 26, new int[]{1, 0, 0, 0}, 5,
+    SoundEvents.ARMOR_EQUIP_IRON, 0f, 0.2f, () -> Ingredient.of(ModItems.MAUVITE_INGOT.get())),
+
+    ELECTRUM_MASK("electrum_mask", 33, new int[]{2, 0, 0, 0}, 20,
+            SoundEvents.ARMOR_EQUIP_CHAIN, 0f, 0.0f, () -> Ingredient.of(OTags.Items.INGOTS_ELECTRUM));
 
     private final String name;
     private final int durabilityMultiplier;

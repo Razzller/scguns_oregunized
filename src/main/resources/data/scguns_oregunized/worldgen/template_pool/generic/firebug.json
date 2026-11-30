@@ -1,0 +1,15 @@
+{
+  "name": "scguns_oregunized:generic/firebug",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "location": "scguns_oregunized:generic/spawners/firebug",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

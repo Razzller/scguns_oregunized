@@ -19,17 +19,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractOrderEntity;
-import net.razetka.scguns_oregunized.common.entity.mobs.zGoals.NewGunAttackGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.ai.NewGunAttackGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.ai.NewMeleeAttackGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.ai.PanicWhenBlinded;
 import net.razetka.scguns_oregunized.init.ModSounds;
+import net.razetka.scguns_oregunized.init.ModTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.ribs.scguns.config.EntityEquipmentConfig;
 import top.ribs.scguns.entity.ai.AIType;
-import top.ribs.scguns.entity.monster.AdjudicatorEntity;
-import top.ribs.scguns.entity.monster.SubjugatorEntity;
 import top.ribs.scguns.item.GunItem;
 
+import static net.razetka.scguns_oregunized.init.ModTags.Entities.STELLAR_ORDER_HOSTILE_TO;
+
 public class ArphilemEntity extends AbstractOrderEntity {
+    private final AIType aiType;
+
     private static final EntityDataAccessor<Boolean> ATTACKING =
             SynchedEntityData.defineId(ArphilemEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ATTACK_TIMEOUT =
@@ -37,6 +42,11 @@ public class ArphilemEntity extends AbstractOrderEntity {
 
     public ArphilemEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
+
+        // Random AI type; 50% Tactical, 25% Smart, 25% Reckless
+        if (this.getRandom().nextFloat() > 0.5f) aiType = AIType.TACTICAL;
+        else if (this.getRandom().nextFloat() > 0.25f) aiType = AIType.SMART;
+        else aiType = AIType.RECKLESS;
     }
 
 
@@ -48,10 +58,8 @@ public class ArphilemEntity extends AbstractOrderEntity {
                 .add(Attributes.ARMOR_TOUGHNESS, 6f)
                 .add(Attributes.ATTACK_DAMAGE, 4F)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0F)
-                .add(Attributes.FOLLOW_RANGE, 24D);
+                .add(Attributes.FOLLOW_RANGE, 48D);
     }
-
-
 
     @Override
     public void handleEntityEvent(byte pId) {
@@ -83,30 +91,24 @@ public class ArphilemEntity extends AbstractOrderEntity {
 
         ItemStack mainHandItem = this.getMainHandItem();
         if (mainHandItem.getItem() instanceof GunItem) {
-            this.goalSelector.addGoal(2, new NewGunAttackGoal<>(this, this.getMainHandItem(), 1.0F, AIType.DEFAULT, 3, 1.0f, 1.0f));
+            this.goalSelector.addGoal(2, new NewGunAttackGoal<>(this, this.getMainHandItem(), 1.0F, aiType, 3, 1.0f, 1.0f));
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false,
+                    player -> !((Player) player).isCreative() && !player.isSpectator()));
         }
         else {
-            this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false) {
-            });
+            this.goalSelector.addGoal(2, new NewMeleeAttackGoal(this, 1.0D, false));
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
+                    player -> !((Player) player).isCreative() && !player.isSpectator()));
+
         }
+        this.goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+        this.goalSelector.addGoal(1, new PanicWhenBlinded(this, 1.2f));
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0F));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
-            @Override
-            public boolean canUse() {
-                if (this.mob.getLastHurtByMob() != null &&
-                        this.mob.getLastHurtByMob() instanceof ArphilemEntity) {
-                    return false;
-                }
-                return super.canUse();
-            }
-        });
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
-                player -> !((Player) player).isCreative() && !player.isSpectator()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SubjugatorEntity.class , true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AdjudicatorEntity.class, true));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class , true, (entity) -> entity.getType().is(STELLAR_ORDER_HOSTILE_TO)));
     }
 
 

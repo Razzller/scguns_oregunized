@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 5.0,
-      "zOffset": -13.0,
+      "zOffset": -7.0,
       "textureLocation": "muzzle_flash_9"
     }
   },
@@ -12,25 +12,14 @@
     "fireMode": "scguns:automatic",
     "gripType": "scguns:two_handed",
     "baseGripType": "scguns:two_handed",
-    "rate": 2,
+    "rate": 1,
     "speedModifier": 1.0,
     "meleeDamage": 2.5,
     "meleeCooldownTicks": 20,
-    "hotBarrelRate": 10
+    "hotBarrelRate": 2
   },
   "modules": {
     "attachments": {
-
-      "stock": {
-        "scale": 0.0
-      },
-      "underBarrel": {
-        "yOffset": 5.5,
-        "zOffset": -2.5
-      },
-      "magazine": {
-        "scale": 0.0
-      },
       "scope": {
         "size": 0.85,
         "yOffset": 5.1,
@@ -46,14 +35,13 @@
   },
   "projectile": {
     "alwaysSpread": true,
-    "projectileAmount": 3,
-    "recoilAngle": 2.0,
+    "recoilAngle": 1.5,
     "recoilKick": 2.0,
     "spread": 2.0,
     "criticalChance": 0.05,
     "critDamageMultiplier": 1.1,
     "playerKnockBack": true,
-    "playerKnockBackStrength": 0.1,
+    "playerKnockBackStrength": 0.03,
     "advantage": "scguns:none",
     "damage": 5.0,
     "damageFalloffStart": 12.0,
@@ -62,10 +50,10 @@
     "ejectsCasing": false,
     "gravity": false,
     "item": "scguns:energy_core",
-    "life": 25,
+    "life": 50,
     "size": 0.05,
-    "speed": 2.0,
-    "trailLengthMultiplier": 2.0
+    "speed": 1.75,
+    "trailLengthMultiplier": 0.4
   },
   "reloads": {
     "emptyMagTimer": 10,

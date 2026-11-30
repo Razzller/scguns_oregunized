@@ -12,7 +12,7 @@ public class ModTiers {
 
         @Override
         public float getSpeed() {
-            return 10.0F;
+            return 7.0F;
         }
 
         @Override

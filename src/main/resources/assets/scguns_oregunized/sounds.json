@@ -1,5 +1,4 @@
 {
-
   "item.amperbreaker.fire": {
     "subtitle": "subtitle.scguns.fire",
     "sounds": [
@@ -40,6 +39,89 @@
       }
     ]
   },
+  "item.peregrine.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/peregrine/fire"
+      }
+    ]
+  },
+  "item.peregrine.silenced_fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/peregrine/silenced_fire"
+      }
+    ]
+  },
+  "item.twofold.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/twofold/fire"
+      }
+    ]
+  },
+  "item.canter.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/canter/fire"
+      }
+    ]
+  },
+  "item.canter.silenced_fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/canter/silenced_fire"
+      }
+    ]
+  },
+  "item.hermes.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/hermes/fire"
+      }
+    ]
+  },
+  "item.hermes.silenced_fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/hermes/silenced_fire"
+      }
+    ]
+  },
+  "item.betatron.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/betatron/fire"
+      }
+    ]
+  },
+  "item.jupiter.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/jupiter/fire"
+      }
+    ]
+  },
+  "item.shock_jam": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/shock_jam/shock_jam"
+      }
+    ]
+  },
+
+
+
   "item.potin_pistol.fire": {
     "subtitle": "subtitle.scguns.fire",
     "sounds": [
@@ -136,19 +218,35 @@
       }
     ]
   },
-  "item.atlatl.fire": {
+  "item.mauvite_carbine.silenced_fire": {
     "subtitle": "subtitle.scguns.fire",
     "sounds": [
       {
-        "name": "scguns_oregunized:item/atlatl/fire"
+        "name": "scguns_oregunized:item/mauvite_carbine/silenced_fire"
       }
     ]
   },
-  "item.atlatl.pre_fire": {
+  "item.mauvite_carbine.fire_old": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/mauvite_carbine/fire_old"
+      }
+    ]
+  },
+  "item.onager.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/onager/fire"
+      }
+    ]
+  },
+  "item.onager.pre_fire": {
     "subtitle": "subtitle.scguns.pre_fire",
     "sounds": [
       {
-        "name": "scguns_oregunized:item/atlatl/fuse"
+        "name": "scguns_oregunized:item/onager/fuse"
       }
     ]
   },
@@ -176,6 +274,31 @@
       }
     ]
   },
+  "item.duster.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/duster/fire"
+      }
+    ]
+  },
+  "item.trenchbroom.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/trenchbroom/fire"
+      }
+    ]
+  },
+
+  "item.corvid.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:item/corvid/fire"
+      }
+    ]
+  },
 
 
 
@@ -193,9 +316,6 @@
       },
       {
         "name": "scguns_oregunized:entity/arphilem/idle4"
-      },
-      {
-        "name": "scguns_oregunized:entity/arphilem/idle5"
       }
     ]
   },
@@ -210,6 +330,12 @@
       },
       {
         "name": "scguns_oregunized:entity/arphilem/hurt3"
+      },
+      {
+        "name": "scguns_oregunized:entity/arphilem/hurt4"
+      },
+      {
+        "name": "scguns_oregunized:entity/arphilem/hurt5"
       }
     ]
   },
@@ -217,7 +343,10 @@
     "subtitle": "subtitle.scguns_oregunized.arphilem_death",
     "sounds": [
       {
-        "name": "scguns_oregunized:entity/arphilem/death"
+        "name": "scguns_oregunized:entity/arphilem/death1"
+      },
+      {
+        "name": "scguns_oregunized:entity/arphilem/death2"
       }
     ]
   },
@@ -232,6 +361,82 @@
       },
       {
         "name": "scguns_oregunized:entity/shredder/loop_3"
+      }
+    ]
+  },
+  "entity.bomber.idle": {
+    "subtitle": "subtitle.scguns_oregunized.bomber_idle",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/bomber/idle1"
+      },
+      {
+        "name": "scguns_oregunized:entity/bomber/idle2"
+      },
+      {
+        "name": "scguns_oregunized:entity/bomber/idle3"
+      },
+      {
+        "name": "scguns_oregunized:entity/bomber/idle4"
+      }
+    ]
+  },
+  "entity.bomber.death": {
+    "subtitle": "subtitle.scguns_oregunized.bomber_death",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/bomber/death1"
+      },
+      {
+        "name": "scguns_oregunized:entity/bomber/death2"
+      },
+      {
+        "name": "scguns_oregunized:entity/bomber/death3"
+      }
+    ]
+  },
+  "entity.archon.idle": {
+    "subtitle": "subtitle.scguns_oregunized.archon_idle",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/archon/idle1"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/idle2"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/idle3"
+      }
+    ]
+  },
+  "entity.archon.hurt": {
+    "subtitle": "subtitle.scguns_oregunized.archon_hurt",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/archon/hurt1"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/hurt2"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/hurt3"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/hurt4"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/hurt5"
+      },
+      {
+        "name": "scguns_oregunized:entity/archon/hurt6"
+      }
+    ]
+  },
+  "entity.archon.teleport": {
+    "subtitle": "subtitle.scguns_oregunized.archon_teleport",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/archon/teleport"
       }
     ]
   },
@@ -272,6 +477,23 @@
       }
     ]
   },
+  "entity.firebug.breath": {
+    "subtitle": "subtitle.scguns_oregunized.firebug_breath",
+    "sounds": [
+      {
+        "name": "scguns_oregunized:entity/firebug/breath1"
+      },
+      {
+        "name": "scguns_oregunized:entity/firebug/breath2"
+      },
+      {
+        "name": "scguns_oregunized:entity/firebug/breath3"
+      },
+      {
+        "name": "scguns_oregunized:entity/firebug/breath4"
+      }
+    ]
+  },
   "entity.gatekeeper.step": {
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
@@ -290,7 +512,7 @@
     ]
   },
   "entity.gatekeeper.hurt": {
-    "subtitle": "subtitle.scguns_oregunized.gatekeeper.hurt",
+    "subtitle": "subtitle.scguns_oregunized.gatekeeper_hurt",
     "sounds": [
       {
         "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_hurt_1"
@@ -303,28 +525,25 @@
       }
     ]
   },
-  "entity.gatekeeper.deflect": {
-    "subtitle": "subtitle.scguns_oregunized.gatekeeper.deflect",
+  "entity.brazen_bull.idle": {
+    "subtitle": "subtitle.scguns_oregunized.brazen_bull_idle",
     "sounds": [
       {
-        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_1"
+        "name": "scguns_oregunized:entity/brazen_bull/idle1"
       },
       {
-        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_2"
+        "name": "scguns_oregunized:entity/brazen_bull/idle2"
       },
       {
-        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_3"
-      },
-      {
-        "name": "scguns_oregunized:entity/gatekeeper/gatekeeper_deflect_4"
+        "name": "scguns_oregunized:entity/brazen_bull/idle3"
       }
     ]
   },
-  "item.squeak.squeak": {
-    "subtitle": "subtitle.scguns_oregunized.gatekeeper.deflect",
+  "entity.brazen_bull.enraged": {
+    "subtitle": "subtitle.scguns_oregunized.brazen_bull_enraged",
     "sounds": [
       {
-        "name": "scguns_oregunized:item/squeak/squeak"
+        "name": "scguns_oregunized:entity/brazen_bull/enraged"
       }
     ]
   }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "scguns_oregunized:mauvite_ingot"
+    },
+    "D": {
+      "item": "minecraft:deepslate"
+    }
+  },
+    "pattern": [
+      "PD",
+      "DP"
+  ],
+  "result": {
+    "item": "scguns_oregunized:mauvite_plated_bricks",
+    "count": 4
+  }
+}

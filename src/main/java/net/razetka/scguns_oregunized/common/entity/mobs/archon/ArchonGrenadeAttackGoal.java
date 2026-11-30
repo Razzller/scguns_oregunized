@@ -1,7 +1,6 @@
 package net.razetka.scguns_oregunized.common.entity.mobs.archon;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -9,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.razetka.scguns_oregunized.Config;
 import top.ribs.scguns.entity.throwable.ThrowableGrenadeEntity;
 import top.ribs.scguns.entity.throwable.ThrowableMolotovCocktailEntity;
 import top.ribs.scguns.entity.throwable.ThrowableNailBombEntity;
@@ -37,8 +36,8 @@ public class ArchonGrenadeAttackGoal extends Goal {
     @Override
     public boolean canUse() {
         target = archon.getTarget();
-        if (target != null && this.cooldown > 0 && archon.isSecondPhaseTriggered()) cooldown--;
-        return  archon.isSecondPhaseTriggered() &&
+        if (target != null && this.cooldown > 0 && archon.isSecondPhaseActive()) cooldown--;
+        return  archon.isSecondPhaseActive() &&
                 archon.getTarget() != null &&
                 this.cooldown <= 0 &&
                 archon.hasLineOfSight(target) &&
@@ -55,26 +54,25 @@ public class ArchonGrenadeAttackGoal extends Goal {
     public void start() {
         initialItem = archon.getMainHandItem();
 
-        preFireCooldown = 12;
+        preFireCooldown = 20;
         archon.isPreparingGrenade = true;
         archon.getNavigation().stop();
-        archon.performTeleport(false, target.getEyePosition());
-
-        if (archon.getRandom().nextBoolean()) {
-            handleIllusions();
-        }
+        archon.performTeleport(0, target.getEyePosition());
 
         double random = Math.random();
-        if (random > 0.7) {
+            // Molotov
+        if (random > 0.7 && Config.COMMON.archonMolotov.get()) {
             level.playSound(null, archon.getX(), archon.getY(), archon.getZ(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.HOSTILE, 1.5F, 1.0F);
 
             grenadeEntity = new ThrowableMolotovCocktailEntity(level, archon, 600);
             archon.setItemInHand(InteractionHand.MAIN_HAND, ModItems.MOLOTOV_COCKTAIL.get().getDefaultInstance());
+            // Grenade
         } else if (random > 0.3) {
             level.playSound(null, archon.getX(), archon.getY(), archon.getZ(), ModSounds.ITEM_GRENADE_PIN.get(), SoundSource.HOSTILE, 1.5F, 1.0F);
 
             grenadeEntity = new ThrowableGrenadeEntity(level, archon, 30);
             archon.setItemInHand(InteractionHand.MAIN_HAND, ModItems.GRENADE.get().getDefaultInstance());
+            // Nail bomb
         } else {
             level.playSound(null, archon.getX(), archon.getY(), archon.getZ(), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 1.5F, 1.0F);
 
@@ -97,7 +95,7 @@ public class ArchonGrenadeAttackGoal extends Goal {
             double dx = target.getX() - archon.getX();
             double dy = target.getEyeY() - archon.getEyeY();
             double dz = target.getZ() - archon.getZ();
-            double distance = Math.sqrt(dx*dx + dy*dy + dz*dz);
+            double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
             grenadeEntity.setPos(archon.getEyePosition());
             grenadeEntity.shoot(
@@ -107,45 +105,10 @@ public class ArchonGrenadeAttackGoal extends Goal {
                     1.5f, 2.0f);
             level.playSound(null, archon.getX(), archon.getY(), archon.getZ(), ModSounds.ITEM_GRENADE_PIN.get(), SoundSource.HOSTILE, 1.5F, 1.0F);
             level.addFreshEntity(grenadeEntity);
-            cooldown = (int) (Math.random() * 20 + 10);
+            cooldown = (int) (Math.random() * 200 + 100);
 
-            archon.performTeleport(true, archon.getEyePosition());
+            archon.performTeleport(2, archon.getEyePosition());
             archon.setItemInHand(InteractionHand.MAIN_HAND, initialItem);
         }
-    }
-
-    private void handleIllusions() {
-        archon.setIllusionTicks(13);
-        archon.clientSideIllusionTicks = 3;
-
-        --archon.clientSideIllusionTicks;
-
-        if (archon.hurtTime != 1 && archon.tickCount % 1200 != 0) {
-            if (archon.hurtTime == archon.hurtDuration - 1) {
-                archon.clientSideIllusionTicks = 3;
-
-                for(int k = 0; k < 4; ++k) {
-                    archon.clientSideIllusionOffsets[0][k] = archon.clientSideIllusionOffsets[1][k];
-                    archon.clientSideIllusionOffsets[1][k] = new Vec3(0.0D, 0.0D, 0.0D);
-                }
-            }
-        } else {
-            archon.clientSideIllusionTicks = 3;
-            float f = -6.0F;
-            int i = 13;
-
-            for(int j = 0; j < 4; ++j) {
-                archon.clientSideIllusionOffsets[0][j] = archon.clientSideIllusionOffsets[1][j];
-                archon.clientSideIllusionOffsets[1][j] = new Vec3((double)(-6.0F + (float)archon.getRandom().nextInt(13)) * 0.5D, (double)Math.max(0, archon.getRandom().nextInt(6) - 4), (double)(-6.0F + (float)archon.getRandom().nextInt(13)) * 0.5D);
-            }
-
-            for(int l = 0; l < 16; ++l) {
-                archon.level().addParticle(ParticleTypes.CLOUD, archon.getRandomX(0.5D), archon.getRandomY(), archon.getZ(0.5D), 0.0D, 0.0D, 0.0D);
-            }
-
-            archon.level().playLocalSound(archon.getX(), archon.getY(), archon.getZ(), SoundEvents.ILLUSIONER_MIRROR_MOVE, archon.getSoundSource(), 1.0F, 1.0F, false);
-        }
-
-
     }
 }

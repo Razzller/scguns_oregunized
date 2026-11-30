@@ -1,0 +1,75 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/marskrieg"
+	},
+	"elements": [
+		{
+			"name": "light_stock",
+			"from": [8.00388, 1.45478, 15.62733],
+			"to": [8.80388, 2.25478, 19.62733],
+			"rotation": {"angle": 45, "axis": "z", "origin": [9.11099, 1.14767, 17.62733]},
+			"faces": {
+				"north": {"uv": [10.5, 3.5, 11, 4], "texture": "#0"},
+				"east": {"uv": [6, 3, 8, 3.5], "texture": "#0"},
+				"south": {"uv": [4, 10.5, 4.5, 11], "texture": "#0"},
+				"west": {"uv": [6, 3.5, 8, 4], "texture": "#0"},
+				"up": {"uv": [4.5, 8.5, 4, 6.5], "texture": "#0"},
+				"down": {"uv": [5, 6.5, 4.5, 8.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.87888, 1.32978, 19.12733],
+			"to": [8.92888, 2.37978, 19.62733],
+			"rotation": {"angle": 45, "axis": "z", "origin": [9.11099, 1.14767, 17.62733]},
+			"faces": {
+				"north": {"uv": [10.5, 4, 11, 4.5], "texture": "#0"},
+				"east": {"uv": [11, 9, 11.25, 9.5], "texture": "#0"},
+				"south": {"uv": [4.5, 10.5, 5, 11], "texture": "#0"},
+				"west": {"uv": [9.5, 11, 9.75, 11.5], "texture": "#0"},
+				"up": {"uv": [11.5, 9.75, 11, 9.5], "texture": "#0"},
+				"down": {"uv": [10.5, 11, 10, 11.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.36099, 0.5, 19.62733],
+			"to": [8.86099, 5.5, 20.25233],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 16.5, 9]},
+			"faces": {
+				"north": {"uv": [3, 4, 3.75, 6.5], "texture": "#0"},
+				"east": {"uv": [7.5, 8.5, 7.75, 11], "texture": "#0"},
+				"south": {"uv": [4, 4, 4.75, 6.5], "texture": "#0"},
+				"west": {"uv": [8, 8.5, 8.25, 11], "texture": "#0"},
+				"up": {"uv": [11.25, 4.75, 10.5, 4.5], "texture": "#0"},
+				"down": {"uv": [11.25, 5, 10.5, 5.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.48599, 0.5, 20.25233],
+			"to": [8.73599, 5.25, 20.75233],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 16.5, 9]},
+			"faces": {
+				"north": {"uv": [4.5, 0, 5.25, 2.5], "texture": "#0"},
+				"east": {"uv": [8.5, 8.5, 8.75, 11], "texture": "#0"},
+				"south": {"uv": [0, 5, 0.75, 7.5], "texture": "#0"},
+				"west": {"uv": [0, 9, 0.25, 11.5], "texture": "#0"},
+				"up": {"uv": [11.25, 5.75, 10.5, 5.5], "texture": "#0"},
+				"down": {"uv": [11.25, 6, 10.5, 6.25], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "light_stock",
+			"origin": [6.6, -11.1, 7.675],
+			"scope": 0,
+			"color": 6,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

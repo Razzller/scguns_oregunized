@@ -1,0 +1,109 @@
+package net.razetka.scguns_oregunized.common.entity.mobs.centurion;
+
+import galena.oreganized.index.OEffects;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import static net.razetka.scguns_oregunized.common.entity.LeadRoundProjectileEntity.spawnParticles;
+
+
+public class CenturionJumpAttackGoal extends Goal {
+    private final CenturionEntity mob;
+    private final Level level;
+    private LivingEntity target;
+    private int cooldown;
+    private boolean attacked;
+    private int maxJumpDistance;
+
+    public CenturionJumpAttackGoal(CenturionEntity mob) {
+        this.mob = mob;
+        this.level = mob.level();
+        this.cooldown = 100;
+        this.attacked = false;
+        this.maxJumpDistance = 8;
+    }
+
+    @Override
+    public boolean canUse() {
+        this.target = mob.getTarget();
+        if (attacked) {return false;}
+        if (this.cooldown > 0) {
+            this.cooldown--;
+            return false;
+        } else {
+            if (this.target != null && this.target.isAlive()) {
+                double distance = this.mob.distanceToSqr(this.target);
+
+                return  distance <= 36 &&
+                        mob.onGround() &&
+                        mob.hasLineOfSight(this.target);
+            } else {
+                return false;
+            }
+        }
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        return !this.mob.onGround() && !this.attacked;
+    }
+
+    @Override
+    public void start() {
+        mob.hasShot = false;
+        Vec3 deltaMovement = this.mob.getDeltaMovement();
+        double dx = this.target.getX() - this.mob.getX();
+        double dy = this.target.getY() - this.mob.getY();
+        double dz = this.target.getZ() - this.mob.getZ();
+        double horizontalDistance = Math.sqrt(dx * dx + dz * dz);
+        double verticalDistance = Math.sqrt(dy * dy);
+        dx /= horizontalDistance;
+        dz /= horizontalDistance;
+        double horzDistanceRatio = Math.min(horizontalDistance / maxJumpDistance, 1.0F);
+        double vertDistanceRatio = Math.min(verticalDistance / maxJumpDistance, 1.0F);
+        double horizontalVelocity = 2 * (0.7 + horzDistanceRatio * 0.3);
+        double verticalVelocity = 0.35 + vertDistanceRatio * 0.5;
+        if (dy > (double)0.0F) {
+            verticalVelocity += Math.min(dy * 0.3, 0.5F);
+        }
+
+        this.mob.setDeltaMovement(dx * horizontalVelocity, verticalVelocity, dz * horizontalVelocity);
+        cooldown = 160;
+    }
+
+    @Override
+    public void tick() {
+        if (this.mob.distanceToSqr(this.target) <= (double)4.5F) {
+            performAttack(target);
+        }
+    }
+
+    public void performAttack(LivingEntity target) {
+        attacked = true; // Prevent the Centurion from dealing damage multiple times
+        mob.swing(mob.getUsedItemHand());
+        if (!level.isClientSide()) {
+            float damage = (float) (this.mob.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.3);
+            target.hurt(mob.damageSources().mobAttack(mob), damage);
+            float pitch = (0.8F + level.random.nextFloat() * 0.4F);
+
+            level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                    SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.HOSTILE, 1.2F, pitch);
+            double pX = target.getX() - mob.getX();
+            double pZ = target.getZ() - mob.getZ();
+            target.knockback(1.0f, pX, pZ);
+        }
+    }
+
+    @Override
+    public void stop() {
+        attacked = false;
+    }
+}

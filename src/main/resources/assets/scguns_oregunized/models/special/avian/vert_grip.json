@@ -1,0 +1,61 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/avian"
+	},
+	"elements": [
+		{
+			"name": "vertical_grip",
+			"from": [7.3375, 1.755, 5.48625],
+			"to": [8.6875, 2.305, 7.01625],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [8.5, 6, 8.875, 6.125], "texture": "#0"},
+				"east": {"uv": [6.5, 8.5, 6.875, 8.625], "texture": "#0"},
+				"south": {"uv": [7, 8.5, 7.375, 8.625], "texture": "#0"},
+				"west": {"uv": [7.5, 8.5, 7.875, 8.625], "texture": "#0"},
+				"up": {"uv": [6.375, 8.125, 6, 7.75], "texture": "#0"},
+				"down": {"uv": [6.875, 7.75, 6.5, 8.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "vertical_grip",
+			"from": [7.5625, -0.1775, 5.82375],
+			"to": [8.4625, 1.8225, 6.72375],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.0125, 0.21, 6.27375]},
+			"faces": {
+				"north": {"uv": [3, 5.75, 3.25, 6.25], "texture": "#0"},
+				"east": {"uv": [8, 1.25, 8.25, 1.75], "texture": "#0"},
+				"south": {"uv": [8, 1.75, 8.25, 2.25], "texture": "#0"},
+				"west": {"uv": [2, 8, 2.25, 8.5], "texture": "#0"},
+				"up": {"uv": [7.75, 8.5, 7.5, 8.25], "texture": "#0"},
+				"down": {"uv": [8.5, 7.5, 8.25, 7.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "vertical_grip",
+			"from": [7.4725, -0.6275, 5.73375],
+			"to": [8.5525, -0.1775, 6.81375],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.0125, 0.21, 6.27375]},
+			"faces": {
+				"north": {"uv": [8.75, 2.75, 9, 2.875], "texture": "#0"},
+				"east": {"uv": [8.75, 3, 9, 3.125], "texture": "#0"},
+				"south": {"uv": [8.75, 3.25, 9, 3.375], "texture": "#0"},
+				"west": {"uv": [8.75, 3.5, 9, 3.625], "texture": "#0"},
+				"up": {"uv": [8, 8.5, 7.75, 8.25], "texture": "#0"},
+				"down": {"uv": [8.5, 7.75, 8.25, 8], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "vertical_grip",
+			"origin": [8, 0.15, 6.5],
+			"scope": 0,
+			"color": 5,
+			"children": [0, 1, 2]
+		}
+	]
+}

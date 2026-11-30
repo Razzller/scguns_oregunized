@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "scgextra:factions/fac",
+      "required": false
+    },
+    {
+      "id": "#scguns_cnc:gravekeeper",
+      "required": false
+    }
+  ]
+}

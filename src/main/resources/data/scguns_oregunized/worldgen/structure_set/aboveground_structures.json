@@ -5,6 +5,10 @@
       "weight": 1
     },
     {
+      "structure": "scguns_oregunized:research_station",
+      "weight": 1
+    },
+    {
       "structure": "scguns_oregunized:catacomb_fort",
       "weight": 1
     },
@@ -14,7 +18,7 @@
     }
   ],
   "placement": {
-    "salt": 4076213,
+    "salt": 6901962,
     "spacing": 50,
     "separation": 20,
     "type": "minecraft:random_spread"

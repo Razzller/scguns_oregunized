@@ -167,7 +167,7 @@
 					]
 				},
 				{
-					"name": "wing_left",
+					"name": "left_wing",
 					"parent": "gun_body",
 					"pivot": [0.73936, -2.87733, 1.08285],
 					"cubes": [
@@ -183,7 +183,7 @@
 					]
 				},
 				{
-					"name": "wing_right",
+					"name": "right_wing",
 					"parent": "gun_body",
 					"pivot": [-0.73936, -2.87733, 1.08285],
 					"cubes": [

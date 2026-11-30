@@ -41,7 +41,8 @@ public class BrazenBullGrenadeAttackGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return preFireCooldown > 0;
+        return preFireCooldown > 0 &&
+                brazenBull.getTarget() != null;
     }
 
     @Override
@@ -85,7 +86,7 @@ public class BrazenBullGrenadeAttackGoal extends Goal {
             grenade.setDeltaMovement(motionX, motionY, motionZ);
             level.playSound(null, brazenBull.getX(), brazenBull.getY(), brazenBull.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.HOSTILE, 1.5F, 1.0F);
             level.addFreshEntity(grenade);
-            cooldown = brazenBull.enraged ? ((int) (Math.random() * 80 + 50)) : ((int) (Math.random() * 100 + 150));
+            cooldown = brazenBull.isEnraged() ? ((int) (Math.random() * 80 + 50)) : ((int) (Math.random() * 100 + 150));
         }
     }
 }

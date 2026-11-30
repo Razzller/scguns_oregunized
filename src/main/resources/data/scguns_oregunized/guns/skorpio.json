@@ -2,13 +2,13 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 3.9,
-      "zOffset": -3.5,
+      "yOffset": 6.0,
+      "zOffset": -5.5,
       "textureLocation": "muzzle_flash_1"
     }
   },
   "general": {
-    "weaponType": "pistol",
+    "weaponType": "shotgun",
     "fireMode": "scguns:semi_automatic",
     "gripType": "scguns:one_handed",
     "rate": 8,
@@ -56,10 +56,10 @@
     "damageFalloffEnd": 18.0,
     "damageFalloffMinMultiplier": 0.35,
     "advantage": "scguns:none",
-    "damage": 17.5,
+    "damage": 18.5,
     "ejectsCasing": true,
     "item": "scguns_oregunized:lead_slug",
-    "casingType": "scguns_oregunized:small_mauvite_casing",
+    "casingType": "scguns_oregunized:medium_mauvite_casing",
     "casingParticle": "scguns_oregunized:mauvite_casing",
     "life": 40,
     "size": 0.05,

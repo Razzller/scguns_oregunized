@@ -2,7 +2,7 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 4.6,
+      "yOffset": 6.0,
       "zOffset": -11.0,
       "textureLocation": "muzzle_flash_1"
     }
@@ -52,6 +52,8 @@
     "criticalChance": 0.05,
     "critDamageMultiplier": 1.2,
     "knockbackStrength": 0.5,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.15,
     "damageFalloffStart": 45.0,
     "damageFalloffEnd": 100.0,
     "damageFalloffMinMultiplier": 0.85,
@@ -71,7 +73,7 @@
   },
   "reloads": {
     "emptyMagTimer": 20,
-    "maxAmmo": 10,
+    "maxAmmo": 6,
     "reloadItem": "scguns_oregunized:lead_slug",
     "reloadTimer": 80,
     "reloadType": "scguns:mag_fed"

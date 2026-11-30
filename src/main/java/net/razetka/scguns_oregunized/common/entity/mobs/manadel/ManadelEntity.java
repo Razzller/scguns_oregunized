@@ -1,7 +1,5 @@
 package net.razetka.scguns_oregunized.common.entity.mobs.manadel;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,7 +7,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,21 +23,24 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
-import net.razetka.scguns_oregunized.common.entity.mobs.zGoals.NewGunAttackGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractOrderEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.ai.NewGunAttackGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.ai.PanicWhenBlinded;
+import net.razetka.scguns_oregunized.common.entity.mobs.archon.ArchonEntity;
 import net.razetka.scguns_oregunized.init.ModSounds;
 import net.razetka.scguns_oregunized.init.ModTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.ribs.scguns.config.EntityEquipmentConfig;
 import top.ribs.scguns.entity.ai.AIType;
-import top.ribs.scguns.entity.monster.AdjudicatorEntity;
-import top.ribs.scguns.entity.monster.SubjugatorEntity;
 import top.ribs.scguns.item.GunItem;
 
-public class ManadelEntity extends Monster {
+import static net.razetka.scguns_oregunized.init.ModTags.Entities.STELLAR_ORDER_HOSTILE_TO;
+
+public class ManadelEntity extends AbstractOrderEntity {
+    private static final EntityDataAccessor<Boolean> NO_TELEPORT =
+            SynchedEntityData.defineId(ManadelEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> ATTACKING =
             SynchedEntityData.defineId(ManadelEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ATTACK_TIMEOUT =
@@ -47,12 +48,11 @@ public class ManadelEntity extends Monster {
     private static int teleportCooldown = 0;
     private static int teleportStunTime = 0;
     private int randomTpCooldown = 100;
+    private static boolean canTeleport = true;
 
     public ManadelEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    private boolean reassesedGoals = false;
 
 
 
@@ -64,9 +64,16 @@ public class ManadelEntity extends Monster {
                 .add(Attributes.ARMOR_TOUGHNESS, 4f)
                 .add(Attributes.ATTACK_DAMAGE, 4F)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0F)
-                .add(Attributes.FOLLOW_RANGE, 24D);
+                .add(Attributes.FOLLOW_RANGE, 48D);
     }
 
+    public static boolean isCanTeleport() {
+        return canTeleport;
+    }
+
+    public static void setCanTeleport(boolean canTeleport) {
+        ManadelEntity.canTeleport = canTeleport;
+    }
 
 
     @Override
@@ -90,9 +97,10 @@ public class ManadelEntity extends Monster {
         super.defineSynchedData();
         this.entityData.define(ATTACKING, false);
         this.entityData.define(ATTACK_TIMEOUT, 0);
+        this.entityData.define(NO_TELEPORT, false);
     }
     // Vanilla registerGoals is called before equipment is assigned
-    public void registerCustomGoals() {
+    public void customRegisterGoals() {
         reassesedGoals = true;
         this.goalSelector.removeAllGoals(goal -> true);
 
@@ -104,39 +112,29 @@ public class ManadelEntity extends Monster {
             this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false) {
             });
         }
+        this.goalSelector.addGoal(1, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new PanicWhenBlinded(this, 1.2f));
         this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0F));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
                 player -> !((Player) player).isCreative() && !player.isSpectator()));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SubjugatorEntity.class , true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AdjudicatorEntity.class, true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class , true, (entity) -> entity.getType().is(STELLAR_ORDER_HOSTILE_TO)));
     }
 
     @Override
     public void tick() {
-        teleportCooldown = Math.max(0, teleportCooldown - 1);
-        handleRandomTeleport();
         super.tick();
-    }
-
-    @Override
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        if (!level().isClientSide() && teleportCooldown <= 0 && teleportStunTime <= 0) {
-            performTeleport();
-        }
-        if (pSource.getEntity() != null && pSource.getEntity().getType().is(ModTags.Entities.STELLAR_ORDER_MOBS)) { //Whacky solution to prevent mobs from damaging each other with Shock guns
-            return false;
-        }
-        return super.hurt(pSource, pAmount);
+        handleRandomTeleport();
+        if (teleportStunTime > 0) teleportStunTime--;
     }
 
 
     public void handleRandomTeleport() {
         --randomTpCooldown;
-        if (getTarget() != null) {
+        if (getTarget() != null && !isNoTeleport()) {
             double distanceToSquared = this.distanceToSqr(getTarget().getX(), getTarget().getY(), getTarget().getZ());
 
             if (distanceToSquared < 16 * 16 && randomTpCooldown <= 0) {
@@ -146,9 +144,18 @@ public class ManadelEntity extends Monster {
         }
     }
 
+    @Override
+    public boolean hurt(DamageSource pSource, float pAmount) {
+        if (!isNoTeleport()) performTeleport();
+
+        return super.hurt(pSource, pAmount);
+    }
 
     private void performTeleport() {
+        if (isNoTeleport()) return;
         if (isDeadOrDying()) return;
+        if (teleportStunTime > 0) return;
+
         teleportCooldown = 100;
         if (!this.level().isClientSide && this.isAlive()) {
             // Calculate warp destination
@@ -162,8 +169,12 @@ public class ManadelEntity extends Monster {
 
                 if (target != null) {
                     // Warp to medium range from target
-                    double currentDist = this.distanceTo(target);
-                    if (currentDist < 10.0) {
+                    float f = (float)(this.getX() - randomX);
+                    float f1 = (float)(this.getY() - randomY);
+                    float f2 = (float)(this.getZ() - randomZ);
+                    double warpDistance = Mth.sqrt(f * f + f1 * f1 + f2 * f2);
+
+                    if (warpDistance < 8.0) {
                         Vec3 awayVector = this.position().subtract(target.position()).normalize();
                         randomX = this.getX() + awayVector.x * 32.0;
                         randomZ = this.getZ() + awayVector.z * 32.0;
@@ -191,6 +202,15 @@ public class ManadelEntity extends Monster {
             this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration,  1));
             this.level().addParticle(ParticleTypes.FLASH, this.getX(), this.getEyeY(), this.getZ(), 0, 0, 0);
         }
+    }
+
+
+    public boolean isNoTeleport() {
+        return this.entityData.get(NO_TELEPORT);
+    }
+
+    public void setNoTeleport(boolean bool) {
+        this.entityData.set(NO_TELEPORT, bool);
     }
 
 

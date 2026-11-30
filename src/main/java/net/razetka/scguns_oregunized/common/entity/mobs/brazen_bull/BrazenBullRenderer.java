@@ -8,8 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.razetka.scguns_oregunized.client.ModModelLayers;
-import net.razetka.scguns_oregunized.common.entity.mobs.incinerator.IncineratorEntity;
-import net.razetka.scguns_oregunized.common.entity.mobs.incinerator.IncineratorModel;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.BrazenBullEyesLayer;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.ManadelEyesLayer;
 
 import static net.razetka.scguns_oregunized.ScGunsOregunized.MOD_ID;
 
@@ -19,6 +19,7 @@ public class BrazenBullRenderer extends MobRenderer<BrazenBullEntity, BrazenBull
 
     public BrazenBullRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new BrazenBullModel<BrazenBullEntity>(pContext.bakeLayer(ModModelLayers.BRAZEN_BULL_LAYER)), 1.0f);
+        this.addLayer(new BrazenBullEyesLayer<>(this));
     }
 
     @Override

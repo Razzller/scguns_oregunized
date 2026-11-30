@@ -29,6 +29,19 @@
       }
     },
     {
+      "weight": 4,
+      "element": {
+        "location": "scguns_oregunized:radio_tower/hideout/rooms/sarcophagus",
+        "processors": [
+          {
+            "processor_type": "scguns_oregunized:waterlogged_processor"
+          }
+        ],
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
       "weight": 8,
       "element": {
         "location": "scguns_oregunized:radio_tower/hideout/rooms/cooler",
@@ -184,6 +197,19 @@
       "weight": 9,
       "element": {
         "location": "scguns_oregunized:radio_tower/hideout/rooms/two_floor",
+        "processors": [
+          {
+            "processor_type": "scguns_oregunized:waterlogged_processor"
+          }
+        ],
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "location": "scguns_oregunized:radio_tower/hideout/rooms/checkpoint",
         "processors": [
           {
             "processor_type": "scguns_oregunized:waterlogged_processor"

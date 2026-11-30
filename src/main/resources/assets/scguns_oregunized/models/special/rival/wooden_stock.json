@@ -1,0 +1,75 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/rival"
+	},
+	"elements": [
+		{
+			"name": "wooden_stock",
+			"from": [7.49849, 1.89767, 15.03983],
+			"to": [8.47349, 3.39767, 20.38983],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [7.98599, 2.64767, 18.28983]},
+			"faces": {
+				"north": {"uv": [5, 12.5, 5.5, 13.25], "texture": "#0"},
+				"east": {"uv": [5, 6, 7.75, 6.75], "texture": "#0"},
+				"south": {"uv": [5.5, 12.5, 6, 13.25], "texture": "#0"},
+				"west": {"uv": [6.5, 0, 9.25, 0.75], "texture": "#0"},
+				"up": {"uv": [2, 11.75, 1.5, 9], "texture": "#0"},
+				"down": {"uv": [9.5, 3, 9, 5.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "wooden_stock",
+			"from": [7.48599, 3.27267, 15.03983],
+			"to": [8.48599, 4.77267, 20.53983],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [4, 12.5, 4.5, 13.25], "texture": "#0"},
+				"east": {"uv": [5.5, 3, 8.25, 3.75], "texture": "#0"},
+				"south": {"uv": [4.5, 12.5, 5, 13.25], "texture": "#0"},
+				"west": {"uv": [2, 6, 4.75, 6.75], "texture": "#0"},
+				"up": {"uv": [9, 5.75, 8.5, 3], "texture": "#0"},
+				"down": {"uv": [1.5, 9, 1, 11.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "wooden_stock",
+			"from": [7.73599, 3.52267, 13.03983],
+			"to": [8.23599, 4.52267, 15.03983],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0.5, 13.5, 0.75, 14], "texture": "#0"},
+				"east": {"uv": [5, 9.5, 6, 10], "texture": "#0"},
+				"south": {"uv": [13.5, 1, 13.75, 1.5], "texture": "#0"},
+				"west": {"uv": [11.5, 3, 12.5, 3.5], "texture": "#0"},
+				"up": {"uv": [12.25, 13.5, 12, 12.5], "texture": "#0"},
+				"down": {"uv": [12.75, 12.5, 12.5, 13.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "wooden_stock",
+			"from": [7.51099, 2.52267, 17.98983],
+			"to": [8.46099, 3.27267, 20.53983],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [12.5, 10.5, 13, 11], "texture": "#0"},
+				"east": {"uv": [10, 9.5, 11.25, 10], "texture": "#0"},
+				"south": {"uv": [11, 12.5, 11.5, 13], "texture": "#0"},
+				"west": {"uv": [11, 5.5, 12.25, 6], "texture": "#0"},
+				"up": {"uv": [8.5, 12.25, 8, 11], "texture": "#0"},
+				"down": {"uv": [9, 11, 8.5, 12.25], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "wooden_stock",
+			"origin": [8.475, -1.275, 5.75],
+			"scope": 0,
+			"color": 4,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

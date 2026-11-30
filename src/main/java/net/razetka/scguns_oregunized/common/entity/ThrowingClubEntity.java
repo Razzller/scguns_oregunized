@@ -24,12 +24,19 @@ import static net.razetka.scguns_oregunized.common.entity.LeadRoundProjectileEnt
 
 
 public class ThrowingClubEntity extends ThrowableItemProjectile {
+    private boolean dropsOnBlockHit = true;
+
     public ThrowingClubEntity(EntityType<? extends ThrowingClubEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 
     public ThrowingClubEntity(Level pLevel, LivingEntity pShooter) {
         super(ModEntities.THROWING_CLUB.get(), pShooter, pLevel);
+    }
+
+    public ThrowingClubEntity(Level pLevel, LivingEntity pShooter, boolean dropsOnBlockHit) {
+        super(ModEntities.THROWING_CLUB.get(), pShooter, pLevel);
+        this.dropsOnBlockHit = dropsOnBlockHit;
     }
 
     @Override
@@ -53,9 +60,11 @@ public class ThrowingClubEntity extends ThrowableItemProjectile {
     @Override
     protected void onHitBlock(BlockHitResult pResult) {
         super.onHitBlock(pResult);
-        ItemEntity itemEntity = new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(ModItems.THROWING_CLUB.get()));
-        itemEntity.setPickUpDelay(10);
-        level().addFreshEntity(itemEntity);
+        if (dropsOnBlockHit) {
+            ItemEntity itemEntity = new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(ModItems.THROWING_CLUB.get()));
+            itemEntity.setPickUpDelay(10);
+            level().addFreshEntity(itemEntity);
+        }
     }
 
     @Override

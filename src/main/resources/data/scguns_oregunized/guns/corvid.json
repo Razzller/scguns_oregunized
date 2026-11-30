@@ -1,0 +1,65 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 4.0,
+      "zOffset": -9.6,
+      "textureLocation": "muzzle_flash_5"
+    }
+  },
+  "general": {
+    "weaponType": "rifle",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:two_handed",
+    "baseGripType": "scguns:two_handed",
+    "rate": 8,
+    "meleeDamage": 3.0,
+    "meleeCooldownTicks": 20,
+    "hotBarrelRate": 22,
+    "usesCustomMeleeAnimation": true
+  },
+  "modules": {
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 6.05,
+      "zOffset": 1.2
+    }
+  },
+  "projectile": {
+    "recoilAngle": 6.0,
+    "recoilKick": 2.0,
+    "spread": 1.0,
+    "criticalChance": 0.1,
+    "advantage": "scguns:none",
+    "damage": 18.0,
+    "damageFalloffStart": 28.0,
+    "damageFalloffEnd": 66.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "armorPen": 4.0,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.15,
+    "ejectsCasing": true,
+    "gravity": false,
+    "item": "scguns:gibbs_round",
+    "casingType": "scguns:medium_diamond_steel_casing",
+    "casingParticle": "scguns:diamond_steel_casing",
+    "life": 55,
+    "size": 0.1,
+    "speed": 10.0,
+    "trailLengthMultiplier": 4.0
+  },
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 12,
+    "reloadItem": "scguns:gibbs_round",
+    "reloadTimer": 15,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.corvid.fire",
+    "fire": "scguns_oregunized:item.corvid.fire",
+    "reload": "scguns:item.gauss.reload",
+    "flyby": "scguns:bullet.flyby1"
+  }
+}

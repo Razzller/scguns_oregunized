@@ -27,7 +27,7 @@ public class GatekeeperCritAttackGoal extends Goal {
     public GatekeeperCritAttackGoal(Mob mob, float pYd) {
         this.mob = mob;
         this.level = mob.level();
-        this.cooldown = 100;
+        this.cooldown = 60;
         this.yd = pYd;
         this.attacked = false;
         this.maxJumpDistance = 8;
@@ -44,7 +44,7 @@ public class GatekeeperCritAttackGoal extends Goal {
             if (this.target != null && this.target.isAlive()) {
                 double distance = this.mob.distanceToSqr(this.target);
 
-                return  distance <= 36 &&
+                return  distance <= 9 * 9 &&
                         mob.onGround() &&
                         mob.hasLineOfSight(this.target);
             } else {
@@ -60,7 +60,6 @@ public class GatekeeperCritAttackGoal extends Goal {
 
     @Override
     public void start() {
-        Vec3 deltaMovement = this.mob.getDeltaMovement();
         double dx = this.target.getX() - this.mob.getX();
         double dy = this.target.getY() - this.mob.getY();
         double dz = this.target.getZ() - this.mob.getZ();
@@ -77,7 +76,7 @@ public class GatekeeperCritAttackGoal extends Goal {
         }
 
         this.mob.setDeltaMovement(dx * horizontalVelocity, verticalVelocity, dz * horizontalVelocity);
-        cooldown = 400;
+        cooldown = 200;
     }
 
     @Override
@@ -98,7 +97,11 @@ public class GatekeeperCritAttackGoal extends Goal {
 
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
                     SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.2F, pitch);
-            target.knockback(2, -Mth.sin(mob.getYRot() *  Mth.DEG_TO_RAD), -Mth.cos(mob.getYRot() * Mth.DEG_TO_RAD));
+
+            double pX = target.getX() - mob.getX();
+            double pZ = target.getZ() - mob.getZ();
+            target.knockback(1.5f, pX, pZ);
+
             spawnParticles(target, level);
         }
     }

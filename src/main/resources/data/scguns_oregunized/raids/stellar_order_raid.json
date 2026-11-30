@@ -4,7 +4,7 @@
   "boss": {
     "entity_type": "scguns_oregunized:archon",
     "custom_name": "Archon Gabriel",
-    "fixed_health": 60.0,
+    "fixed_health": 80.0,
     "weapon": {
       "item": "scguns_oregunized:hermes",
       "drop_chance": 0.35
@@ -82,7 +82,7 @@
       },
       {
         "entity_type": "scguns_oregunized:shredder",
-        "weight": 3.0,
+        "weight": 4.0,
         "health_multiplier": 1.0,
         "weapons": [],
         "armor": [],
@@ -92,7 +92,7 @@
       },
       {
         "entity_type": "scguns_oregunized:bomber",
-        "weight": 2.0,
+        "weight": 3.0,
         "health_multiplier": 1.0,
         "weapons": [],
         "armor": [],

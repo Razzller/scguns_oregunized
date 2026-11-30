@@ -36,6 +36,33 @@ public enum OregunizedSpecialModels {
     AVANTRIMA_ADVANCED_SILENCER("avantrima/advanced_silencer"),
     AVANTRIMA_MUZZLE_BRAKE("avantrima/muzzle_brake"),
 
+    PEREGRINE_MAIN("peregrine/main"),
+    PEREGRINE_STANDARD_BARREL("peregrine/standard_barrel"),
+    PEREGRINE_EXTENDED_BARREL("peregrine/extended_barrel"),
+    PEREGRINE_SILENCER("peregrine/silencer"),
+    PEREGRINE_ADVANCED_SILENCER("peregrine/advanced_silencer"),
+    PEREGRINE_MUZZLE_BRAKE("peregrine/muzzle_brake"),
+    PEREGRINE_IRON_BAYONET("peregrine/iron_bayonet"),
+    PEREGRINE_ANTHRALITE_BAYONET("peregrine/anthralite_bayonet"),
+    PEREGRINE_DIAMOND_BAYONET("peregrine/diamond_bayonet"),
+    PEREGRINE_NETHERITE_BAYONET("peregrine/netherite_bayonet"),
+    PEREGRINE_LIGHT_GRIP("peregrine/light_grip"),
+    PEREGRINE_VERT_GRIP("peregrine/vertical_grip"),
+    PEREGRINE_LIGHT_STOCK("peregrine/light_stock"),
+    PEREGRINE_WOODEN_STOCK("peregrine/wooden_stock"),
+    PEREGRINE_WEIGHTED_STOCK("peregrine/weighted_stock"),
+
+    TWOFOLD_MAIN("twofold/main"),
+    TWOFOLD_IRON_BAYONET("twofold/iron_bayonet"),
+    TWOFOLD_ANTHRALITE_BAYONET("twofold/anthralite_bayonet"),
+    TWOFOLD_DIAMOND_BAYONET("twofold/diamond_bayonet"),
+    TWOFOLD_NETHERITE_BAYONET("twofold/netherite_bayonet"),
+    TWOFOLD_LIGHT_GRIP("twofold/light_grip"),
+    TWOFOLD_VERT_GRIP("twofold/vertical_grip"),
+    TWOFOLD_LIGHT_STOCK("twofold/light_stock"),
+    TWOFOLD_WOODEN_STOCK("twofold/wooden_stock"),
+    TWOFOLD_WEIGHTED_STOCK("twofold/weighted_stock"),
+
     JACKRABBIT_MAIN("jackrabbit/main"),
     JACKRABBIT_IRON_BAYONET("jackrabbit/iron_bayonet"),
     JACKRABBIT_ANTHRALITE_BAYONET("jackrabbit/anthralite_bayonet"),
@@ -84,6 +111,11 @@ public enum OregunizedSpecialModels {
     MACTRICIA_WEIGHTED_STOCK("mactricia/weighted_stock"),
     MACTRICIA_STANDARD_STOCK("mactricia/standard_grip"),
 
+    BETATRON_MAIN("betatron/main"),
+    BETATRON_DEFAULT_MAG("betatron/default_mag"),
+    BETATRON_EXTENDED_MAG("betatron/extended_mag"),
+    BETATRON_SPEED_MAG("betatron/speed_mag"),
+
     AMPERBREAKER_MAIN("amperbreaker/main"),
     AMPERBREAKER_IRON_BAYONET("amperbreaker/iron_bayonet"),
     AMPERBREAKER_ANTHRALITE_BAYONET("amperbreaker/anthralite_bayonet"),
@@ -99,6 +131,27 @@ public enum OregunizedSpecialModels {
     JUPITER7_MAIN("jupiter7/main"),
     JUPITER7_NO_SIGHTS("jupiter7/no_sights"),
     JUPITER7_SIGHTS("jupiter7/sights"),
+
+    NEODYMATH_MAIN("neodymath/main"),
+
+    AVIAN_MAIN("avian/main"),
+    AVIAN_IRON_BAYONET("avian/iron_bayonet"),
+    AVIAN_ANTHRALITE_BAYONET("avian/anthralite_bayonet"),
+    AVIAN_DIAMOND_BAYONET("avian/diamond_bayonet"),
+    AVIAN_NETHERITE_BAYONET("avian/netherite_bayonet"),
+    AVIAN_LIGHT_GRIP("avian/light_grip"),
+    AVIAN_VERT_GRIP("avian/vertical_grip"),
+    AVIAN_DEFAULT_MAG("avian/default_mag"),
+    AVIAN_EXTENDED_MAG("avian/extended_mag"),
+    AVIAN_SPEED_MAG("avian/speed_mag"),
+    AVIAN_LIGHT_STOCK("avian/light_stock"),
+    AVIAN_WOODEN_STOCK("avian/wooden_stock"),
+    AVIAN_WEIGHTED_STOCK("avian/weighted_stock"),
+
+    NANOWATT_MAIN("nanowatt/main"),
+    NANOWATT_DEFAULT_MAG("nanowatt/default_mag"),
+    NANOWATT_EXTENDED_MAG("nanowatt/extended_mag"),
+    NANOWATT_SPEED_MAG("nanowatt/speed_mag"),
 
 
 
@@ -124,6 +177,9 @@ public enum OregunizedSpecialModels {
     TIRONE_SMG_DEFAULT_MAG("tirone_smg/default_mag"),
     TIRONE_SMG_EXTENDED_MAG("tirone_smg/extended_mag"),
     TIRONE_SMG_SPEED_MAG("tirone_smg/speed_mag"),
+    TIRONE_SMG_LIGHT_STOCK("tirone_smg/light_stock"),
+    TIRONE_SMG_WOODEN_STOCK("tirone_smg/wooden_stock"),
+    TIRONE_SMG_WEIGHTED_STOCK("tirone_smg/weighted_stock"),
 
     TIRONE_CONVERSION_MAIN("tirone_conversion/main"),
     TIRONE_CONVERSION_STANDARD_BARREL("tirone_conversion/standard_barrel"),
@@ -144,6 +200,14 @@ public enum OregunizedSpecialModels {
     WARTHOG_LIGHT_STOCK("warthog/light_stock"),
     WARTHOG_WOODEN_STOCK("warthog/wooden_stock"),
     WARTHOG_WEIGHTED_STOCK("warthog/weighted_stock"),
+
+    MARSKRIEG_MAIN("marskrieg/main"),
+    MARSKRIEG_DEFAULT_MAG("marskrieg/default_mag"),
+    MARSKRIEG_EXTENDED_MAG("marskrieg/extended_mag"),
+    MARSKRIEG_SPEED_MAG("marskrieg/speed_mag"),
+    MARSKRIEG_LIGHT_STOCK("marskrieg/light_stock"),
+    MARSKRIEG_WOODEN_STOCK("marskrieg/wooden_stock"),
+    MARSKRIEG_WEIGHTED_STOCK("marskrieg/weighted_stock"),
 
 
     PROSPECTOR_MAIN("prospector/main"),
@@ -205,7 +269,13 @@ public enum OregunizedSpecialModels {
     APOTHEOSIS_WOODEN_STOCK("apotheosis/wooden_stock"),
     APOTHEOSIS_WEIGHTED_STOCK("apotheosis/weighted_stock"),
 
+    FIREFLY_MAIN("firefly/main"),
+
     SABRETUSK_MAIN("sabretusk/main"),
+    HELEPOLIS_MAIN("helepolis/main"),
+    VULCANUS_MAIN("vulcanus/main"),
+    ONAGER_MAIN("onager/main"),
+
 
     NEMESIS_MAIN("nemesis/main"),
     NEMESIS_STANDARD_BARREL("nemesis/standard_barrel"),
@@ -247,7 +317,41 @@ public enum OregunizedSpecialModels {
     TRENCHBROOM_MAIN("trenchbroom/main"),
     TRENCHBROOM_LIGHT_STOCK("trenchbroom/light_stock"),
     TRENCHBROOM_WOODEN_STOCK("trenchbroom/wooden_stock"),
-    TRENCHBROOM_WEIGHTED_STOCK("trenchbroom/weighted_stock");
+    TRENCHBROOM_WEIGHTED_STOCK("trenchbroom/weighted_stock"),
+
+    BULLDOG_MAIN("bulldog/main"),
+    BULLDOG_STANDARD_BARREL("bulldog/standard_barrel"),
+    BULLDOG_EXTENDED_BARREL("bulldog/extended_barrel"),
+    BULLDOG_SILENCER("bulldog/silencer"),
+    BULLDOG_ADVANCED_SILENCER("bulldog/advanced_silencer"),
+    BULLDOG_MUZZLE_BRAKE("bulldog/muzzle_brake"),
+    BULLDOG_DEFAULT_MAG("bulldog/default_mag"),
+    BULLDOG_EXTENDED_MAG("bulldog/extended_mag"),
+    BULLDOG_SPEED_MAG("bulldog/speed_mag"),
+    BULLDOG_LIGHT_STOCK("bulldog/light_stock"),
+    BULLDOG_WOODEN_STOCK("bulldog/wooden_stock"),
+    BULLDOG_WEIGHTED_STOCK("bulldog/weighted_stock"),
+
+    SKORPIO_MAIN("skorpio/main"),
+    SKORPIO_STANDARD_BARREL("skorpio/standard_barrel"),
+    SKORPIO_EXTENDED_BARREL("skorpio/extended_barrel"),
+    SKORPIO_SILENCER("skorpio/silencer"),
+    SKORPIO_ADVANCED_SILENCER("skorpio/advanced_silencer"),
+    SKORPIO_MUZZLE_BRAKE("skorpio/muzzle_brake"),
+    SKORPIO_LIGHT_STOCK("skorpio/light_stock"),
+    SKORPIO_WOODEN_STOCK("skorpio/wooden_stock"),
+    SKORPIO_WEIGHTED_STOCK("skorpio/weighted_stock"),
+
+    RIVAL_MAIN("rival/main"),
+    RIVAL_IRON_BAYONET("rival/iron_bayonet"),
+    RIVAL_ANTHRALITE_BAYONET("rival/anthralite_bayonet"),
+    RIVAL_DIAMOND_BAYONET("rival/diamond_bayonet"),
+    RIVAL_NETHERITE_BAYONET("rival/netherite_bayonet"),
+    RIVAL_LIGHT_GRIP("rival/light_grip"),
+    RIVAL_VERT_GRIP("rival/vertical_grip"),
+    RIVAL_LIGHT_STOCK("rival/light_stock"),
+    RIVAL_WOODEN_STOCK("rival/wooden_stock"),
+    RIVAL_WEIGHTED_STOCK("rival/weighted_stock");
 
 
 

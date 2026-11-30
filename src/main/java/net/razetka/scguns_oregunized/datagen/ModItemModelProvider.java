@@ -7,6 +7,7 @@ import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.RegistryObject;
+import net.razetka.scguns_oregunized.init.ModBlocks;
 import net.razetka.scguns_oregunized.init.ModItems;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -27,6 +28,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.LEAD_ROUND);
         simpleItem(ModItems.LEAD_SLUG);
         simpleItem(ModItems.INCENDIARY_ROUND);
+        simpleItem(ModItems.INCENDIARY_PASTE);
         simpleItem(ModItems.MAUVITE_INGOT);
         simpleItem(ModItems.MAUVITE_NUGGET);
         simpleItem(ModItems.MAUVITE_GUN_FRAME);
@@ -42,27 +44,39 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.MAUVITE_CHESTPLATE);
         simpleItem(ModItems.MAUVITE_LEGGINGS);
         simpleItem(ModItems.MAUVITE_BOOTS);
+        simpleItem(ModItems.LEAD_MASK);
+        simpleItem(ModItems.ELECTRUM_MASK);
         simpleItem(ModItems.SUPER_POISONOUS_POTATO);
+
         simpleItem(ModItems.ARPHILEM_SPAWN_EGG);
         simpleItem(ModItems.MANADEL_SPAWN_EGG);
+        simpleItem(ModItems.BOMBER_SPAWN_EGG);
+        simpleItem(ModItems.SHREDDER_SPAWN_EGG);
         simpleItem(ModItems.ARCHON_SPAWN_EGG);
+
         simpleItem(ModItems.TIRONE_SPAWN_EGG);
-        simpleItem(ModItems.INCINERATOR_SPAWN_EGG);
-        simpleItem(ModItems.GATEKEEPER_SPAWN_EGG);
+        simpleItem(ModItems.FIREBUG_SPAWN_EGG);
         simpleItem(ModItems.CENTURION_SPAWN_EGG);
+        simpleItem(ModItems.GATEKEEPER_SPAWN_EGG);
+        simpleItem(ModItems.BRAZEN_BULL_SPAWN_EGG);
         simpleItem(ModItems.UNION_BLUEPRINT);
         simpleItem(ModItems.UNION_FLARE);
         simpleItem(ModItems.MEDAL_OF_HONOR);
         simpleItem(ModItems.STURDY_HANDLE);
 
+        simpleItem(ModItems.BRAIN_PACT);
+
+
+        wallItem(ModBlocks.MAUVITE_PLATED_BRICK_WALL, ModBlocks.MAUVITE_PLATED_BRICKS);
 
 
 
 
-//        evenSimplerBlockItem(ModBlocks.MAUVITE_BRICK_STAIRS);
-//        evenSimplerBlockItem(ModBlocks.MAUVITE_BRICK_SLAB);
-//        evenSimplerBlockItem(ModBlocks.MAUVITE_BRICK_WALL);
-//        evenSimplerBlockItem(ModBlocks.MAUVITE_BUTTON);
+
+
+        evenSimplerBlockItem(ModBlocks.MAUVITE_PLATED_BRICK_STAIRS);
+        evenSimplerBlockItem(ModBlocks.MAUVITE_PLATED_BRICK_SLAB);
+    //        evenSimplerBlockItem(ModBlocks.MAUVITE_BUTTON);
 //        evenSimplerBlockItem(ModBlocks.MAUVITE_PRESSURE_PLATE);
 //        evenSimplerBlockItem(ModBlocks.SILVER_MOSAIC_STAIRS);
 //        evenSimplerBlockItem(ModBlocks.SILVER_MOSAIC_SLAB);

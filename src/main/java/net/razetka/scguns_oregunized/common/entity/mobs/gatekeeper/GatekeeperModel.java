@@ -1,6 +1,7 @@
-package net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper;// Made with Blockbench 5.1.6
+package net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper;// Made with Blockbench 5.2.1
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
+
 
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HierarchicalModel;
@@ -12,13 +13,17 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractOregunizedGunnerEntity;
+import top.ribs.scguns.item.AmmoItem;
 import top.ribs.scguns.item.GunItem;
 
 public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalModel<T> implements ArmedModel {
 	public final ModelPart root;
 	private final ModelPart body;
 	private final ModelPart right_arm;
+	private final ModelPart right_item_bone;
 	private final ModelPart left_arm;
+	private final ModelPart left_item_bone;
 	private final ModelPart head;
 	private final ModelPart left_leg;
 	private final ModelPart right_leg;
@@ -31,9 +36,11 @@ public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalMod
 
 	public GatekeeperModel(ModelPart root) {
 		this.root = root;
-		this.body = root.getChild("body");
+        this.body = root.getChild("body");
 		this.right_arm = this.body.getChild("right_hand");
+		this.right_item_bone = this.right_arm.getChild("right_item_bone");
 		this.left_arm = this.body.getChild("left_hand");
+		this.left_item_bone = this.left_arm.getChild("left_item_bone");
 		this.head = this.body.getChild("head");
 		this.left_leg = root.getChild("left_leg");
 		this.right_leg = root.getChild("right_leg");
@@ -61,8 +68,12 @@ public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalMod
 		PartDefinition right_hand = body.addOrReplaceChild("right_hand", CubeListBuilder.create().texOffs(36, 12).addBox(-4.0F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F))
 		.texOffs(54, 37).addBox(-5.0F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.5F, -14.0F, 1.0F));
 
+		PartDefinition right_item_bone = right_hand.addOrReplaceChild("right_item_bone", CubeListBuilder.create(), PartPose.offset(7.5F, 12.0F, 0.0F));
+
 		PartDefinition left_hand = body.addOrReplaceChild("left_hand", CubeListBuilder.create().texOffs(54, 37).mirror().addBox(4.0F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false)
 		.texOffs(36, 12).mirror().addBox(0.0F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.5F, -14.0F, 1.0F));
+
+		PartDefinition left_item_bone = left_hand.addOrReplaceChild("left_item_bone", CubeListBuilder.create(), PartPose.offset(-7.5F, 12.0F, 0.0F));
 
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(81, 0).addBox(-6.5F, -8.625F, 0.0F, 2.0F, 4.0F, 0.0F, new CubeDeformation(0.0F))
 		.texOffs(77, 0).addBox(4.5F, -8.625F, 0.0F, 2.0F, 4.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -15.0F, 1.0F));
@@ -83,19 +94,24 @@ public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalMod
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
 
-
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
 		root.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+	}
+
+	@Override
+	public ModelPart root() {
+		return root;
 	}
 
 
 	@Override
 	public void translateToHand(HumanoidArm pSide, PoseStack pPoseStack) {
 		if (pSide == HumanoidArm.RIGHT) {
+			this.body.translateAndRotate(pPoseStack);
 			this.right_arm.translateAndRotate(pPoseStack);
 
-			pPoseStack.translate(-0.05, -0.15, 0.7);
+			pPoseStack.translate(-0.05, 0.1, -0.0);
 			pPoseStack.scale(1.0F, 1.0F, 1.0F);
 		}
 	}
@@ -120,27 +136,46 @@ public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalMod
 
 		float clampedYaw = Mth.clamp(netHeadYaw, -60.0F, 60.0F);
 		float clampedPitch = Mth.clamp(headPitch, -25.0F, 25.0F);
+
+		if (entity.isReloading()) {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot = 0.610865238f;
+		}
+		else {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot += clampedPitch * ((float) Math.PI / 180F) * 0.5F;
+		}
+
 		this.head.yRot += clampedYaw * ((float)Math.PI / 180F);
 		this.head.xRot += clampedPitch * ((float)Math.PI / 180F) * 0.5F;
 
 		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem;
 
-		if (holdingGun) {
-			this.right_arm.xRot = -1.5708F;
-			this.right_arm.yRot = 0.0F;
-			this.right_arm.zRot = 0.0F;
+		if (holdingGun && entity.isAggressive()) {
+			if (entity.isReloading()) {
+				this.right_arm.xRot = -1.2708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
 
-			this.left_arm.xRot = -1.3F;
-			this.left_arm.yRot = 0.6F;
-			this.left_arm.zRot = 0.3F;
+				this.left_arm.xRot = -1.1F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+			else {
+				this.right_arm.xRot = -1.5708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
+
+				this.left_arm.xRot = -1.3F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
 		}
 	}
 
-
 	protected ModelPart getArm(HumanoidArm pSide) {
-		return pSide == HumanoidArm.LEFT ? this.left_arm : this.right_arm;
+		return pSide == HumanoidArm.LEFT ? this.left_item_bone : this.right_item_bone;
 	}
-
 
 	private HumanoidArm getAttackArm(T pEntity) {
 		HumanoidArm humanoidarm = pEntity.getMainArm();
@@ -176,8 +211,4 @@ public class GatekeeperModel<T extends GatekeeperEntity> extends HierarchicalMod
 		}
 	}
 
-	@Override
-	public ModelPart root() {
-		return root;
-	}
 }

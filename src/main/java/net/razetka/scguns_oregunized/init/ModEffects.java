@@ -22,12 +22,6 @@ public class ModEffects {
     public static final RegistryObject<MobEffect> ELECTROCUTED = MOB_EFFECTS.register("electrocuted",
             () -> new ElectrocutedEffect(MobEffectCategory.HARMFUL, 0x7df9ff));
 
-    public static final RegistryObject<MobEffect> EXPOSURE = MOB_EFFECTS.register("exposure",
-            () -> new ExposureEffect(MobEffectCategory.HARMFUL, 0x8B8712));
-
-    public static final RegistryObject<MobEffect> VULNERABILITY = MOB_EFFECTS.register("vulnerability",
-            () -> new VulnerabilityEffect(MobEffectCategory.HARMFUL, 0x8B8712));
-
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);
     }

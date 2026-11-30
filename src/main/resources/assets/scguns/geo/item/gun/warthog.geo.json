@@ -12,8 +12,18 @@
 			},
 			"bones": [
 				{
+					"name": "gun_body2",
+					"pivot": [0, -5.75, 3]
+				},
+				{
 					"name": "gun_body",
-					"pivot": [0, -5.75, 0],
+					"parent": "gun_body2",
+					"pivot": [0, -3.75, 0]
+				},
+				{
+					"name": "gun",
+					"parent": "gun_body",
+					"pivot": [0, -5.75, 3],
 					"cubes": [
 						{
 							"origin": [-0.74, -5.11788, 3.60727],
@@ -137,7 +147,7 @@
 				},
 				{
 					"name": "body",
-					"parent": "gun_body",
+					"parent": "gun",
 					"pivot": [0, -5.75, 0]
 				},
 				{
@@ -252,7 +262,7 @@
 				},
 				{
 					"name": "barrels",
-					"parent": "gun_body",
+					"parent": "gun",
 					"pivot": [0, -5.75, 0]
 				},
 				{
@@ -606,7 +616,7 @@
 				},
 				{
 					"name": "stocks",
-					"parent": "gun_body",
+					"parent": "gun",
 					"pivot": [0, -5.75, 0]
 				},
 				{
@@ -801,7 +811,7 @@
 				},
 				{
 					"name": "attachment_bone",
-					"parent": "gun_body",
+					"parent": "gun",
 					"pivot": [-0.00188, -6.97875, 3.24059]
 				},
 				{

@@ -1,0 +1,61 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/twofold"
+	},
+	"elements": [
+		{
+			"name": "vertical_grip",
+			"from": [7.31098, 3.13, 7.13625],
+			"to": [8.66098, 4.18, 8.66625],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 9]},
+			"faces": {
+				"north": {"uv": [13, 9.5, 13.75, 10], "texture": "#0"},
+				"east": {"uv": [13.5, 1.5, 14.25, 2], "texture": "#0"},
+				"south": {"uv": [13.5, 2, 14.25, 2.5], "texture": "#0"},
+				"west": {"uv": [6, 13.5, 6.75, 14], "texture": "#0"},
+				"up": {"uv": [13, 4.5, 13.75, 5.25], "texture": "#0"},
+				"down": {"uv": [13, 5.5, 13.75, 6.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "vertical_grip",
+			"from": [7.53598, 1.1975, 7.47375],
+			"to": [8.43598, 3.1975, 8.37375],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.98598, 1.585, 7.92375]},
+			"faces": {
+				"north": {"uv": [11.5, 13, 12, 14], "texture": "#0"},
+				"east": {"uv": [12, 13, 12.5, 14], "texture": "#0"},
+				"south": {"uv": [12.5, 13, 13, 14], "texture": "#0"},
+				"west": {"uv": [13, 13, 13.5, 14], "texture": "#0"},
+				"up": {"uv": [11, 14, 11.5, 14.5], "texture": "#0"},
+				"down": {"uv": [11.5, 14, 12, 14.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "vertical_grip",
+			"from": [7.44598, 0.7475, 7.38375],
+			"to": [8.52598, 1.1975, 8.46375],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.98598, 1.585, 7.92375]},
+			"faces": {
+				"north": {"uv": [15, 8.5, 15.5, 8.75], "texture": "#0"},
+				"east": {"uv": [9, 15, 9.5, 15.25], "texture": "#0"},
+				"south": {"uv": [15, 9, 15.5, 9.25], "texture": "#0"},
+				"west": {"uv": [9.5, 15, 10, 15.25], "texture": "#0"},
+				"up": {"uv": [12, 14, 12.5, 14.5], "texture": "#0"},
+				"down": {"uv": [12.5, 14, 13, 14.5], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "vertical_grip",
+			"origin": [8.475, 1.275, 7.75],
+			"scope": 0,
+			"color": 8,
+			"children": [0, 1, 2]
+		}
+	]
+}

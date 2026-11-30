@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 5.0,
-      "zOffset": -13.0,
+      "zOffset": -7.0,
       "textureLocation": "muzzle_flash_7"
     }
   },

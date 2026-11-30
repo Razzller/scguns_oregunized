@@ -13,9 +13,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.razetka.scguns_oregunized.common.IncendiaryGrenadeRing;
+import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractOrderEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractUnionEntity;
 import net.razetka.scguns_oregunized.init.ModItems;
 import net.razetka.scguns_oregunized.init.ModTags;
 import top.ribs.scguns.Config;
@@ -26,6 +30,8 @@ import top.ribs.scguns.entity.ai.AIType;
 import top.ribs.scguns.init.ModEffects;
 import top.ribs.scguns.init.ModSounds;
 
+
+import java.util.Comparator;
 
 import static top.ribs.scguns.event.GunEventBus.ejectCasing;
 
@@ -40,8 +46,9 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
     protected double idealRange;
     protected double minRange;
 
-    protected float accuracyModifier = 1.5F;
+    protected float accuracyModifier = 2.0F;
 
+    protected int lookingAtTeammateTime = 0;
 
     protected int aimingStabilityTimer = 0;
     protected static final int MIN_AIM_TIME = 10;
@@ -59,17 +66,15 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
     protected int burstAmount;
     protected int burstTimer = 1;
 
-    protected int overshootTicks = 0;
-
-    protected static final float ROTATION_SPEED = 15.0F;
+    protected static final float ROTATION_SPEED = 7.5F;
     private int shot_count = 1;
     private boolean canMelee = false;
     private int melee_timer = 0;
 
+    protected boolean shouldStrafeBackwards = false;
+
     private float burstMultiplier = 1;
     private float burstDelayMultiplier = 1;
-
-    private static final double TURN_SPEED = 0.15;
 
     private final int MAGAZINE_SIZE;
 
@@ -91,7 +96,6 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
         Gun gun = ModItems.BRAZEN_BULL_CANNON.get().getModifiedGun(gunStack);
         this.idealRange = gun.getIdealAttackRange() * 4;
         this.minRange = gun.getMinAttackRange() * 3;
-        if (gun.getGeneral().getWeaponType() == Gun.WeaponType.sniper) minRange = 16.0f;
 
         this.attackRadiusSqr = (float) (this.idealRange * this.idealRange);
 
@@ -102,10 +106,6 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
 
 
 
-
-        this.accuracyModifier = 1.0f;
-        if (shooter.hasEffect(MobEffects.CONFUSION)) accuracyModifier /= 2;
-
         this.burstAmount = 10;
 
         burstDelayMultiplier *= getBurstDelayMultiplier(shooter.level().getDifficulty());
@@ -113,14 +113,6 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
         this.burstTimer = (int) Math.max(1, (10 * burstDelayMultiplier * configBurstMultiplier));
     }
 
-    private int additionalAttackTime(Difficulty difficulty) {
-        return switch(difficulty) {
-            case PEACEFUL -> 6;
-            case EASY -> 3;
-            case NORMAL -> 0;
-            case HARD -> -3;
-        };
-    }
 
     private float getBurstDelayMultiplier(Difficulty difficulty) {
         return switch(difficulty) {
@@ -178,13 +170,22 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
         boolean canSeeTarget = this.shooter.getSensing().hasLineOfSight(target);
         boolean sawTargetPreviously = this.seeTime > 0;
 
-        HitResult raycast = this.shooter.pick(this.idealRange, 0.0F, false);
-        if (raycast.getType() == HitResult.Type.ENTITY) {
-            EntityHitResult entityHit = (EntityHitResult) raycast;
-            if (entityHit.getEntity().getType().is(ModTags.Entities.WHITE_WOLF_MOBS)) {
-                canSeeTarget = false;
+        Vec3 startVector = shooter.getEyePosition(1.0F);
+        Vec3 lookVec = shooter.getLookAngle();
+        Vec3 endVector = startVector.add(lookVec.scale(this.idealRange));
+        AABB boundingBox = new AABB(startVector, endVector);
+
+        LivingEntity hitResult = shooter.level().getEntitiesOfClass(LivingEntity.class, boundingBox, entity -> entity != shooter && entity.isAlive()).stream().min(Comparator.comparingDouble(shooter::distanceToSqr)).orElse(null);
+        if (hitResult instanceof AbstractUnionEntity) {
+            lookingAtTeammateTime += 1;
+            if (lookingAtTeammateTime > 20) { // Change position after 3s to prevent mobs from idling for too long
+                this.shooter.getMoveControl().strafe(-1.0F, this.shooter.getRandom().nextBoolean() ? 0.75F : -0.75F);
             }
         }
+        else {
+            lookingAtTeammateTime = 0;
+        }
+
 
 
         if (canSeeTarget != sawTargetPreviously) {
@@ -195,11 +196,9 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
             ++this.seeTime;
         } else if (canSeeTarget) {
             this.lastKnownPosition = new Vec3(target.getX(), target.getY(), target.getZ());
-            overshootTicks = 60;
             ++this.seeTime;
         } else {
             --this.seeTime;
-            --overshootTicks;
         }
 
 
@@ -219,8 +218,10 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
 
         if (currentAmmoClip <= 0) {
             if (!this.isReloading) {
-                Vec3 coverLocation = findCoverLocation();
-                this.shooter.getNavigation().moveTo(coverLocation.x, coverLocation.y, coverLocation.z, this.speedModifier);
+                Vec3 vec3 = DefaultRandomPos.getPos(this.shooter, 6, 4);
+                if (vec3 != null) {
+                    this.shooter.getNavigation().moveTo(vec3.x, vec3.y, vec3.z, this.speedModifier * 1.5);
+                }
 
                 this.isReloading = true;
                 this.reloadTick = gun.getReloads().getReloadTimer();
@@ -234,23 +235,21 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
             } else {
                 this.shooter.getNavigation().stop();
                 --this.reloadTick;
+
+                if (shooter.isEnraged() && !shooter.hasEffect(MobEffects.CONFUSION)) {  // Cannot create fire inside Choke Bombs
+                    IncendiaryGrenadeRing.spawnFlameParticles(shooter.level(), shooter.getPosition(0), 4f, 1f, shooter.getRandom());
+                    IncendiaryGrenadeRing.applyEffects(shooter.level(), shooter.getPosition(0), 4f);
+                }
             }
             return;
         }
 
         boolean inRange = distanceToTarget <= this.attackRadiusSqr;
-        boolean tooClose = distanceToTarget < (this.minRange * this.minRange) * 2;
+        boolean tooClose = distanceToTarget < (10 * 10);
         boolean isMovingFast = this.shooter.getDeltaMovement().horizontalDistanceSqr() > 0.01;
         boolean isNavigating = !this.shooter.getNavigation().isDone();
 
-        if (inRange && canSeeTarget) {
-            Vec3 toTarget = target.getEyePosition().subtract(shooter.position()).normalize();
-            shooter.lookAt(EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
-            //shooter.lookAt(EntityAnchorArgument.Anchor.EYES, shooter.getLookAngle().lerp(toTarget, TURN_SPEED).normalize());
-            //shooter.getLookControl().setLookAt(shooter, 3f, 3f);
-        }
-
-        if (!inRange || !canSeeTarget && overshootTicks <= 0) {
+        if (!inRange || !canSeeTarget) {
             if (this.shooter.tickCount % 20 == 0 || this.shooter.getNavigation().isDone()) {
                 this.shooter.getNavigation().moveTo(target, this.speedModifier * 1.2);
             }
@@ -267,8 +266,12 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
             this.shooter.getNavigation().stop();
         }
 
+        this.shouldStrafeBackwards = (tooClose && !shooter.isCharging());
+        this.shooter.getMoveControl().strafe(this.shouldStrafeBackwards ? -1.0F : 0.0F, 0.0F);
+
+
         if (canSeeTarget && !isMovingFast) {
-            //updateSmoothRotation(target);
+            updateSmoothRotation(target);
             if (this.aimingStabilityTimer < MIN_AIM_TIME) {
                 this.aimingStabilityTimer++;
             }
@@ -280,20 +283,19 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
 
         boolean isStableAndAimed = this.aimingStabilityTimer >= MIN_AIM_TIME;
 
-        if (!tooClose) {
-            this.shooter.getNavigation().moveTo(target, this.speedModifier * 0.5);
+        if (!tooClose && !isNavigating) {
+            this.shooter.getNavigation().moveTo(target, this.speedModifier);
         }
 
-        if (target.distanceToSqr(this.shooter) < 3.0*3.0 && this.melee_timer <= 0 ) {
+        // MELEE
+        if (target.distanceToSqr(this.shooter) < 3.0 * 3.0 && this.melee_timer <= 0 ) {
             this.shooter.getLookControl().setLookAt(target);
-//            if (this.shooter instanceof AbstractGravekeeperGunnerEntity animatable) {
-//                animatable.triggerAnim("Gun Melee", "gun_melee");
-//            }
             target.hurt(this.shooter.damageSources().mobAttack(this.shooter), (float) this.shooter.getAttributeBaseValue(Attributes.ATTACK_DAMAGE));
             this.melee_timer = 20;
             this.attackTime = this.attackTime + 15;
-        } else if ((canSeeTarget && this.seeTime >= 5 && isStableAndAimed) || overshootTicks > 0) {
+        }
 
+        else if (canSeeTarget && this.seeTime >= 5 && isStableAndAimed) {
             if (currentAmmoClip > 0) {
                 if (--this.attackTime <= 0) {
                     if (!this.shooter.hasEffect(ModEffects.BLINDED.get())) {
@@ -303,6 +305,43 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
             }
         }
     }
+
+
+    private void shoot(LivingEntity target, Gun gun) {
+        ItemStack heldItem = ModItems.BRAZEN_BULL_CANNON.get().getDefaultInstance();
+        float accuracy = this.accuracyModifier;
+        if (shooter.hasEffect(MobEffects.CONFUSION)) accuracy /= 2;
+        AIGunEvent.performGunAttack(this.shooter, target, heldItem, gun, accuracy);
+
+        int baseRate = gun.getGeneral().getRate() + 1;
+        int ammoCount = gun.getReloads().getMaxAmmo();
+        float configMultiplier = Config.COMMON.gameplay.mobFireRateMultiplier.get().floatValue();
+
+        this.attackTime = (int)(baseRate * configMultiplier);
+
+        if (this.shot_count >= Math.floor((double) ammoCount / 5 * burstMultiplier + Math.random() * 2 - 1)) {
+            this.attackTime = (int) (this.attackTime + Math.random() * 10 + 15);
+            this.shot_count = 0;
+        }
+
+
+        this.shot_count++;
+
+
+        consumeAmmo(heldItem);
+        ejectCasing(this.shooter.level(), this.shooter, false);
+
+        ResourceLocation fireSound = gun.getSounds().getFire();
+        if(fireSound != null) {
+            double posX = this.shooter.getX();
+            double posY = this.shooter.getY() + this.shooter.getEyeHeight();
+            double posZ = this.shooter.getZ();
+            float volume = Config.COMMON.gameplay.mobGunfireVolume.get();
+            float pitch = 0.9F + this.shooter.level().random.nextFloat() * 0.2F;
+            this.shooter.level().playSound(null, posX, posY, posZ, SoundEvent.createVariableRangeEvent(fireSound), SoundSource.HOSTILE, volume - 0.5F, pitch);
+        }
+    }
+
 
 
     private void updateSmoothRotation(LivingEntity target) {
@@ -331,49 +370,7 @@ public class BrazenBullCannonAttackGoal<T extends BrazenBullEntity> extends Goal
         this.shooter.yHeadRotO = this.shooter.yHeadRot;
     }
 
-    private void shoot(LivingEntity target, Gun gun) {
-        ItemStack heldItem = ModItems.BRAZEN_BULL_CANNON.get().getDefaultInstance();
-        AIGunEvent.performGunAttack(this.shooter, target, heldItem, gun, this.accuracyModifier);
-
-        int baseRate = gun.getGeneral().getRate() + 1;
-        int ammoCount = gun.getReloads().getMaxAmmo();
-        float configMultiplier = Config.COMMON.gameplay.mobFireRateMultiplier.get().floatValue();
-
-        this.attackTime = (int)(baseRate * configMultiplier);
-
-        if (this.shot_count >= Math.floor((double) ammoCount / 5 * burstMultiplier + Math.random() * 2 - 1)) {
-            this.attackTime = (int) (this.attackTime + Math.random() * 10 + 15);
-            this.shot_count = 0;
-        }
-
-//        if (this.shooter instanceof AbstractGravekeeperGunnerEntity animatable) {
-//            animatable.triggerAnim("Shoot", "shoot");
-//        }
-
-        this.shot_count++;
-
-
-        consumeAmmo(heldItem);
-        ejectCasing(this.shooter.level(), this.shooter, false);
-
-        ResourceLocation fireSound = gun.getSounds().getFire();
-        if(fireSound != null) {
-            double posX = this.shooter.getX();
-            double posY = this.shooter.getY() + this.shooter.getEyeHeight();
-            double posZ = this.shooter.getZ();
-            float volume = Config.COMMON.gameplay.mobGunfireVolume.get();
-            float pitch = 0.9F + this.shooter.level().random.nextFloat() * 0.2F;
-            this.shooter.level().playSound(null, posX, posY, posZ, SoundEvent.createVariableRangeEvent(fireSound), SoundSource.HOSTILE, volume - 0.5F, pitch);
-        }
-    }
-
     private void consumeAmmo(ItemStack itemStack) {
         --currentAmmoClip;
-    }
-
-    private Vec3 findCoverLocation() {
-        Vec3 targetPos = new Vec3(this.shooter.getTarget().getX(), this.shooter.getTarget().getY(), this.shooter.getTarget().getZ());
-        Vec3 mobPos = this.shooter.position();
-        return mobPos.add(mobPos.subtract(targetPos).normalize().scale(3));
     }
 }

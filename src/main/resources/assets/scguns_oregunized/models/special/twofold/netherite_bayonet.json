@@ -1,0 +1,61 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/twofold"
+	},
+	"elements": [
+		{
+			"name": "netherite_bayonet",
+			"from": [7.61098, 1.875, -2.925],
+			"to": [7.61098, 3.425, 7.325],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 9]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.75], "texture": "#0"},
+				"east": {"uv": [0, 2, 5.25, 2.75], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.75], "texture": "#0"},
+				"west": {"uv": [5.25, 2, 0, 2.75], "texture": "#0"},
+				"up": {"uv": [0, 5.25, 0, 0], "texture": "#0"},
+				"down": {"uv": [0, 5.25, 0, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "netherite_bayonet",
+			"from": [8.36098, 1.875, -2.925],
+			"to": [8.36098, 3.425, 7.325],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 9]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.75], "texture": "#0"},
+				"east": {"uv": [0, 2, 5.25, 2.75], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.75], "texture": "#0"},
+				"west": {"uv": [5.25, 2, 0, 2.75], "texture": "#0"},
+				"up": {"uv": [0, 5.25, 0, 0], "texture": "#0"},
+				"down": {"uv": [0, 5.25, 0, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "netherite_bayonet",
+			"from": [7.36098, 2.45, 5.825],
+			"to": [8.61098, 3.45, 6.325],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 9]},
+			"faces": {
+				"north": {"uv": [1, 14.5, 1.5, 15], "texture": "#0"},
+				"east": {"uv": [10, 15, 10.25, 15.5], "texture": "#0"},
+				"south": {"uv": [1.5, 14.5, 2, 15], "texture": "#0"},
+				"west": {"uv": [15, 10, 15.25, 10.5], "texture": "#0"},
+				"up": {"uv": [10.5, 15, 11, 15.25], "texture": "#0"},
+				"down": {"uv": [15, 10.5, 15.5, 10.75], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "netherite_bayonet",
+			"origin": [8.475, 0.4, 13.25],
+			"scope": 0,
+			"color": 2,
+			"children": [0, 1, 2]
+		}
+	]
+}

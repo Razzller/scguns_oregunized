@@ -7,6 +7,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.razetka.scguns_oregunized.client.ModModelLayers;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.ManadelEyesLayer;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.ShredderEyesLayer;
 
 import static net.razetka.scguns_oregunized.ScGunsOregunized.MOD_ID;
 
@@ -16,6 +18,7 @@ public class ShredderRenderer extends MobRenderer<ShredderEntity, ShredderModel<
 
     public ShredderRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new ShredderModel<>(pContext.bakeLayer(ModModelLayers.SHREDDER_LAYER)), 0.3f);
+        this.addLayer(new ShredderEyesLayer<>(this));
     }
 
     @Override

@@ -3,6 +3,9 @@
     "scguns_oregunized:lead_round",
     "scguns_oregunized:lead_slug",
     "scguns_oregunized:incendiary_round",
-    "oreganized:lead_nugget"
+    "scguns_oregunized:flare_round",
+    "oreganized:lead_nugget",
+    "oreganized:shrapnel_bomb",
+    "minecraft:tnt"
   ]
 }

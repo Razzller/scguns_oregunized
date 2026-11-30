@@ -1,8 +1,6 @@
-package net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper;// Made with Blockbench 5.1.4
+package net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper;// Made with Blockbench 5.1.6
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-
-
 
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HierarchicalModel;
@@ -18,12 +16,12 @@ import top.ribs.scguns.item.GunItem;
 
 public class GatekeeperModelOld<T extends GatekeeperEntity> extends HierarchicalModel<T> implements ArmedModel {
 	public final ModelPart root;
-	private final ModelPart head;
 	private final ModelPart body;
 	private final ModelPart right_arm;
 	private final ModelPart left_arm;
-	private final ModelPart right_leg;
+	private final ModelPart head;
 	private final ModelPart left_leg;
+	private final ModelPart right_leg;
 
 	private final PartPose headDefault;
 	private final PartPose leftArmDefault;
@@ -34,11 +32,11 @@ public class GatekeeperModelOld<T extends GatekeeperEntity> extends Hierarchical
 	public GatekeeperModelOld(ModelPart root) {
 		this.root = root;
 		this.body = root.getChild("body");
-		this.head = body.getChild("head");
-		this.right_arm = body.getChild("right_hand");
-		this.left_arm = body.getChild("left_hand");
-		this.right_leg = root.getChild("right_leg");
+		this.right_arm = this.body.getChild("right_hand");
+		this.left_arm = this.body.getChild("left_hand");
+		this.head = this.body.getChild("head");
 		this.left_leg = root.getChild("left_leg");
+		this.right_leg = root.getChild("right_leg");
 
 		this.headDefault = this.head.storePose();
 		this.leftArmDefault = this.left_arm.storePose();
@@ -46,43 +44,44 @@ public class GatekeeperModelOld<T extends GatekeeperEntity> extends Hierarchical
 		this.leftLegDefault = this.left_leg.storePose();
 		this.rightLegDefault = this.right_leg.storePose();
 	}
+
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
 		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 21).addBox(-6.0F, -15.0F, -2.0F, 12.0F, 11.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(54, 46).addBox(-3.0F, -4.0F, -2.0F, 6.0F, 4.0F, 0.0F, new CubeDeformation(0.0F))
 		.texOffs(54, 12).addBox(-4.5F, -4.0F, -1.5F, 9.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 14.0F, -1.0F));
 
-		PartDefinition cube_r1 = body.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(0, 52).addBox(-2.5F, -3.5F, -3.5F, 5.0F, 7.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(6.0F, -15.5F, 1.0F, 0.0F, 0.0F, 0.7854F));
+		PartDefinition cube_r1 = body.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(0, 38).mirror().addBox(-2.5F, -3.5F, -3.5F, 5.0F, 7.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(6.0F, -15.5F, 1.0F, 0.0F, 0.0F, 0.7854F));
 
 		PartDefinition cube_r2 = body.addOrReplaceChild("cube_r2", CubeListBuilder.create().texOffs(0, 38).addBox(-2.5F, -3.5F, -3.5F, 5.0F, 7.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-6.0F, -15.5F, 1.0F, 0.0F, 0.0F, -0.7854F));
 
-		PartDefinition right_hand = body.addOrReplaceChild("right_hand", CubeListBuilder.create().texOffs(36, 12).addBox(-4.125F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F))
-		.texOffs(54, 37).addBox(-5.125F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.5F, -14.0F, 1.0F));
+		PartDefinition cube_r3 = body.addOrReplaceChild("cube_r3", CubeListBuilder.create().texOffs(54, 46).addBox(-3.0F, 0.25F, 0.0F, 6.0F, 4.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -4.25F, -1.75F, -0.1745F, 0.0F, 0.0F));
 
-		PartDefinition left_hand = body.addOrReplaceChild("left_hand", CubeListBuilder.create().texOffs(36, 33).addBox(0.0F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F))
-		.texOffs(24, 38).addBox(4.0F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(5.5F, -14.0F, 1.0F));
+		PartDefinition right_hand = body.addOrReplaceChild("right_hand", CubeListBuilder.create().texOffs(36, 12).addBox(-4.0F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F))
+		.texOffs(54, 37).addBox(-5.0F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.5F, -14.0F, 1.0F));
+
+		PartDefinition left_hand = body.addOrReplaceChild("left_hand", CubeListBuilder.create().texOffs(54, 37).mirror().addBox(4.0F, 5.0F, -2.5F, 1.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(36, 12).mirror().addBox(0.0F, -2.0F, -2.5F, 4.0F, 16.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.5F, -14.0F, 1.0F));
 
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(81, 0).addBox(-6.5F, -8.625F, 0.0F, 2.0F, 4.0F, 0.0F, new CubeDeformation(0.0F))
 		.texOffs(77, 0).addBox(4.5F, -8.625F, 0.0F, 2.0F, 4.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -15.0F, 1.0F));
 
-		PartDefinition cube_r3 = head.addOrReplaceChild("cube_r3", CubeListBuilder.create().texOffs(32, 0).addBox(-5.25F, -8.0F, -4.5F, 10.0F, 2.0F, 10.0F, new CubeDeformation(0.0F))
+		PartDefinition cube_r4 = head.addOrReplaceChild("cube_r4", CubeListBuilder.create().texOffs(32, 0).addBox(-5.25F, -8.0F, -4.5F, 10.0F, 2.0F, 10.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 0).addBox(-4.25F, -6.0F, -3.5F, 8.0F, 12.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.125F, -6.0F, -0.5F, 0.0F, 0.7854F, 0.0F));
 
-		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(24, 54).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-		.texOffs(54, 50).addBox(-2.5F, 8.0F, -3.5F, 5.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(3.0F, 14.0F, 0.0F));
+		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(24, 51).mirror().addBox(-2.5F, 8.0F, -3.5F, 5.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(54, 21).mirror().addBox(-2.5F, 0.0F, -2.5F, 5.0F, 10.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(3.0F, 14.0F, 0.0F));
 
-		PartDefinition cube_r4 = left_leg.addOrReplaceChild("cube_r4", CubeListBuilder.create().texOffs(24, 47).addBox(0.5F, -1.0F, -1.0F, 4.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-2.5F, 1.0F, -2.5F, -0.7854F, 0.0F, 0.0F));
+		PartDefinition cube_r5 = left_leg.addOrReplaceChild("cube_r5", CubeListBuilder.create().texOffs(44, 54).mirror().addBox(1.5F, -1.0F, -1.0F, 4.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-9.5F, 1.0F, -2.5F, -0.7854F, 0.0F, 0.0F));
 
 		PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(54, 21).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
 		.texOffs(24, 51).addBox(-2.5F, 8.0F, -3.5F, 5.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-3.0F, 14.0F, 0.0F));
 
-		PartDefinition cube_r5 = right_leg.addOrReplaceChild("cube_r5", CubeListBuilder.create().texOffs(44, 54).addBox(-5.5F, -1.0F, -1.0F, 4.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(3.5F, 1.0F, -2.5F, -0.7854F, 0.0F, 0.0F));
+		PartDefinition cube_r6 = right_leg.addOrReplaceChild("cube_r6", CubeListBuilder.create().texOffs(44, 54).addBox(-5.5F, -1.0F, -1.0F, 4.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(9.5F, 1.0F, -2.5F, -0.7854F, 0.0F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
-
 
 
 	@Override

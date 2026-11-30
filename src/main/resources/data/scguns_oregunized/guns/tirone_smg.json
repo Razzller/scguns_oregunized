@@ -2,8 +2,8 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 5.5,
-      "zOffset": -4.7,
+      "yOffset": 5.2,
+      "zOffset": -3.0,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -20,6 +20,9 @@
   },
   "modules": {
     "attachments": {
+      "stock": {
+        "scale": 0.0
+      },
       "barrel": {
         "yOffset": 5.5,
         "zOffset": -6.2

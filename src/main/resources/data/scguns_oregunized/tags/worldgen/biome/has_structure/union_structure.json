@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#has_structure/village_desert",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:desert",
+    "minecraft:plains",
+    "minecraft:snowy_plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "#minecraft:is_savanna",
+    {
+      "id": "#c:plains",
+      "required": false
+    },
+    {
+      "id": "#c:is_plains",
+      "required": false
+    },
+    {
+      "id": "#c:savanna",
+      "required": false
+    },
+    {
+      "id": "#c:is_savanna",
+      "required": false
+    }  ]
+}

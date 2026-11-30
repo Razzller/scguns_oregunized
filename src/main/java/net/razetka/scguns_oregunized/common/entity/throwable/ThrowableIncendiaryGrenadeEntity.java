@@ -2,6 +2,7 @@ package net.razetka.scguns_oregunized.common.entity.throwable;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -58,6 +59,8 @@ public class ThrowableIncendiaryGrenadeEntity extends ThrowableGrenadeEntity
         }
 
         if (ringActive) {
+            if (this.isInWater()) return;
+
             ringTicks++;
             emitRingParticles();
             applyEffects();
@@ -87,7 +90,6 @@ public class ThrowableIncendiaryGrenadeEntity extends ThrowableGrenadeEntity
         if (!this.level().isClientSide) {
             Vec3 center = this.position();
             IncendiaryGrenadeRing.applyEffects(this.level(), center, this.explosionRadius);
-            //IncendiaryGrenadeRing.extinguishFireInArea(this.level(), center, this.explosionRadius);
         }
     }
 

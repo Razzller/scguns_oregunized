@@ -19,9 +19,9 @@ import java.util.List;
 
 public class IncendiaryGrenadeRing {
 
-    private static final double PARTICLE_RENDER_DISTANCE = 256.0;
-    private static final int BASE_FLAME_PARTICLES = 20;
-    private static final int BASE_ASH_PARTICLES = 10;
+    private static final double PARTICLE_RENDER_DISTANCE = 32.0;
+    private static final int BASE_FLAME_PARTICLES = 10;
+    private static final int BASE_ASH_PARTICLES = 5;
 
     public static void spawnFlameParticles(Level level, Vec3 center, double radius, float intensity, RandomSource random) {
         if (level.isClientSide) return;

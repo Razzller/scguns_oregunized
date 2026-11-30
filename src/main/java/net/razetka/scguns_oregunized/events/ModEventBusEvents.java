@@ -16,10 +16,12 @@ import net.razetka.scguns_oregunized.common.entity.mobs.centurion.CenturionEntit
 import net.razetka.scguns_oregunized.common.entity.mobs.centurion.CenturionModel;
 import net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper.GatekeeperEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper.GatekeeperModel;
-import net.razetka.scguns_oregunized.common.entity.mobs.incinerator.IncineratorEntity;
-import net.razetka.scguns_oregunized.common.entity.mobs.incinerator.IncineratorModel;
+import net.razetka.scguns_oregunized.common.entity.mobs.firebug.FirebugEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.firebug.FirebugModel;
 import net.razetka.scguns_oregunized.common.entity.mobs.manadel.ManadelEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.manadel.ManadelModel;
+import net.razetka.scguns_oregunized.common.entity.mobs.raven.RavenEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.raven.RavenModel;
 import net.razetka.scguns_oregunized.common.entity.mobs.shredder.ShredderEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.shredder.ShredderModel;
 import net.razetka.scguns_oregunized.common.entity.mobs.shredder.hijacked.HijackedShredderEntity;
@@ -35,7 +37,7 @@ public class ModEventBusEvents {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.TIRONE.get(), TironeEntity.createAttributes().build());
-        event.put(ModEntities.INCINERATOR.get(), IncineratorEntity.createAttributes().build());
+        event.put(ModEntities.FIREBUG.get(), FirebugEntity.createAttributes().build());
         event.put(ModEntities.GATEKEEPER.get(), GatekeeperEntity.createAttributes().build());
         event.put(ModEntities.CENTURION.get(), CenturionEntity.createAttributes().build());
         event.put(ModEntities.BRAZEN_BULL.get(), BrazenBullEntity.createAttributes().build());
@@ -45,12 +47,13 @@ public class ModEventBusEvents {
         event.put(ModEntities.BOMBER.get(), BomberEntity.createAttributes().build());
         event.put(ModEntities.MANADEL.get(), ManadelEntity.createAttributes().build());
         event.put(ModEntities.ARCHON.get(), ArchonEntity.createAttributes().build());
+        event.put(ModEntities.RAVEN.get(), RavenEntity.createAttributes().build());
     }
 
     @SubscribeEvent
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModModelLayers.TIRONE_LAYER, TironeModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.INCINERATOR_LAYER, IncineratorModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.INCINERATOR_LAYER, FirebugModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.GATEKEEPER, GatekeeperModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.CENTURION_LAYER, CenturionModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.BRAZEN_BULL_LAYER, BrazenBullModel::createBodyLayer);
@@ -60,5 +63,6 @@ public class ModEventBusEvents {
         event.registerLayerDefinition(ModModelLayers.BOMBER_LAYER, BomberModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MANADEL_LAYER, ManadelModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.ARCHON_LAYER, ArchonModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.RAVEN_LAYER, RavenModel::createBodyLayer);
     }
 }

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "scguns_oregunized:mauvite_plated_bricks"
+  },
+  "result": "scguns_oregunized:mauvite_plated_brick_stairs",
+  "count": 1
+}

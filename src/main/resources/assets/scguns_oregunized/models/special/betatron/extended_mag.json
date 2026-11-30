@@ -1,0 +1,47 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/betatron"
+	},
+	"elements": [
+		{
+			"name": "extended_mag",
+			"from": [6.37291, -3.1114, 18.7],
+			"to": [7.37291, 2.4886, 21.375],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 12]},
+			"faces": {
+				"north": {"uv": [1, 7.5, 1.5, 10.25], "texture": "#0"},
+				"east": {"uv": [2, 0, 3.25, 2.75], "texture": "#0"},
+				"south": {"uv": [1.5, 8.5, 2, 11.25], "texture": "#0"},
+				"west": {"uv": [2, 3, 3.25, 5.75], "texture": "#0"},
+				"up": {"uv": [4.5, 11.75, 4, 10.5], "texture": "#0"},
+				"down": {"uv": [5, 10.5, 4.5, 11.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "extended_mag",
+			"from": [6.24791, -3.6114, 18.575],
+			"to": [7.49791, -3.1114, 21.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 12]},
+			"faces": {
+				"north": {"uv": [12, 7, 12.75, 7.25], "texture": "#0"},
+				"east": {"uv": [11.5, 9, 13, 9.25], "texture": "#0"},
+				"south": {"uv": [7.5, 12, 8.25, 12.25], "texture": "#0"},
+				"west": {"uv": [11.5, 9.5, 13, 9.75], "texture": "#0"},
+				"up": {"uv": [3.25, 10, 2.5, 8.5], "texture": "#0"},
+				"down": {"uv": [9.25, 7.5, 8.5, 9], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "extended_mag",
+			"origin": [7.85, -6.225, 13.8369],
+			"scope": 0,
+			"color": 1,
+			"children": [0, 1]
+		}
+	]
+}

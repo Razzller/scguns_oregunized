@@ -14,25 +14,23 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.ai.util.AirAndWaterRandomPos;
-import net.minecraft.world.entity.ai.util.HoverRandomPos;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.razetka.scguns_oregunized.common.entity.mobs.zGoals.NearestTagAttackableTargetGoal;
+import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractOrderEntity;
 import net.razetka.scguns_oregunized.init.ModSounds;
 import net.razetka.scguns_oregunized.init.ModTags;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 
-public class ShredderEntity extends Monster {
-    boolean isCharging = false;
+import static net.razetka.scguns_oregunized.init.ModTags.Entities.STELLAR_ORDER_HOSTILE_TO;
+
+public class ShredderEntity extends AbstractOrderEntity {
+    static boolean isCharging = false;
     @Nullable Mob owner;
     int limitedLifeTime = 0;
 
@@ -62,13 +60,14 @@ public class ShredderEntity extends Monster {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(4, new ShredderChargeAttackGoal(this));
+        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, owner, 8f, 2f));
         this.goalSelector.addGoal(8, new RandomMoveGoal(this));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
         this.targetSelector.addGoal(1, new CopyOwnerTargetGoal(this));
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.targetSelector.addGoal(4, new NearestTagAttackableTargetGoal(this, LivingEntity.class, true, ModTags.Entities.STELLAR_ORDER_HOSTILE_TO));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class , true, (entity) -> entity.getType().is(STELLAR_ORDER_HOSTILE_TO)));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -82,14 +81,14 @@ public class ShredderEntity extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 48F);
     }
 
-    public class ShredderChargeAttackGoal extends Goal {
+    public static class ShredderChargeAttackGoal extends Goal {
         private final ShredderEntity shredder;
         private int cooldown;
 
         public ShredderChargeAttackGoal(ShredderEntity pShredder) {
             this.setFlags(EnumSet.of(Flag.MOVE));
             this.shredder = pShredder;
-            cooldown = 80;
+            cooldown = 0;
         }
 
 
@@ -124,6 +123,7 @@ public class ShredderEntity extends Monster {
 
         public void stop() {
             isCharging = false;
+            cooldown = 10;
         }
 
         public boolean requiresUpdateEveryTick() {
@@ -150,12 +150,6 @@ public class ShredderEntity extends Monster {
             }
         }
     }
-
-
-//    @Override
-//    protected @org.jetbrains.annotations.Nullable SoundEvent getAmbientSound() {
-//        return ModSounds.SHREDDER_LOOP.get();
-//    }
 
     @Override
     public float getVoicePitch() {
@@ -190,53 +184,92 @@ public class ShredderEntity extends Monster {
         return hitResult.distanceTo(this);
     }
 
-    public class ShredderMoveControl extends MoveControl {
+    public static class ShredderMoveControl extends MoveControl {
+        ShredderEntity shredder;
         public ShredderMoveControl(ShredderEntity shredder) {
             super(shredder);
+            this.shredder = shredder;
         }
 
         public void tick() {
             if (this.operation == Operation.MOVE_TO) {
-                Vec3 vec3 = new Vec3(this.wantedX - ShredderEntity.this.getX(), this.wantedY - ShredderEntity.this.getY(), this.wantedZ - ShredderEntity.this.getZ());
+                Vec3 vec3 = new Vec3(this.wantedX - shredder.getX(), this.wantedY - shredder.getY(), this.wantedZ - shredder.getZ());
                 double d0 = vec3.length();
-                if (this.canReach(vec3, Mth.ceil(d0))) {
-                    if (d0 < ShredderEntity.this.getBoundingBox().getSize()) {
-                        this.operation = Operation.WAIT;
-                        ShredderEntity.this.setDeltaMovement(ShredderEntity.this.getDeltaMovement().scale(0.5D));
+                if (d0 < shredder.getBoundingBox().getSize()) {
+                    this.operation = Operation.WAIT;
+                    shredder.setDeltaMovement(shredder.getDeltaMovement().scale(0.5D));
+                } else {
+                    shredder.setDeltaMovement(shredder.getDeltaMovement().add(vec3.scale(1.35f * 0.05D / d0)));
+                    if (shredder.getTarget() == null) {
+                        Vec3 deltaMov = shredder.getDeltaMovement();
+                        shredder.setYRot(-((float) Mth.atan2(deltaMov.x, deltaMov.z)) * (180F / (float) Math.PI));
+                        shredder.yBodyRot = shredder.getYRot();
                     } else {
-                        ShredderEntity.this.setDeltaMovement(ShredderEntity.this.getDeltaMovement().add(vec3.scale(1.35f * 0.05D / d0)));
-                        if (ShredderEntity.this.getTarget() == null) {
-                            Vec3 deltaMov = ShredderEntity.this.getDeltaMovement();
-                            ShredderEntity.this.setYRot(-((float) Mth.atan2(deltaMov.x, deltaMov.z)) * (180F / (float) Math.PI));
-                            ShredderEntity.this.yBodyRot = ShredderEntity.this.getYRot();
-                        } else {
-                            double d2 = ShredderEntity.this.getTarget().getX() - ShredderEntity.this.getX();
-                            double d1 = ShredderEntity.this.getTarget().getZ() - ShredderEntity.this.getZ();
-                            ShredderEntity.this.setYRot(-((float) Mth.atan2(d2, d1)) * (180F / (float) Math.PI));
-                            ShredderEntity.this.yBodyRot = ShredderEntity.this.getYRot();
-                        }
+                        double d2 = shredder.getTarget().getX() - shredder.getX();
+                        double d1 = shredder.getTarget().getZ() - shredder.getZ();
+                        shredder.setYRot(-((float) Mth.atan2(d2, d1)) * (180F / (float) Math.PI));
+                        shredder.yBodyRot = shredder.getYRot();
                     }
                 }
-                else {
-                    this.operation = MoveControl.Operation.WAIT;
-                }
             }
-        }
-
-        private boolean canReach(Vec3 pPos, int pLength) {
-            AABB aabb = ShredderEntity.this.getBoundingBox();
-
-            for(int i = 1; i < pLength; ++i) {
-                aabb = aabb.move(pPos);
-                if (!ShredderEntity.this.level().noCollision(ShredderEntity.this, aabb)) {
-                    return false;
-                }
-            }
-            return true;
         }
     }
 
-    class CopyOwnerTargetGoal extends TargetGoal {
+    static class FollowOwnerGoal extends Goal {
+        private final ShredderEntity shredder;
+        private final LivingEntity owner;
+        private final float startDistance;
+        private final float stopDistance;
+        private int timeToRecalcPath;
+
+        public FollowOwnerGoal(ShredderEntity shredder, LivingEntity owner, float pStartDistance, float pStopDistance) {
+            this.shredder = shredder;
+            this.owner = owner;
+            this.startDistance = pStartDistance;
+            this.stopDistance = pStopDistance;
+        }
+
+
+        @Override
+        public boolean canUse() {
+            if (owner == null || !owner.isAlive()) return false;
+
+            return shredder.distanceTo(owner) > startDistance &&
+                    !unableToMove();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (shredder.navigation.isDone()) {
+                return false;
+            } else if (this.unableToMove()) {
+                return false;
+            } else {
+                return !(shredder.distanceToSqr(this.owner) <= (double)(this.stopDistance * this.stopDistance));
+            }
+        }
+
+        private boolean unableToMove() {
+            return this.shredder.isPassenger() || this.shredder.isLeashed();
+        }
+
+        @Override
+        public void start() {
+            super.start();
+            this.timeToRecalcPath = 0;
+        }
+
+        @Override
+        public void tick() {
+            if (--this.timeToRecalcPath <= 0) {
+                this.timeToRecalcPath = this.adjustedTickDelay(10);
+                Vec3 vec3 = owner.getEyePosition();
+                shredder.moveControl.setWantedPosition(vec3.x, vec3.y, vec3.z, 1.0D);
+            }
+        }
+    }
+
+    private class CopyOwnerTargetGoal extends TargetGoal {
         private final TargetingConditions copyOwnerTargeting = TargetingConditions.forNonCombat().ignoreLineOfSight().ignoreInvisibilityTesting();
 
         public CopyOwnerTargetGoal(PathfinderMob pMob) {
@@ -255,7 +288,7 @@ public class ShredderEntity extends Monster {
         }
     }
 
-    public class RandomMoveGoal extends Goal {
+    public static class RandomMoveGoal extends Goal {
         private final ShredderEntity shredder;
         public RandomMoveGoal(ShredderEntity pShredder) {
             this.shredder = pShredder;

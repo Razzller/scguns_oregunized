@@ -14,8 +14,9 @@ import net.razetka.scguns_oregunized.common.entity.mobs.bomber.BomberEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.brazen_bull.BrazenBullEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.centurion.CenturionEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.gatekeeper.GatekeeperEntity;
-import net.razetka.scguns_oregunized.common.entity.mobs.incinerator.IncineratorEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.firebug.FirebugEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.manadel.ManadelEntity;
+import net.razetka.scguns_oregunized.common.entity.mobs.raven.RavenEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.shredder.ShredderEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.shredder.hijacked.HijackedShredderEntity;
 import net.razetka.scguns_oregunized.common.entity.mobs.tirone.TironeEntity;
@@ -36,6 +37,7 @@ public class ModEntities {
     public static final RegistryObject<EntityType<LeadRoundProjectileEntity>> LEAD_ROUND_PROJECTILE = registerBasic("lead_round_projectile", LeadRoundProjectileEntity::new);
     public static final RegistryObject<EntityType<IncendiaryRoundProjectileEntity>> INCENDIARY_ROUND_PROJECTILE = registerBasic("incendiary_round_projectile", IncendiaryRoundProjectileEntity::new);
     public static final RegistryObject<EntityType<FlareRoundProjectileEntity>> FLARE_ROUND_PROJECTILE = registerBasic("flare_round_projectile", FlareRoundProjectileEntity::new);
+    public static final RegistryObject<EntityType<IncendiaryPasteProjectileEntity>> INCENDIARY_PASTE_PROJECTILE = registerBasic("incendiary_paste_projectile", IncendiaryPasteProjectileEntity::new);
 
     public static final RegistryObject<EntityType<ThrowableLeadBombEntity>> THROWABLE_LEAD_BOMB = registerBasic("throwable_lead_bomb", ThrowableLeadBombEntity::new);
     public static final RegistryObject<EntityType<ThrowableIncendiaryGrenadeEntity>> THROWABLE_INCENDIARY_GRENADE = registerBasic("throwable_incendiary_grenade", ThrowableIncendiaryGrenadeEntity::new);
@@ -46,9 +48,9 @@ public class ModEntities {
             ENTITIES.register("tirone", () -> EntityType.Builder.of(TironeEntity::new, MobCategory.MONSTER)
                     .sized(0.5F, 1.8F).build("tirone"));
 
-    public static final RegistryObject<EntityType<IncineratorEntity>> INCINERATOR =
-            ENTITIES.register("incinerator", () -> EntityType.Builder.of(IncineratorEntity::new, MobCategory.MONSTER)
-                    .sized(0.5F, 1.8F).build("incinerator"));
+    public static final RegistryObject<EntityType<FirebugEntity>> FIREBUG =
+            ENTITIES.register("firebug", () -> EntityType.Builder.of(FirebugEntity::new, MobCategory.MONSTER)
+                    .sized(0.5F, 1.8F).build("firebug"));
 
     public static final RegistryObject<EntityType<GatekeeperEntity>> GATEKEEPER =
             ENTITIES.register("gatekeeper", () -> EntityType.Builder.of(GatekeeperEntity::new, MobCategory.MONSTER)
@@ -76,17 +78,21 @@ public class ModEntities {
                     .sized(0.35F, 0.65F).build("shredder"));
 
     public static final RegistryObject<EntityType<HijackedShredderEntity>> HIJACKED_SHREDDER =
-            ENTITIES.register("hijacked_shredder", () -> EntityType.Builder.of(HijackedShredderEntity::new, MobCategory.MONSTER)
+            ENTITIES.register("hijacked_shredder", () -> EntityType.Builder.of(HijackedShredderEntity::new, MobCategory.CREATURE)
                     .sized(0.35F, 0.65F).build("hijacked_shredder"));
 
     public static final RegistryObject<EntityType<BomberEntity>> BOMBER =
             ENTITIES.register("bomber", () -> EntityType.Builder.of(BomberEntity::new, MobCategory.MONSTER)
-                    .sized(1.0F, 1.0F).build("bomber"));
+                    .sized(0.8F, 0.8F).build("bomber"));
 
     public static final RegistryObject<EntityType<ArchonEntity>> ARCHON =
             ENTITIES.register("archon", () -> EntityType.Builder.of(ArchonEntity::new, MobCategory.MONSTER)
                     .sized(0.5F, 2.0F).build("archon"));
 
+    public static final RegistryObject<EntityType<RavenEntity>> RAVEN = ENTITIES.register("raven", () ->
+            EntityType.Builder.of((EntityType<RavenEntity> entityType, Level level) -> new RavenEntity(entityType, level), MobCategory.MISC)
+                    .sized(0.3F, 0.8F)
+                    .build("raven"));
 
 
     private static <T extends Entity> RegistryObject<EntityType<T>> registerBasic(String id, BiFunction<EntityType<T>, Level, T> function) {

@@ -28,4 +28,7 @@ public class ModModelLayers {
             new ResourceLocation(MOD_ID, "manadel_layer"), "main");
     public static final ModelLayerLocation ARCHON_LAYER = new ModelLayerLocation(
             new ResourceLocation(MOD_ID, "archon_layer"), "main");
+
+    public static final ModelLayerLocation RAVEN_LAYER = new ModelLayerLocation(
+            new ResourceLocation(MOD_ID, "raven_layer"), "main");
 }

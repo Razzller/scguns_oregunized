@@ -16,6 +16,7 @@
     "meleeReach": 2.5,
     "meleeCooldownTicks": 14,
     "hotBarrelRate": 14,
+    "recoilAdsReduction": 0.5,
     "usesCustomMeleeAnimation": true
   },
   "modules": {
@@ -37,10 +38,11 @@
     }
   },
   "projectile": {
-    "recoilAngle": 3.0,
-    "recoilKick": 1.5,
-    "spread": 2.0,
-    "criticalChance": 0.08,
+    "recoilAngle": 5.0,
+    "recoilKick": 1.75,
+    "alwaysSpread": true,
+    "spread": 1.5,
+    "criticalChance": 0.1,
     "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 7.0,

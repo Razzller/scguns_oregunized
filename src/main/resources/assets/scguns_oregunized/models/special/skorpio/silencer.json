@@ -1,0 +1,75 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/skorpio"
+	},
+	"elements": [
+		{
+			"name": "silencer",
+			"from": [7.41987, 3.14314, -0.66769],
+			"to": [8.69387, 4.41714, -0.14444],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.05687, 3.71189, 0.27644]},
+			"faces": {
+				"north": {"uv": [6.25, 0, 6.625, 0.375], "texture": "#0"},
+				"east": {"uv": [4.75, 7.25, 4.875, 7.625], "texture": "#0"},
+				"south": {"uv": [6.25, 0.5, 6.625, 0.875], "texture": "#0"},
+				"west": {"uv": [7.25, 4.75, 7.375, 5.125], "texture": "#0"},
+				"up": {"uv": [7.625, 5.875, 7.25, 5.75], "texture": "#0"},
+				"down": {"uv": [7.625, 6, 7.25, 6.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "silencer",
+			"from": [7.19238, 2.91564, -0.14444],
+			"to": [8.94238, 4.66564, 3.85556],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.05687, 3.71189, 1.54969]},
+			"faces": {
+				"north": {"uv": [1.25, 5, 1.75, 5.5], "texture": "#0"},
+				"east": {"uv": [3, 2.25, 4, 2.75], "texture": "#0"},
+				"south": {"uv": [5, 1.25, 5.5, 1.75], "texture": "#0"},
+				"west": {"uv": [3, 2.75, 4, 3.25], "texture": "#0"},
+				"up": {"uv": [2.25, 3.75, 1.75, 2.75], "texture": "#0"},
+				"down": {"uv": [3.75, 0.5, 3.25, 1.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "silencer",
+			"from": [6.78287, 2.05339, 2.01606],
+			"to": [6.78287, 3.78239, 2.47106],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 11]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"east": {"uv": [5.5, 7.25, 5.625, 7.625], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"west": {"uv": [6.25, 7.25, 6.375, 7.625], "texture": "#0"},
+				"up": {"uv": [0, 0.125, 0, 0], "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 0.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "silencer",
+			"from": [9.21712, 2.48339, 1.53831],
+			"to": [9.21712, 3.75739, 1.99331],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 7, 11]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"east": {"uv": [7.25, 6.25, 7.375, 6.625], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"west": {"uv": [7.25, 6.75, 7.375, 7.125], "texture": "#0"},
+				"up": {"uv": [0, 0.125, 0, 0], "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 0.125], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "silencer",
+			"origin": [8, -4.89705, 6.62421],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

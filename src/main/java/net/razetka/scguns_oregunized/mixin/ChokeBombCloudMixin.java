@@ -23,9 +23,7 @@ public class ChokeBombCloudMixin {
                 center.add(radius, radius, radius)
         );
 
-        List<? extends Entity> allEntities = level.getEntities((Entity) null, searchArea);
-
-        for (Entity entity : allEntities) {
+        for (Entity entity : level.getEntities((Entity)null, searchArea)) {
             if (entity.getClass() == ThrowableIncendiaryGrenadeEntity.class) {
                 entity.remove(Entity.RemovalReason.DISCARDED);
             }

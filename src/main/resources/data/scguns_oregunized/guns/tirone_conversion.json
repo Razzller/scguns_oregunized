@@ -1,9 +1,9 @@
 {
   "display": {
     "flash": {
-      "size": 1.0,
-      "yOffset": 5.5,
-      "zOffset": -4.7,
+      "size": 1.1,
+      "yOffset": 5.2,
+      "zOffset": -2.0,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -35,14 +35,14 @@
     }
   },
   "projectile": {
-    "recoilAngle": 3.5,
+    "recoilAngle": 4.0,
     "recoilKick": 1.75,
     "spread": 4.0,
     "alwaysSpread": true,
     "criticalChance": 0.05,
     "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
-    "damage": 6.0,
+    "damage": 5.0,
     "damageFalloffStart": 8.0,
     "damageFalloffEnd": 22.0,
     "damageFalloffMinMultiplier": 0.5,

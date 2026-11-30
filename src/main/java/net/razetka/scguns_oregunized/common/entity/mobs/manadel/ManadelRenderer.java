@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.razetka.scguns_oregunized.client.ModModelLayers;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.ManadelEyesLayer;
 
 import static net.razetka.scguns_oregunized.ScGunsOregunized.MOD_ID;
 
@@ -19,6 +20,7 @@ public class ManadelRenderer extends MobRenderer<ManadelEntity, ManadelModel<Man
     public ManadelRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new ManadelModel<>(pContext.bakeLayer(ModModelLayers.MANADEL_LAYER)), 0.5f);
         this.addLayer(new ItemInHandLayer<>(this, pContext.getItemInHandRenderer()));
+        this.addLayer(new ManadelEyesLayer<>(this));
     }
 
     @Override

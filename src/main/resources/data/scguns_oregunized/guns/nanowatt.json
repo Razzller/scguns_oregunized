@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 5.0,
-      "zOffset": -13.0,
+      "zOffset": -5.0,
       "textureLocation": "muzzle_flash_7"
     }
   },
@@ -11,7 +11,7 @@
     "weaponType": "smg",
     "fireMode": "scguns:burst",
     "burstAmount": 3,
-    "burstCooldown": 7,
+    "burstCooldown": 6,
     "gripType": "scguns:one_handed",
     "baseGripType": "scguns:one_handed",
     "rate": 2,

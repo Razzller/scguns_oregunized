@@ -6,6 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.razetka.scguns_oregunized.client.ModModelLayers;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.BomberEyesLayer;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.BrazenBullEyesLayer;
 
 import static net.razetka.scguns_oregunized.ScGunsOregunized.MOD_ID;
 
@@ -15,6 +17,7 @@ public class BomberRenderer extends MobRenderer<BomberEntity, BomberModel<Bomber
 
     public BomberRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new BomberModel<>(pContext.bakeLayer(ModModelLayers.BOMBER_LAYER)), 0.5f);
+        this.addLayer(new BomberEyesLayer<>(this));
     }
 
     @Override

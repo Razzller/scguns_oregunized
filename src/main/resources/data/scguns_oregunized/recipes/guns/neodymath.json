@@ -9,7 +9,7 @@
       "item": "scguns_oregunized:stellar_order_blueprint"
     },
     "gun_internal_1": {
-      "item": "scguns:firing_unit"
+      "item": "scguns:rapid_firing_unit"
     },
     "gun_internal_2": {
       "item": "scguns:heavy_gun_parts"
@@ -18,13 +18,13 @@
       "item": "scguns_oregunized:electrum_gun_frame"
     },
     "gun_top_internal_2": {
-      "item": "oreganized:silver_ingot"
+      "tag": "forge:ingots/silver"
     },
     "gun_grip": {
       "item": "scguns:gun_grip"
     },
     "gun_barrel_1": {
-      "item": "oreganized:electrum_ingot"
+      "tag": "forge:ingots/electrum"
     },
     "gun_barrel_2": {
       "item": "scguns:heavy_gun_barrel"

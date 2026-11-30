@@ -2,7 +2,7 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 3.9,
+      "yOffset": 5.35,
       "zOffset": -3.5,
       "textureLocation": "muzzle_flash_1"
     }
@@ -35,8 +35,8 @@
     },
     "zoom": {
       "fovModifier": 0.6,
-      "yOffset": 7.1,
-      "zOffset": 0.75
+      "yOffset": 5.85,
+      "zOffset": -1.5
     }
   },
   "projectile": {

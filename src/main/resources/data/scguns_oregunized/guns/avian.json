@@ -3,7 +3,7 @@
     "flash": {
       "size": 0.8,
       "yOffset": 4.8,
-      "zOffset": -8.5,
+      "zOffset": -13.0,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -59,7 +59,7 @@
     "casingParticle": "scguns:iron_casing",
     "life": 50,
     "size": 1.0,
-    "speed": 4.5,
+    "speed": 4.0,
     "trailLengthMultiplier": 2.0
   },
   "reloads": {

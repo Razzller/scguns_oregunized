@@ -3,6 +3,11 @@
     "scguns:adjudicator",
     "scguns:subjugator",
     "scguns:dissident",
-    "scguns:praetor"
+    "scguns:praetor",
+
+    {
+      "id": "#scguns_cnc:gravekeeper",
+      "required": false
+    }
   ]
 }

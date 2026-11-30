@@ -8,15 +8,18 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.util.Mth;
 
 
 public class BomberModel<T extends BomberEntity> extends HierarchicalModel<T> {
 	public final ModelPart root;
 	private final ModelPart bone;
+	private final PartPose headDefault;
 
 	public BomberModel(ModelPart root) {
 		this.root = root;
 		this.bone = root.getChild("bone");
+		this.headDefault = this.root.storePose();
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -56,6 +59,14 @@ public class BomberModel<T extends BomberEntity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T pEntity, float pLimbSwing, float pLimbSwingAmount, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) {
+		root.loadPose(headDefault);
 
+		float clampedYaw = Mth.clamp(pNetHeadYaw, -60.0F, 60.0F);
+		float clampedPitch = Mth.clamp(pHeadPitch, -25.0F, 25.0F);
+
+		if (pEntity.isAggressive()) {
+			this.root.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.root.xRot += clampedPitch * ((float) Math.PI / 180F) * 0.5F;
+		}
 	}
 }

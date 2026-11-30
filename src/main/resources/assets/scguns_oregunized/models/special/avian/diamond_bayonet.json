@@ -1,0 +1,47 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/avian"
+	},
+	"elements": [
+		{
+			"name": "diamond_bayonet",
+			"from": [7.6375, 2.15, 0.525],
+			"to": [8.3875, 3.15, 1.025],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [0.75, 8.5, 1, 8.75], "texture": "#0"},
+				"east": {"uv": [8.75, 3.75, 8.875, 4], "texture": "#0"},
+				"south": {"uv": [8.5, 0.75, 8.75, 1], "texture": "#0"},
+				"west": {"uv": [4, 8.75, 4.125, 9], "texture": "#0"},
+				"up": {"uv": [9, 4.125, 8.75, 4], "texture": "#0"},
+				"down": {"uv": [4.5, 8.75, 4.25, 8.875], "texture": "#0"}
+			}
+		},
+		{
+			"name": "diamond_bayonet",
+			"from": [8.0125, 1.35, -8.725],
+			"to": [8.0125, 2.9, 1.525],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"east": {"uv": [0, 2.5, 2.625, 2.875], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.375], "texture": "#0"},
+				"west": {"uv": [2.625, 2.5, 0, 2.875], "texture": "#0"},
+				"up": {"uv": [0, 0, 0, 2.625], "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 2.625], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "diamond_bayonet",
+			"origin": [8, 0.15, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
+}

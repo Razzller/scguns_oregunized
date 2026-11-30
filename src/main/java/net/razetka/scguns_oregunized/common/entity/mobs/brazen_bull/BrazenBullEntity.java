@@ -4,6 +4,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
@@ -24,15 +25,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.razetka.scguns_oregunized.common.entity.mobs.abstractMobs.AbstractUnionEntity;
 import net.razetka.scguns_oregunized.init.ModItems;
+import net.razetka.scguns_oregunized.init.ModSounds;
 import net.razetka.scguns_oregunized.init.ModTags;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.UUID;
 
+import static net.razetka.scguns_oregunized.init.ModTags.Entities.STELLAR_ORDER_HOSTILE_TO;
+import static net.razetka.scguns_oregunized.init.ModTags.Entities.WHITE_WOLF_HOSTILE_TO;
+
 
 public class BrazenBullEntity extends AbstractUnionEntity {
-    public boolean enraged = false;
-
+    private static final EntityDataAccessor<Boolean> IS_ENRAGED =
+            SynchedEntityData.defineId(BrazenBullEntity.class, EntityDataSerializers.BOOLEAN);
     private static final UUID SPEED_MODIFIER_UUID = UUID.fromString("62fe84f9-9779-41e2-951e-35bf9689bbf2");
     private static final EntityDataAccessor<Boolean> CHARGING =
             SynchedEntityData.defineId(BrazenBullEntity.class, EntityDataSerializers.BOOLEAN);
@@ -60,8 +66,10 @@ public class BrazenBullEntity extends AbstractUnionEntity {
                 return super.canUse();
             }
         });
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false,
                 player -> !((Player) player).isCreative() && !player.isSpectator()));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class , true, (entity) -> entity.getType().is(WHITE_WOLF_HOSTILE_TO)));
+
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -79,7 +87,7 @@ public class BrazenBullEntity extends AbstractUnionEntity {
     @Override
     public void tick() {
         super.tick();
-        if (enraged) {
+        if (isEnraged()) {
             spawnSmokeParticles(this);
         }
     }
@@ -89,9 +97,13 @@ public class BrazenBullEntity extends AbstractUnionEntity {
     public boolean hurt(DamageSource pSource, float pAmount) {
         if (pSource.is(DamageTypeTags.IS_FIRE)) return false;
         if (pSource.is(DamageTypeTags.IS_EXPLOSION) && pSource.getEntity() != null && pSource.getEntity() != this) pAmount *= 2;
+        if (pSource.getDirectEntity() != null && pSource.getDirectEntity().getType().is(ModTags.Entities.GATEKEEPER_VULNERABLE_TO)) pAmount *= 2;
 
-        if (this.getHealth() <= this.getMaxHealth() / 2 && !enraged) {
-            enraged = true;
+
+        if (this.getHealth() <= this.getMaxHealth() / 2 && !isEnraged()) {
+            setEnraged(true);
+
+            this.playSound(ModSounds.BRAZEN_BULL_ENRAGED.get());
 
             if (Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).getModifier(SPEED_MODIFIER_UUID) == null) {
                 Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).addPermanentModifier(
@@ -107,7 +119,17 @@ public class BrazenBullEntity extends AbstractUnionEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(CHARGING, false);
+        this.entityData.define(IS_ENRAGED, false);
     }
+
+    public boolean isEnraged() {
+        return this.entityData.get(IS_ENRAGED);
+    }
+
+    public void setEnraged(boolean bool) {
+        this.entityData.set(IS_ENRAGED, bool);
+    }
+
 
     public void setCharging(boolean charging) {
         this.entityData.set(CHARGING, charging);
@@ -142,5 +164,20 @@ public class BrazenBullEntity extends AbstractUnionEntity {
                 );
             }
         }
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return ModSounds.BRAZEN_BULL_IDLE.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource pSource) {
+        return ModSounds.GATEKEEPER_HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.BRAZEN_BULL_ENRAGED.get();
     }
 }

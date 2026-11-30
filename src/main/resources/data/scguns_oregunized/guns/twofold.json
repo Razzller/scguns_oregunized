@@ -1,0 +1,82 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 4.75,
+      "zOffset": -8.5,
+      "textureLocation": "muzzle_flash_5"
+    }
+  },
+  "general": {
+    "weaponType": "magnum",
+    "fireMode": "scguns:burst",
+    "burstAmount": 2,
+    "burstCooldown": 24,
+    "gripType": "scguns:two_handed",
+    "baseGripType": "scguns:two_handed",
+    "rate": 3,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 20,
+    "hotBarrelRate": 4
+  },
+  "modules": {
+    "attachments": {
+      "scope": {
+        "size": 0.8,
+        "yOffset": 6.2,
+        "zOffset": 6.0
+      },
+      "stock": {
+        "scale": 0.0
+      },
+      "underBarrel": {
+        "yOffset": 5.5,
+        "zOffset": -2.5
+      }
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 6.6,
+      "zOffset": 0.8
+    }
+  },
+  "projectile": {
+    "alwaysSpread": true,
+    "recoilAngle": 4.0,
+    "recoilKick": 2.0,
+    "spread": 2.0,
+    "criticalChance": 0.1,
+    "knockbackStrength": 0.5,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.15,
+    "advantage": "scguns:none",
+    "damage": 24.0,
+    "damageFalloffStart": 24.0,
+    "damageFalloffEnd": 52.0,
+    "damageFalloffMinMultiplier": 0.7,
+    "armorPen": 6.0,
+    "ejectsCasing": true,
+    "ejectDuringReload": true,
+    "gravity": false,
+    "item": "scguns:beowulf_round",
+    "casingType": "scguns:small_diamond_steel_casing",
+    "casingParticle": "scguns:diamond_steel_casing",
+    "life": 55,
+    "size": 0.05,
+    "speed": 7.0,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 8,
+    "reloadTimer": 60,
+    "reloadType": "scguns:manual"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.twofold.fire",
+    "fire": "scguns_oregunized:item.twofold.fire",
+    "reload": "scguns:item.gauss.reload",
+    "flyby": "scguns:bullet.flyby1"
+  }
+}

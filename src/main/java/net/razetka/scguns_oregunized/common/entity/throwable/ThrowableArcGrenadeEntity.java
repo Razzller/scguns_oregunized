@@ -1,21 +1,21 @@
 package net.razetka.scguns_oregunized.common.entity.throwable;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
@@ -32,10 +32,13 @@ import java.util.List;
 public class ThrowableArcGrenadeEntity extends ThrowableGrenadeEntity {
     public float rotation;
     public float prevRotation;
-    boolean shouldBounce;
-    int maxBounces = 4;
-    int currentExplosion = 0;
-    int explosionDelay = 0;
+    private boolean hasBounced = false;
+    private int currentExplosion = 0;
+    private int explosionDelay = 20;
+
+    private final int MAX_BOUNCES = 5;
+    private final float MAX_AWAY_DISTANCE = 6.0f;
+    private Vec3 firstBouncePos;
 
     public ThrowableArcGrenadeEntity(EntityType<? extends ThrowableItemEntity> entityType, Level worldIn) {
         super(entityType, worldIn);
@@ -54,15 +57,25 @@ public class ThrowableArcGrenadeEntity extends ThrowableGrenadeEntity {
 
     @Override
     public void tick() {
-        this.prevRotation = this.rotation;
-        double speed = this.getDeltaMovement().length();
-        this.particleTick();
-        explosionDelay = Math.max(0, --explosionDelay);
         super.tick();
+        this.prevRotation = this.rotation;
+        this.particleTick();
+        if (hasBounced) {
+            explosionDelay = Math.max(0, --explosionDelay);
+            if (explosionDelay == 0) {
+                doElectricExplosion(level());
+                hasBounced = false;
+                explosionDelay = 20;
+            }
+        }
+        if (currentExplosion >= MAX_BOUNCES) {
+            this.discard();
+        }
     }
 
     @Override
     protected void onHit(HitResult result) {
+        firstBouncePos = this.getPosition(0);
         double speed = this.getDeltaMovement().length();
         switch (result.getType()) {
             case BLOCK: {
@@ -92,44 +105,62 @@ public class ThrowableArcGrenadeEntity extends ThrowableGrenadeEntity {
     }
 
     void bounce(Direction direction) {
-        if (explosionDelay == 0) {
-            explosionDelay = 10;
-            currentExplosion += 1;
-            //level().explode(this, this.getX(), this.getY(), this.getZ(), 3, Level.ExplosionInteraction.NONE);
-            doElectricExplosion(level(), this.getX(), this.getY(), this.getZ());
-        }
-        double initialXVelocity = 0;
-        double initialZVelocity = 0;
-        if (currentExplosion == 1) {
-            this.setDeltaMovement(this.getDeltaMovement().multiply(0.75, 0.75, 0.75));
-            initialXVelocity = this.getDeltaMovement().x;
-            initialZVelocity = this.getDeltaMovement().z;
-        }
-        double randomDirX = RandomSource.create().nextBoolean() ? initialXVelocity : -initialXVelocity;
-        double randomDirZ = RandomSource.create().nextBoolean() ? initialZVelocity : -initialZVelocity;
-        float randomMultiplier = (float) (Math.random() * 0.5 - 1);
         switch (direction.getAxis()) {
             case X:
-                this.setDeltaMovement(randomDirX * randomMultiplier, 0.3, randomDirZ * randomMultiplier);
+                this.setDeltaMovement(this.getDeltaMovement().multiply(-0.75F, 0.9F, 0.9F));
                 break;
             case Y:
-                this.setDeltaMovement(randomDirX * randomMultiplier, this.getDeltaMovement().y * -1, randomDirZ * randomMultiplier);
+                this.setDeltaMovement(this.getDeltaMovement().multiply(0.9F, -0.5F, 0.9F));
                 if (this.getDeltaMovement().y() < (double)this.getGravity()) {
-                    this.setDeltaMovement(randomDirX * randomMultiplier, this.getDeltaMovement().y, randomDirZ * randomMultiplier);
+                    this.setDeltaMovement(this.getDeltaMovement().multiply(1.0F, 0.0F, 1.0F));
                 }
                 break;
             case Z:
-                this.setDeltaMovement(this.getDeltaMovement().multiply(randomDirX * randomMultiplier, 1.0F, -randomDirZ * randomMultiplier));
+                this.setDeltaMovement(this.getDeltaMovement().multiply(0.9F, 0.9F, -0.75F));
         }
-        if (currentExplosion >= maxBounces) {
-            this.remove(RemovalReason.KILLED);
+        if (!hasBounced) {
+            hasBounced = true;
         }
     }
 
+    private static Vec3 generateRandomDirection(RandomSource random) {
+        float x, y, z;
+        float lengthSquared;
+
+        do {
+            x = random.nextFloat() * 2.0f - 1.0f;
+            y = random.nextFloat() / 2 + 0.25f;
+            z = random.nextFloat() * 2.0f - 1.0f;
+            lengthSquared = x * x + y * y + z * z;
+        } while ((lengthSquared > 1.0f || lengthSquared < 0.001f));
+
+        float length = net.minecraft.util.Mth.sqrt(lengthSquared);
+        return new Vec3(x / length, y / length, z / length);
+    }
 
 
-    public void doElectricExplosion(Level level, double x, double y, double z) {
+    public void doElectricExplosion(Level level) {
+        ++currentExplosion;
+
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
         level.addParticle(ParticleTypes.FLASH, x, y, z, 0, 0, 0);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 3f, 1f);
+
+        float speed = 0.5f;
+        Vec3 direction = generateRandomDirection(this.random).scale(speed);
+        double distToFirstPos = this.distanceToSqr(firstBouncePos);
+
+        System.out.println(distToFirstPos);
+        if (distToFirstPos > MAX_AWAY_DISTANCE * MAX_AWAY_DISTANCE) {
+            direction = new Vec3(
+                    firstBouncePos.normalize().x,
+                    firstBouncePos.normalize().y,
+                    firstBouncePos.normalize().z
+            );
+        }
+        this.setDeltaMovement(direction);
 
         float explosionRadius = 4;
         int minX = Mth.floor(x - explosionRadius - 1.0D);
@@ -177,6 +208,18 @@ public class ThrowableArcGrenadeEntity extends ThrowableGrenadeEntity {
 
             } else {
                 entity.addEffect(new MobEffectInstance(ModEffects.ELECTROCUTED.get(), 100, 0, false, true));
+            }
+        }
+    }
+
+    private void spawnLightningParticles(LivingEntity entity) {
+        if (this.level() instanceof ClientLevel clientLevel) {
+            double distance = this.distanceTo(entity);
+            Vec3 direction = this.getPosition(0).subtract(entity.getEyePosition()).normalize();
+            double stepSize = 0.1;
+            for (double d = 0; d < distance; d += stepSize) {
+                Vec3 particlePos = entity.getEyePosition().add(direction.scale(d));
+                clientLevel.addParticle(ParticleTypes.ELECTRIC_SPARK, particlePos.x, particlePos.y, particlePos.z, 0, 0, 0);
             }
         }
     }

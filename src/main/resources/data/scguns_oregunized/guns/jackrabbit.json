@@ -47,7 +47,7 @@
   "projectile": {
     "recoilAngle": 1.5,
     "recoilKick": 1.25,
-    "spread": 1.3,
+    "spread": 1.5,
     "criticalChance": 0.1,
     "advantage": "scguns:water",
     "damage": 11.0,
