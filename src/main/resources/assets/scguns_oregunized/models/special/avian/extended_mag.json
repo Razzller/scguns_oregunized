@@ -1,0 +1,75 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/avian"
+	},
+	"elements": [
+		{
+			"name": "extended_mag",
+			"from": [7.34976, -0.6, 10.45],
+			"to": [8.67524, 2.6, 13],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.0125, 1, 12.15]},
+			"faces": {
+				"north": {"uv": [6.5, 4.25, 6.875, 5], "texture": "#0"},
+				"east": {"uv": [4.75, 1.5, 5.375, 2.25], "texture": "#0"},
+				"south": {"uv": [6.5, 5, 6.875, 5.75], "texture": "#0"},
+				"west": {"uv": [3.25, 4.75, 3.875, 5.5], "texture": "#0"},
+				"up": {"uv": [3.375, 7.625, 3, 7], "texture": "#0"},
+				"down": {"uv": [3.875, 7, 3.5, 7.625], "texture": "#0"}
+			}
+		},
+		{
+			"name": "extended_mag",
+			"from": [7.34976, -0.6, 10.44],
+			"to": [8.67524, 2.6, 13.01],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [5.5, 6.5, 5.875, 7.25], "texture": "#0"},
+				"east": {"uv": [2.5, 5, 3.125, 5.75], "texture": "#0"},
+				"south": {"uv": [6, 6.5, 6.375, 7.25], "texture": "#0"},
+				"west": {"uv": [4.5, 5, 5.125, 5.75], "texture": "#0"},
+				"up": {"uv": [4.375, 7.625, 4, 7], "texture": "#0"},
+				"down": {"uv": [7.375, 4.25, 7, 4.875], "texture": "#0"}
+			}
+		},
+		{
+			"name": "extended_mag",
+			"from": [6.4125, 0.33726, 10.45],
+			"to": [9.6125, 1.66274, 13],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.0125, 1, 12.15]},
+			"faces": {
+				"north": {"uv": [6.5, 6.5, 7.25, 6.875], "texture": "#0"},
+				"east": {"uv": [7, 3.5, 7.625, 3.875], "texture": "#0"},
+				"south": {"uv": [0, 6.75, 0.75, 7.125], "texture": "#0"},
+				"west": {"uv": [4.5, 7, 5.125, 7.375], "texture": "#0"},
+				"up": {"uv": [6, 5.625, 5.25, 5], "texture": "#0"},
+				"down": {"uv": [6.25, 1.5, 5.5, 2.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "extended_mag",
+			"from": [6.4125, 0.33726, 10.439],
+			"to": [9.6125, 1.66274, 13.011],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [1.5, 6.75, 2.25, 7.125], "texture": "#0"},
+				"east": {"uv": [7, 5, 7.625, 5.375], "texture": "#0"},
+				"south": {"uv": [7, 0, 7.75, 0.375], "texture": "#0"},
+				"west": {"uv": [7, 5.5, 7.625, 5.875], "texture": "#0"},
+				"up": {"uv": [4, 6.125, 3.25, 5.5], "texture": "#0"},
+				"down": {"uv": [6.25, 3.5, 5.5, 4.125], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "extended_mag",
+			"origin": [8.625, -7.825, 11.3369],
+			"scope": 0,
+			"color": 7,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

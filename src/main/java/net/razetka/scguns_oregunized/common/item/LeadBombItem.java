@@ -1,6 +1,5 @@
 package net.razetka.scguns_oregunized.common.item;
 
-import galena.oreganized.content.entity.LeadBoltEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;

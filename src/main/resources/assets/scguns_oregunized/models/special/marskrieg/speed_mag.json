@@ -1,0 +1,57 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/marskrieg"
+	},
+	"elements": [
+		{
+			"name": "speed_mag",
+			"from": [7.49385, 2.075, 9.25],
+			"to": [8.49385, 4.075, 11.85],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [2.5, 9.5, 3, 10.5], "texture": "#0"},
+				"east": {"uv": [5.5, 0, 6.75, 1], "texture": "#0"},
+				"south": {"uv": [9.5, 3, 10, 4], "texture": "#0"},
+				"west": {"uv": [5.5, 1, 6.75, 2], "texture": "#0"},
+				"up": {"uv": [7.5, 9.75, 7, 8.5], "texture": "#0"},
+				"down": {"uv": [9, 7, 8.5, 8.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "speed_mag",
+			"from": [7.41885, 2.575, 8.85],
+			"to": [8.56885, 3.575, 12.2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.99385, 3.075, 10.525]},
+			"faces": {
+				"north": {"uv": [15, 2.75, 15.5, 3.25], "texture": "#0"},
+				"east": {"uv": [12.25, 2.75, 14, 3.25], "texture": "#0"},
+				"south": {"uv": [14.25, 2.75, 14.75, 3.25], "texture": "#0"},
+				"west": {"uv": [12.25, 3.5, 14, 4], "texture": "#0"},
+				"up": {"uv": [12.75, 4.75, 13.25, 6], "texture": "#0"},
+				"down": {"uv": [12.25, 6, 12.75, 4.75], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "speed_mag",
+			"origin": [7.475, -5.15, 8],
+			"scope": 0,
+			"color": 6,
+			"children": [
+				0,
+				1,
+				{
+					"name": "slider",
+					"origin": [7.475, -5.15, 8],
+					"scope": 0,
+					"color": 7,
+					"children": []
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "scguns_oregunized:mauvite_plated_brick_slab"
+    }
+  },
+    "pattern": [
+      "P",
+      "P"
+  ],
+  "result": {
+    "item": "scguns_oregunized:chiseled_mauvite_plated_bricks",
+    "count": 1
+  }
+}

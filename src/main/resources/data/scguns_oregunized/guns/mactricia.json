@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 5.0,
-      "zOffset": -13.0,
+      "zOffset": -7.0,
       "textureLocation": "muzzle_flash_7"
     }
   },
@@ -16,8 +16,7 @@
     "speedModifier": 1.0,
     "meleeDamage": 2.5,
     "meleeCooldownTicks": 20,
-    "hotBarrelRate": 10,
-    "isSilenced": true
+    "hotBarrelRate": 10
   },
   "modules": {
     "attachments": {
@@ -69,7 +68,7 @@
   "reloads": {
     "emptyMagTimer": 10,
     "maxAmmo": 20,
-    "reloadTimer": 30,
+    "reloadTimer": 40,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {

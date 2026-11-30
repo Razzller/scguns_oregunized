@@ -2,8 +2,8 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 5.5,
-      "zOffset": -4.7,
+      "yOffset": 5.0,
+      "zOffset": -4.0,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -40,8 +40,8 @@
     }
   },
   "projectile": {
-    "recoilAngle": 1.0,
-    "recoilKick": 1.2,
+    "recoilAngle": 2.0,
+    "recoilKick": 1.5,
     "spread": 1.7,
     "alwaysSpread": true,
     "criticalChance": 0.1,
@@ -50,7 +50,7 @@
     "damage": 6.5,
     "damageFalloffStart": 16.0,
     "damageFalloffEnd": 38.0,
-    "damageFalloffMinMultiplier": 0.65,
+    "damageFalloffMinMultiplier": 0.6,
     "armorPen": 2.0,
     "ejectsCasing": false,
     "item": "scguns:compact_advanced_round",
@@ -63,9 +63,9 @@
   },
   "reloads": {
     "emptyMagTimer": 30,
-    "maxAmmo": 36,
+    "maxAmmo": 24,
     "reloadItem": "scguns:compact_advanced_round",
-    "reloadTimer": 35,
+    "reloadTimer": 40,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {

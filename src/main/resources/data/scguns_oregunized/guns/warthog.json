@@ -43,7 +43,8 @@
     "recoilAngle": 3.0,
     "recoilKick": 1.5,
     "spread": 0.75,
-    "criticalChance": 0.05,
+    "criticalChance": 0.2,
+    "critDamageMultiplier": 1.6,
     "advantage": "scguns:none",
     "damage": 9,
     "armorPen": 3.0,
@@ -57,21 +58,21 @@
     "casingParticle": "scguns_oregunized:mauvite_casing",
     "life": 50,
     "size": 1.0,
-    "speed": 6.0,
+    "speed": 7.0,
     "trailLengthMultiplier": 2.0
   },
   "reloads": {
     "emptyMagTimer": 50,
-    "maxAmmo": 7,
+    "maxAmmo": 8,
     "reloadItem": "scguns_oregunized:lead_round",
-    "reloadTimer": 22,
+    "reloadTimer": 40,
     "reloadType": "scguns:manual"
   },
   "sounds": {
     "cock": "scguns:item.pistol.cock",
-    "enchantedFire": "scguns:item.cowboy.fire",
-    "fire": "scguns:item.cowboy.fire",
-    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "enchantedFire": "scguns_oregunized:item.mauvite_carbine.fire",
+    "fire": "scguns_oregunized:item.mauvite_carbine.fire",
+    "silencedFire": "scguns_oregunized:item.mauvite_carbine.silenced_fire",
     "reload": "scguns:item.gauss.reload",
     "flyby": "scguns:bullet.flyby1"
   }

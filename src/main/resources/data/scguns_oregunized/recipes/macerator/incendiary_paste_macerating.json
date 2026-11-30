@@ -1,0 +1,22 @@
+{
+  "type": "scguns:macerating",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "scguns:phosphor_dust"
+    }
+  ],
+  "result": {
+    "item": "scguns_oregunized:incendiary_paste",
+    "count": 4
+  }
+}

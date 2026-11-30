@@ -1,0 +1,78 @@
+{
+  "display": {
+    "flash": {
+      "size": 0.8,
+      "yOffset": 4.8,
+      "zOffset": -1.5,
+      "textureLocation": "muzzle_flash_1"
+    }
+  },
+  "general": {
+    "weaponType": "pistol",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:one_handed",
+    "rate": 23,
+    "meleeDamage": 6.0,
+    "meleeReach": 3.0,
+    "meleeCooldownTicks": 14,
+    "hotBarrelRate": 14,
+    "usesCustomMeleeAnimation": true,
+    "isSilenced": true
+  },
+  "modules": {
+    "attachments": {
+      "stock": {
+        "scale": 0.0
+      },
+      "scope": {
+        "size": 0.65,
+        "yOffset": 5.8,
+        "zOffset": 4.5
+      },
+    "magazine": {
+      "scale": 0.0
+    }
+  },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 6.0,
+      "zOffset": -1.25
+    }
+  },
+  "projectile": {
+    "recoilAngle": 12.0,
+    "recoilKick": 2.0,
+    "alwaysSpread": true,
+    "spread": 2.0,
+    "criticalChance": 0.0,
+    "critDamageMultiplier": 1.2,
+    "advantage": "scguns:none",
+    "damage": 8.0,
+    "armorPen": 1.0,
+    "damageFalloffStart": 24.0,
+    "damageFalloffEnd": 42.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "ejectsCasing": true,
+    "item": "scguns_cnc:ricoshot_round",
+    "casingType": "scguns:medium_brass_casing",
+    "casingParticle": "scguns:brass_casing",
+    "life": 30,
+    "size": 0.1,
+    "speed": 8.5,
+    "trailLengthMultiplier": 2.0
+},
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 9,
+    "reloadItem": "scguns_oregunized:lead_round",
+    "reloadTimer": 30,
+    "reloadType": "scguns:manual"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.potin_pistol.fire",
+    "fire": "scguns_oregunized:item.potin_pistol.fire",
+    "reload": "scguns:item.gauss.reload",
+    "silencedFire": "scguns_oregunized:item.potin_pistol.silenced_fire"
+  }
+}

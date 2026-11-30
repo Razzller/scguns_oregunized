@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "scguns_oregunized:radio_tower",
+      "weight": 1
+    },
+    {
+      "structure": "scguns_oregunized:research_station",
+      "weight": 1
+    },
+    {
+      "structure": "scguns_oregunized:catacomb_fort",
+      "weight": 1
+    },
+    {
+      "structure": "scguns_oregunized:trainyard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 6901962,
+    "spacing": 50,
+    "separation": 20,
+    "type": "minecraft:random_spread"
+  }
+}

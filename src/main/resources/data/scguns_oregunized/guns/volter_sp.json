@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 5.0,
-      "zOffset": -11.5,
+      "zOffset": -5.0,
       "textureLocation": "muzzle_flash_7"
     }
   },
@@ -12,12 +12,12 @@
     "fireMode": "scguns:semi_automatic",
     "gripType": "scguns:one_handed",
     "baseGripType": "scguns:one_handed",
-    "rate": 8,
+    "rate": 6,
     "speedModifier": 1.0,
-    "meleeDamage": 2.5,
-    "meleeCooldownTicks": 20,
+    "meleeDamage": 2.0,
+    "meleeCooldownTicks": 11,
     "hotBarrelRate": 10,
-    "isSilenced": true
+    "usesCustomMeleeAnimation": true
   },
   "modules": {
     "attachments": {},
@@ -31,21 +31,21 @@
     "alwaysSpread": true,
     "projectileAmount": 6,
     "recoilAngle": 2.5,
-    "recoilKick": 1.5,
-    "spread": 3.0,
-    "criticalChance": 0.05,
+    "recoilKick": 2.0,
+    "spread": 4.0,
+    "criticalChance": 0.15,
     "advantage": "scguns:water",
     "damage": 17.5,
     "damageFalloffStart": 12.0,
-    "damageFalloffEnd": 35.0,
-    "damageFalloffMinMultiplier": 0.65,
+    "damageFalloffEnd": 26.0,
+    "damageFalloffMinMultiplier": 0.5,
     "ejectsCasing": true,
     "gravity": false,
     "item": "scguns:shock_cell",
     "casingType": "scguns:empty_cell",
     "life": 40,
     "size": 0.05,
-    "speed": 8.0,
+    "speed": 6.0,
     "trailLengthMultiplier": 2.0
   },
   "reloads": {

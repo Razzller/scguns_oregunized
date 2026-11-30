@@ -2,8 +2,8 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 4.9,
-      "zOffset": -7.9,
+      "yOffset": 4.15,
+      "zOffset": -9.25,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -51,6 +51,7 @@
     "recoilKick": 1.3,
     "spread": 1.5,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "playerKnockBack": true,
     "playerKnockBackStrength": 0.1,
     "advantage": "scguns:none",
@@ -71,7 +72,7 @@
   },
   "reloads": {
     "emptyMagTimer": 10,
-    "maxAmmo": 30,
+    "maxAmmo": 24,
     "reloadItem": "scguns_oregunized:lead_slug",
     "reloadTimer": 60,
     "reloadType": "scguns:mag_fed"

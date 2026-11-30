@@ -2,27 +2,15 @@
   "raid_id": "white_wolf",
   "raid_level": 4,
   "boss": {
-    "entity_type": "scguns_oregunized:centurion",
-    "custom_name": "Commander Paxton",
+    "entity_type": "scguns_oregunized:brazen_bull",
+    "custom_name": "Brazen Bull",
     "fixed_health": 125.0,
-    "weapon": {
-      "item": "scguns_oregunized:apotheosis",
-      "drop_chance": 0.35
-    },
-    "armor": [],
     "effects": [
       {
         "effect": "minecraft:glowing",
         "amplifier": 0,
-        "duration": -1,
+        "duration": 10,
         "ambient": true,
-        "visible": false
-      },
-      {
-        "effect": "minecraft:regeneration",
-        "amplifier": 0,
-        "duration": -1,
-        "ambient": false,
         "visible": false
       }
     ],
@@ -35,14 +23,13 @@
     "types": [
       {
         "entity_type": "scguns_oregunized:tirone",
-        "weight": 6.0,
-        "health_multiplier": 1.5,
+        "weight": 12.0,
+        "health_multiplier": 1.0,
         "weapons": [
           "scguns_oregunized:wolfhound",
           "scguns_oregunized:warthog",
           "scguns_oregunized:tirone_smg",
-          "scguns_oregunized:prospector",
-          "scguns_oregunized:chimera",
+          "scguns_oregunized:warthog",
           "scguns_oregunized:duster",
           "scguns_oregunized:mauvite_bludgeon",
           "scguns_oregunized:mauvite_bludgeon",
@@ -59,13 +46,78 @@
           }
         ],
         "ai_difficulty": 4,
+        "ai_type": "DEFAULT"
+      },
+      {
+        "entity_type": "scguns_oregunized:centurion",
+        "weight": 6.0,
+        "health_multiplier": 1.0,
+        "weapons": [
+          "scguns_oregunized:skorpio",
+          "scguns_oregunized:prospector",
+          "scguns_oregunized:chimera",
+          "scguns_oregunized:apotheosis",
+          "scguns_oregunized:sabretusk",
+          "scguns_oregunized:sabretusk"
+
+        ],
+        "armor": [],
+        "effects": [
+          {
+            "effect": "minecraft:speed",
+            "amplifier": 0,
+            "duration": -1,
+            "ambient": true,
+            "visible": false
+          }
+        ],
+        "ai_difficulty": 4,
+        "ai_type": "TACTICAL"
+      },
+      {
+        "entity_type": "scguns_oregunized:gatekeeper",
+        "weight": 4.0,
+        "health_multiplier": 1.0,
+        "weapons": [
+          "scguns_oregunized:chimera",
+          "scguns_oregunized:mauvite_sledgehammer",
+          "scguns_oregunized:mauvite_sledgehammer"
+        ],
+        "armor": [],
+        "effects": [
+          {
+            "effect": "minecraft:speed",
+            "amplifier": 0,
+            "duration": -1,
+            "ambient": true,
+            "visible": false
+          }
+        ],
+        "ai_difficulty": 3,
+        "ai_type": "RECKLESS"
+      },
+      {
+        "entity_type": "scguns_oregunized:incinerator",
+        "weight": 6.0,
+        "health_multiplier": 1.5,
+        "armor": [],
+        "effects": [
+          {
+            "effect": "minecraft:speed",
+            "amplifier": 0,
+            "duration": -1,
+            "ambient": true,
+            "visible": false
+          }
+        ],
+        "ai_difficulty": 4,
         "ai_type": "TACTICAL"
       }
     ],
-    "spawn_interval_ticks": 500,
-    "max_alive": 6,
+    "spawn_interval_ticks": 800,
+    "max_alive": 7,
     "spawn_radius": 20,
-    "spawn_attempts_per_wave": 4
+    "spawn_attempts_per_wave": 7
   },
   "spawn_conditions": {
     "min_players_nearby": 1,

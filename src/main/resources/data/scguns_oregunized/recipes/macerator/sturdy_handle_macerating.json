@@ -1,0 +1,13 @@
+{
+  "type": "scguns:macerating",
+  "processingTime": 200,
+  "ingredients": [
+    {
+      "item": "scguns_oregunized:sturdy_handle"
+    }
+  ],
+  "result": {
+    "item": "oreganized:lead_ingot",
+    "count": 8
+  }
+}

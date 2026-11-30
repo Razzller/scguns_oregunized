@@ -1,7 +1,7 @@
-package net.razetka.scguns_oregunized.common.entity.mobs.archon;
-// Made with Blockbench 5.1.3
+package net.razetka.scguns_oregunized.common.entity.mobs.archon;// Made with Blockbench 5.1.6
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
+
 
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HierarchicalModel;
@@ -13,9 +13,8 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import top.ribs.scguns.item.AmmoItem;
 import top.ribs.scguns.item.GunItem;
-
-
 
 
 public class ArchonModel<T extends ArchonEntity> extends HierarchicalModel<T> implements ArmedModel {
@@ -53,27 +52,42 @@ public class ArchonModel<T extends ArchonEntity> extends HierarchicalModel<T> im
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 20).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
-		.texOffs(71, 0).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 9.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
+		.texOffs(44, 16).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 9.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(32, 20).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 0).addBox(-7.5F, -0.5F, -3.0F, 15.0F, 5.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 11).addBox(-7.5F, 4.5F, -3.0F, 15.0F, 3.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition head_r1 = head.addOrReplaceChild("head_r1", CubeListBuilder.create().texOffs(12, 40).mirror().addBox(0.2181F, -4.9952F, -1.0F, 0.0F, 6.0F, 9.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(4.0F, -6.0F, -0.5F, -0.0079F, 0.3053F, -0.0454F));
 
-		PartDefinition body_r1 = body.addOrReplaceChild("body_r1", CubeListBuilder.create().texOffs(0, 36).addBox(-5.0F, 0.0F, 0.0F, 10.0F, 16.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0873F, 0.0F, 0.0F));
+		PartDefinition head_r2 = head.addOrReplaceChild("head_r2", CubeListBuilder.create().texOffs(32, 0).mirror().addBox(0.0F, -4.0F, -4.0F, 0.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(5.0824F, -1.6622F, -3.1088F, -0.4941F, 0.6456F, -0.2629F));
 
-		PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(42, 0).addBox(-2.0F, 2.0F, -2.0F, 3.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
+		PartDefinition head_r3 = head.addOrReplaceChild("head_r3", CubeListBuilder.create().texOffs(12, 41).addBox(-0.2181F, -4.9952F, -1.0F, 0.0F, 6.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.0F, -6.0F, -0.5F, -0.0079F, -0.3053F, 0.0454F));
 
-		PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(0, 52).addBox(-1.0F, 2.0F, -2.0F, 3.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(5.0F, 2.0F, 0.0F));
+		PartDefinition head_r4 = head.addOrReplaceChild("head_r4", CubeListBuilder.create().texOffs(32, 0).addBox(0.0F, -4.0F, -4.0F, 0.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.0824F, -1.6622F, -3.1088F, -0.4941F, -0.6456F, 0.2629F));
 
-		PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(20, 36).addBox(-2.1F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(42, 13).addBox(-2.1F, 9.0F, -3.0F, 4.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
+		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(36, 36).addBox(-1.9F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(52, 13).addBox(-1.9F, 9.0F, -3.0F, 4.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(1.9F, 12.0F, 0.0F));
+		PartDefinition body_r1 = body.addOrReplaceChild("body_r1", CubeListBuilder.create().texOffs(24, 16).addBox(-5.0F, 0.0F, 0.0F, 10.0F, 16.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 3.0F, 0.0873F, 0.0F, 0.0F));
 
-		return LayerDefinition.create(meshdefinition, 128, 128);
+		PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(16, 32).addBox(-2.0F, -2.0F, -2.0F, 3.0F, 13.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
+
+		PartDefinition right_arm_r1 = right_arm.addOrReplaceChild("right_arm_r1", CubeListBuilder.create().texOffs(30, 45).addBox(-1.0F, -8.0F, -2.5F, 2.0F, 8.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.0F, 11.5F, 0.0F, 0.0F, 0.0F, -0.1309F));
+
+		PartDefinition right_arm_r2 = right_arm.addOrReplaceChild("right_arm_r2", CubeListBuilder.create().texOffs(46, 25).addBox(-0.5F, -3.5F, -2.5F, 2.0F, 5.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.5F, 0.5F, 0.0F, 0.0F, 0.0F, -0.3927F));
+
+		PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(16, 32).mirror().addBox(-1.0F, -2.0F, -2.0F, 3.0F, 13.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.0F, 2.0F, 0.0F));
+
+		PartDefinition left_arm_r1 = left_arm.addOrReplaceChild("left_arm_r1", CubeListBuilder.create().texOffs(46, 25).mirror().addBox(-1.5F, -3.5F, -2.5F, 2.0F, 5.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(1.5F, 0.5F, 0.0F, 0.0F, 0.0F, 0.3927F));
+
+		PartDefinition left_arm_r2 = left_arm.addOrReplaceChild("left_arm_r2", CubeListBuilder.create().texOffs(30, 45).mirror().addBox(-1.0F, -8.0F, -2.5F, 2.0F, 8.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(1.0F, 11.5F, 0.0F, 0.0F, 0.0F, 0.1309F));
+
+		PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 32).addBox(-2.1F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 48).addBox(-2.1F, 9.0F, -3.0F, 4.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-1.9F, 12.0F, 0.0F));
+
+		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(-1.9F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(0, 48).mirror().addBox(-1.9F, 9.0F, -3.0F, 4.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(1.9F, 12.0F, 0.0F));
+
+		return LayerDefinition.create(meshdefinition, 64, 64);
 	}
+
 
 
 
@@ -93,7 +107,7 @@ public class ArchonModel<T extends ArchonEntity> extends HierarchicalModel<T> im
 		if (pSide == HumanoidArm.RIGHT) {
 			this.right_arm.translateAndRotate(pPoseStack);
 
-			pPoseStack.translate(-0.05, 0.0, -0.0);
+			pPoseStack.translate(-0.05, -0.1, -0.0);
 			pPoseStack.scale(1.0F, 1.0F, 1.0F);
 		}
 	}
@@ -118,19 +132,44 @@ public class ArchonModel<T extends ArchonEntity> extends HierarchicalModel<T> im
 
 		float clampedYaw = Mth.clamp(netHeadYaw, -60.0F, 60.0F);
 		float clampedPitch = Mth.clamp(headPitch, -25.0F, 25.0F);
+
+		if (entity.isReloading()) {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot = 0.610865238f;
+		}
+		else {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot += clampedPitch * ((float) Math.PI / 180F) * 0.5F;
+		}
+
 		this.head.yRot += clampedYaw * ((float)Math.PI / 180F);
 		this.head.xRot += clampedPitch * ((float)Math.PI / 180F) * 0.5F;
 
 		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem;
 
-		if (holdingGun) {
-			this.right_arm.xRot = -1.5708F;
-			this.right_arm.yRot = 0.0F;
-			this.right_arm.zRot = 0.0F;
+		if (holdingGun && entity.isAggressive()) {
+			if (entity.isReloading()) {
+				this.right_arm.xRot = -1.2708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
 
-			this.left_arm.xRot = -1.3F;
-			this.left_arm.yRot = 0.6F;
-			this.left_arm.zRot = 0.3F;
+				this.left_arm.xRot = -1.1F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+			else {
+				this.right_arm.xRot = -1.5708F;
+				this.right_arm.yRot = 0.0F;
+				this.right_arm.zRot = 0.0F;
+
+				this.left_arm.xRot = -1.3F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+		} else if (entity.getMainHandItem().getItem() instanceof AmmoItem) { //Grenade
+			this.right_arm.xRot = 2.7925268F;
+			this.right_arm.yRot = -0.785398163F;
+			this.right_arm.zRot = -0.130899694F;
 		}
 
 	}

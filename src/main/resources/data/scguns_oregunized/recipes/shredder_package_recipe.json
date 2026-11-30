@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "oreganized:electrum_ingot"
+    },
+    "I": {
+      "item": "scguns:treated_iron_ingot"
+    },
+    "P": {
+      "item": "scguns:plasma_core"
+    },
+    "A": {
+      "item": "scguns:anthralite_ingot"
+    }
+  },
+  "pattern": [
+    " E ",
+    "IPI",
+    "IAI"
+  ],
+  "result": {
+    "item": "scguns_oregunized:shredder_package",
+    "count": 4
+  }
+}

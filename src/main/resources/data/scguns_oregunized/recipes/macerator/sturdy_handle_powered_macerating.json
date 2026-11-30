@@ -1,0 +1,14 @@
+{
+  "type": "scguns:powered_macerating",
+  "processingTime": 50,
+  "energyUse": 1000,
+  "ingredients": [
+    {
+      "item": "scguns_oregunized:sturdy_handle"
+    }
+  ],
+  "result": {
+    "item": "oreganized:lead_ingot",
+    "count": 8
+  }
+}

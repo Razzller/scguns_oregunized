@@ -1,0 +1,34 @@
+package net.razetka.scguns_oregunized.common.entity.mobs.raven;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.razetka.scguns_oregunized.client.ModModelLayers;
+import net.razetka.scguns_oregunized.common.entity.mobs.zLayers.RavenEyesLayer;
+
+import static net.razetka.scguns_oregunized.ScGunsOregunized.MOD_ID;
+
+public class RavenRenderer extends MobRenderer<RavenEntity, RavenModel<RavenEntity>> {
+    private static final ResourceLocation TEXTURE = new ResourceLocation(MOD_ID, "textures/entity/raven.png");
+
+    public RavenRenderer(EntityRendererProvider.Context pContext) {
+        super(pContext, new RavenModel<RavenEntity>(pContext.bakeLayer(ModModelLayers.RAVEN_LAYER)), 0.5f);
+        this.addLayer(new RavenEyesLayer<>(this));
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(RavenEntity pEntity) {
+        return TEXTURE;
+    }
+
+    @Override
+    public void render(RavenEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight) {
+        pPoseStack.pushPose();
+        pPoseStack.scale(1.0F, 1.0F, 1.0F);
+        super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, pPackedLight);
+        pPoseStack.popPose();
+    }
+
+}

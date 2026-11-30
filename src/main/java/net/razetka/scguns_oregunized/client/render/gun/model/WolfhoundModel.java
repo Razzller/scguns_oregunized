@@ -17,25 +17,5 @@ public class WolfhoundModel implements IOverrideModel {
     @Override
     public void render(float partialTicks, ItemDisplayContext transformType, ItemStack stack, ItemStack parent, LivingEntity entity, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
         RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_MAIN.getModel(), stack, matrixStack, buffer, light, overlay);
-        renderBarrelAndAttachments(stack, matrixStack, buffer, light, overlay);
-    }
-
-    private void renderBarrelAndAttachments(ItemStack stack, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
-        boolean hasExtendedBarrel = false;
-
-        if (Gun.hasAttachmentEquipped(stack, IAttachment.Type.BARREL)) {
-            if (Gun.getAttachment(IAttachment.Type.BARREL, stack).getItem() == ModItems.EXTENDED_BARREL.get()) {
-                RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_EXTENDED_BARREL.getModel(), stack, matrixStack, buffer, light, overlay);
-                hasExtendedBarrel = true;
-            } else if (Gun.getAttachment(IAttachment.Type.BARREL, stack).getItem() == ModItems.SILENCER.get())
-                RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_SILENCER.getModel(), stack, matrixStack, buffer, light, overlay);
-            else if (Gun.getAttachment(IAttachment.Type.BARREL, stack).getItem() == ModItems.ADVANCED_SILENCER.get())
-                RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_ADVANCED_SILENCER.getModel(), stack, matrixStack, buffer, light, overlay);
-            else if (Gun.getAttachment(IAttachment.Type.BARREL, stack).getItem() == ModItems.MUZZLE_BRAKE.get())
-                RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_MUZZLE_BRAKE.getModel(), stack, matrixStack, buffer, light, overlay);
-        }
-        if (!hasExtendedBarrel) {
-            RenderUtil.renderModel(OregunizedSpecialModels.WOLFHOUND_STANDARD_BARREL.getModel(), stack, matrixStack, buffer, light, overlay);
-        }
     }
 }

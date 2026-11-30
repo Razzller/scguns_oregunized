@@ -1,0 +1,59 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 2.0,
+      "zOffset": -7.9,
+      "textureLocation": "muzzle_flash_5"
+    }
+  },
+  "general": {
+    "weaponType": "flamethrower",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:mini_gun_3",
+    "baseGripType": "scguns:mini_gun_3",
+    "rate": 8,
+    "meleeDamage": 2.0,
+    "meleeCooldownTicks": 20,
+    "meleeReach": 7.0,
+    "usesCustomMeleeAnimation": true,
+    "hotBarrelRate": 14,
+    "speedModifier": 0.85
+  },
+  "modules": {},
+  "projectile": {
+    "recoilAngle": 4.0,
+    "recoilKick": 1.5,
+    "spread": 1.0,
+    "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
+    "playerKnockBack": true,
+    "playerKnockBackStrength": 0.1,
+    "advantage": "scguns:none",
+    "damage": 10.0,
+    "damageFalloffStart": 8.0,
+    "damageFalloffEnd": 20.0,
+    "damageFalloffMinMultiplier": 0.75,
+    "ejectsCasing": false,
+    "gravity": false,
+    "item": "scguns_oregunized:incendiary_paste",
+    "life": 4,
+    "size": 0.05,
+    "speed": 3.5,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 16,
+    "reloadItem": "scguns_oregunized:lead_slug",
+    "reloadTimer": 60,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.chimera.fire",
+    "fire": "scguns:item.flamethrower.fire_2",
+    "reload": "scguns:item.gauss.reload",
+    "flyby": "scguns:bullet.flyby1"
+  }
+}

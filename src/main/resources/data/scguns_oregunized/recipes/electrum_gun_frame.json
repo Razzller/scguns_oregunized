@@ -1,15 +1,19 @@
 {
-  "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "oreganized:electrum_ingot"
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "E": {
+      "item": "oreganized:electrum_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
   },
-  "base": {
-    "item": "scguns:diamond_steel_gun_frame"
-  },
+  "pattern": [
+    " G ",
+    "G G",
+    "EEE"
+  ],
   "result": {
     "item": "scguns_oregunized:electrum_gun_frame"
-  },
-  "template": {
-    "item": "oreganized:electrum_upgrade_smithing_template"
   }
 }

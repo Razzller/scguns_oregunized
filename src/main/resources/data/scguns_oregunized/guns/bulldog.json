@@ -1,0 +1,108 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 6.0,
+      "zOffset": -4.5,
+      "textureLocation": "muzzle_flash_5"
+    }
+  },
+  "general": {
+    "weaponType": "magnum",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:two_handed",
+    "baseGripType": "scguns:two_handed",
+    "rate": 13,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 20,
+    "meleeReach": 2.5,
+    "hotBarrelRate": 20,
+    "allowAmmoChange": true
+  },
+  "modules": {
+    "attachments": {
+      "barrel": {
+        "yOffset": 4.7,
+        "zOffset": -5.2
+      },
+      "stock": {
+        "scale": 0.0
+      },
+      "magazine": {
+        "scale": 0.0
+      },
+      "scope": {
+        "size": 0.8,
+        "yOffset": 6.1,
+        "zOffset": 5.0
+      }
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 6.6,
+      "zOffset": -2.0
+    }
+  },
+
+  "projectile": {
+    "recoilAngle": 8.0,
+    "recoilKick": 3.0,
+    "alwaysSpread": true,
+    "spread": 3.0,
+    "criticalChance": 0.1,
+    "critDamageMultiplier": 1.2,
+    "advantage": "scguns:none",
+    "damage": 15.0,
+    "damageFalloffStart": 12.0,
+    "damageFalloffEnd": 38.0,
+    "damageFalloffMinMultiplier": 0.55,
+    "armorPen": 2.0,
+    "gravity": false,
+    "item": "scguns_oregunized:incendiary_round",
+    "casingType": "scguns_oregunized:large_mauvite_casing",
+    "casingParticle": "scguns_oregunized:mauvite_casing",
+    "life": 30,
+    "size": 0.05,
+    "speed": 6.0,
+    "trailLengthMultiplier": 2.0
+  },
+  "projectile_1": {
+    "recoilAngle": 15.0,
+    "recoilKick": 4.0,
+    "spread": 2.0,
+    "criticalChance": 0.1,
+    "critDamageMultiplier": 1.2,
+    "knockbackStrength": 0.6,
+    "advantage": "scguns:none",
+    "damage": 20.0,
+    "damageFalloffStart": 18.0,
+    "damageFalloffEnd": 45.0,
+    "damageFalloffMinMultiplier": 0.65,
+    "armorPen": 2.0,
+    "gravity": false,
+    "item": "scguns:beowulf_round",
+    "casingType": "scguns:small_diamond_steel_casing",
+    "casingParticle": "scguns:diamond_steel_casing",
+    "ejectsCasing": true,
+    "life": 60,
+    "size": 0.1,
+    "speed": 5.0,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 10,
+    "maxAmmo": 5,
+    "reloadAmount": 1,
+    "reloadItem": "scguns:beowulf_round",
+    "reloadTimer": 60,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns_oregunized:item.twofold.fire",
+    "fire": "scguns_oregunized:item.twofold.fire",
+    "reload": "scguns:item.gauss.reload",
+    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "flyby": "scguns:bullet.flyby1"
+  }
+}

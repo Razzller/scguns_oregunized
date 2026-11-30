@@ -45,9 +45,9 @@
     }
   },
   "projectile": {
-    "recoilAngle": 2.75,
+    "recoilAngle": 1.5,
     "recoilKick": 1.25,
-    "spread": 1.0,
+    "spread": 1.5,
     "criticalChance": 0.1,
     "advantage": "scguns:water",
     "damage": 11.0,
@@ -73,7 +73,7 @@
   "reloads": {
     "emptyMagTimer": 10,
     "maxAmmo": 18,
-    "reloadTimer": 90,
+    "reloadTimer": 50,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {
@@ -81,7 +81,7 @@
     "enchantedFire": "scguns:item.airgun.fire_2",
     "fire": "scguns:item.airgun.fire_2",
     "reload": "scguns:item.gauss.reload",
-    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "silencedFire": "scguns:item.airgun.fire_2",
     "flyby": "scguns:bullet.flyby1"
   }
 }

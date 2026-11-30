@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "scguns_oregunized:mauvite_grate"
+    }
+  },
+    "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "result": {
+    "item": "scguns_oregunized:mauvite_grate_pane",
+    "count": 16
+  }
+}

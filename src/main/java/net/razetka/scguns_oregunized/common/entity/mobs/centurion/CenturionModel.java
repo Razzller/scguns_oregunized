@@ -14,6 +14,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.razetka.scguns_oregunized.init.ModItems;
+import top.ribs.scguns.item.AmmoItem;
 import top.ribs.scguns.item.GunItem;
 
 public class CenturionModel<T extends CenturionEntity> extends HierarchicalModel<T> implements ArmedModel {
@@ -112,7 +113,7 @@ public class CenturionModel<T extends CenturionEntity> extends HierarchicalModel
 
 		this.setupAttackAnimation(entity, pAgeInTicks);
 		float legSwing = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
-		float armSwing = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.0F * limbSwingAmount;
+		float armSwing = Mth.cos(limbSwing * 0.6662F + (float) Math.PI) * 1.0F * limbSwingAmount;
 
 		this.right_leg.xRot += legSwing;
 		this.left_leg.xRot -= legSwing;
@@ -122,19 +123,47 @@ public class CenturionModel<T extends CenturionEntity> extends HierarchicalModel
 
 		float clampedYaw = Mth.clamp(netHeadYaw, -60.0F, 60.0F);
 		float clampedPitch = Mth.clamp(headPitch, -25.0F, 25.0F);
-		this.head.yRot += clampedYaw * ((float)Math.PI / 180F);
-		this.head.xRot += clampedPitch * ((float)Math.PI / 180F) * 0.5F;
+		if (entity.isReloading()) {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot = 0.610865238f;
+		}
+		else {
+			this.head.yRot += clampedYaw * ((float) Math.PI / 180F);
+			this.head.xRot += clampedPitch * ((float) Math.PI / 180F) * 0.5F;
+		}
 
-		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem;
 
-		if (holdingGun) {
+		boolean holdingSabretusk = entity.getMainHandItem().getItem() == ModItems.SABRETUSK.get();
+		boolean holdingGun = entity.getMainHandItem().getItem() instanceof GunItem && !holdingSabretusk;
+		boolean holdingClub = entity.getOffhandItem().getItem() == ModItems.THROWING_CLUB.get();
+		if (entity.isAggressive() && holdingGun) {
 			this.right_arm.xRot = -1.5708F;
 			this.right_arm.yRot = 0.0F;
 			this.right_arm.zRot = 0.0F;
 
-			this.left_arm.xRot = -1.3F;
-			this.left_arm.yRot = 0.6F;
-			this.left_arm.zRot = 0.3F;
+			if (!holdingClub) {
+				this.left_arm.xRot = -1.3F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+
+		}
+		if (holdingSabretusk) {
+			this.right_arm.xRot = -0.508F;
+			this.right_arm.yRot = 0.0F;
+			this.right_arm.zRot = 0.0F;
+
+			if (!holdingClub) {
+				this.left_arm.xRot = -0.6F;
+				this.left_arm.yRot = 0.6F;
+				this.left_arm.zRot = 0.3F;
+			}
+		}
+
+		if (holdingClub) {
+			this.left_arm.xRot = 2.7925268F;
+			this.left_arm.yRot = -0.785398163F;
+			this.left_arm.zRot = 0.130899694F;
 		}
 	}
 

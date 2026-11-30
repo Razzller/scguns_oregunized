@@ -7,9 +7,9 @@
     "gripType": "scguns:two_handed_shotgun",
     "baseGripType": "scguns:two_handed_shotgun",
     "rate": 16,
-
     "meleeDamage": 5.5,
-    "meleeCooldownTicks": 9,
+    "meleeReach": 4.0,
+    "meleeCooldownTicks": 13,
     "hotBarrelRate": 40,
     "enableGunLight": false,
     "isSilenced": true,
@@ -40,6 +40,7 @@
     "spread": 3.0,
     "energyUse": 25.0,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 22.0,
     "armorPen": 3.0,
@@ -64,13 +65,13 @@
     "maxAmmo": 8,
     "reloadAmount": 1,
     "reloadItem": "scguns:flechette",
-    "reloadTimer": 15,
+    "reloadTimer": 80,
     "reloadType": "scguns:manual"
   },
   "sounds": {
     "cock": "scguns:item.pistol.cock",
-    "enchantedFire": "scguns:item.airgun.fire",
-    "fire": "scguns:item.airgun.fire",
+    "enchantedFire": "scguns_oregunized:item.trenchbroom.fire",
+    "fire": "scguns_oregunized:item.trenchbroom.fire",
     "reload": "scguns:item.gauss.reload"
   }
 }

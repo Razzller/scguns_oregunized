@@ -1,0 +1,42 @@
+{
+  "type": "scguns:gun_bench",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "scguns_cnc"
+    }
+  ],
+  "result": {
+    "item": "scguns_oregunized:marskrieg",
+    "count": 1
+  },
+  "ingredients": {
+    "blueprint": {
+      "item": "scguns_oregunized:union_blueprint"
+    },
+    "gun_internal_1": {
+      "item": "scguns:firing_unit"
+    },
+    "gun_internal_2": {
+      "item": "scguns:gun_parts"
+    },
+    "gun_top_internal_1": {
+      "item": "scguns_oregunized:mauvite_gun_frame"
+    },
+    "gun_top_internal_2": {
+      "tag": "forge:ingots/copper"
+    },
+    "gun_grip": {
+      "item": "scguns:gun_grip"
+    },
+    "gun_barrel_1": {
+      "item": "scguns:gun_barrel"
+    },
+    "gun_top_barrel_1": {
+      "tag": "minecraft:planks"
+    },
+    "gun_magazine": {
+      "item": "scguns:gun_magazine"
+    }
+  }
+}

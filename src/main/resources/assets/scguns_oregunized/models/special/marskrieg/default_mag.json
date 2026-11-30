@@ -1,0 +1,33 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/marskrieg"
+	},
+	"elements": [
+		{
+			"name": "default_mag",
+			"from": [7.49385, 2.075, 9.25],
+			"to": [8.49385, 4.075, 11.85],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [2.5, 9.5, 3, 10.5], "texture": "#0"},
+				"east": {"uv": [5.5, 0, 6.75, 1], "texture": "#0"},
+				"south": {"uv": [9.5, 3, 10, 4], "texture": "#0"},
+				"west": {"uv": [5.5, 1, 6.75, 2], "texture": "#0"},
+				"up": {"uv": [7.5, 9.75, 7, 8.5], "texture": "#0"},
+				"down": {"uv": [9, 7, 8.5, 8.25], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "default_mag",
+			"origin": [7.475, -5.15, 8],
+			"scope": 0,
+			"color": 4,
+			"children": [0]
+		}
+	]
+}

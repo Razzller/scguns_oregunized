@@ -2,8 +2,8 @@
   "display": {
     "flash": {
       "size": 1.0,
-      "yOffset": 5.5,
-      "zOffset": -4.7,
+      "yOffset": 5.2,
+      "zOffset": -3.0,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -20,6 +20,9 @@
   },
   "modules": {
     "attachments": {
+      "stock": {
+        "scale": 0.0
+      },
       "barrel": {
         "yOffset": 5.5,
         "zOffset": -6.2
@@ -40,6 +43,7 @@
     "spread": 2.0,
     "alwaysSpread": true,
     "criticalChance": 0.05,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 6.0,
     "damageFalloffStart": 13.0,

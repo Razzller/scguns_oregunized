@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "scguns_oregunized:mauvite_brick_wall"
+    "scguns_oregunized:mauvite_brick_wall",
+    "scguns_oregunized:mauvite_plated_brick_wall"
   ]
 }

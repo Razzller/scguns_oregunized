@@ -1,0 +1,61 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/nanowatt"
+	},
+	"elements": [
+		{
+			"name": "speed_mag",
+			"from": [7.54791, -0.6114, 13.7523],
+			"to": [8.44791, 3.9886, 15.1523],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [4, 5, 4.5, 7.25], "texture": "#0"},
+				"east": {"uv": [3.5, 2.5, 4.25, 4.75], "texture": "#0"},
+				"south": {"uv": [0, 5.5, 0.5, 7.75], "texture": "#0"},
+				"west": {"uv": [4.5, 0, 5.25, 2.25], "texture": "#0"},
+				"up": {"uv": [9.5, 8, 10, 8.75], "texture": "#0"},
+				"down": {"uv": [9.5, 9, 10, 9.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "speed_mag",
+			"from": [7.99791, -2.0114, 13.7523],
+			"to": [7.99791, -1.0114, 15.1523],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0.5], "texture": "#0"},
+				"east": {"uv": [10, 3, 10.75, 3.5], "texture": "#0"},
+				"south": {"uv": [0, 0, 0, 0.5], "texture": "#0"},
+				"west": {"uv": [3.5, 10, 4.25, 10.5], "texture": "#0"},
+				"up": {"uv": [0, 0.75, 0, 0], "texture": "#0"},
+				"down": {"uv": [0, 0, 0, 0.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "speed_mag",
+			"from": [7.42291, -1.1114, 13.6273],
+			"to": [8.57291, -0.6114, 15.2773],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [10.5, 3.5, 11, 3.75], "texture": "#0"},
+				"east": {"uv": [8.5, 10, 9.25, 10.25], "texture": "#0"},
+				"south": {"uv": [4, 10.5, 4.5, 10.75], "texture": "#0"},
+				"west": {"uv": [10, 8.5, 10.75, 8.75], "texture": "#0"},
+				"up": {"uv": [0, 10, 0.5, 10.75], "texture": "#0"},
+				"down": {"uv": [10, 0, 10.5, 0.75], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "speed_mag",
+			"origin": [9.35, 1.775, 13.3369],
+			"scope": 0,
+			"color": 5,
+			"children": [0, 1, 2]
+		}
+	]
+}

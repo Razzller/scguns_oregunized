@@ -1,0 +1,47 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/avian"
+	},
+	"elements": [
+		{
+			"name": "default_mag",
+			"from": [7.4625, -0.35, 10.3],
+			"to": [8.5625, 0.15, 13.125],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [5.5, 8.75, 5.75, 8.875], "texture": "#0"},
+				"east": {"uv": [8.25, 0.5, 9, 0.625], "texture": "#0"},
+				"south": {"uv": [5.75, 8.75, 6, 8.875], "texture": "#0"},
+				"west": {"uv": [8.25, 1.25, 9, 1.375], "texture": "#0"},
+				"up": {"uv": [2.75, 5, 2.5, 4.25], "texture": "#0"},
+				"down": {"uv": [2.25, 7.25, 2, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "default_mag",
+			"from": [7.5875, 0.125, 10.425],
+			"to": [8.4375, 2.625, 12.975],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 10]},
+			"faces": {
+				"north": {"uv": [7.5, 7.5, 7.75, 8.125], "texture": "#0"},
+				"east": {"uv": [5.75, 0, 6.375, 0.625], "texture": "#0"},
+				"south": {"uv": [7.75, 0.75, 8, 1.375], "texture": "#0"},
+				"west": {"uv": [5.5, 5.75, 6.125, 6.375], "texture": "#0"},
+				"up": {"uv": [1.75, 8.375, 1.5, 7.75], "texture": "#0"},
+				"down": {"uv": [2, 7.75, 1.75, 8.375], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "default_mag",
+			"origin": [8, -7.76376, 11.3287],
+			"scope": 0,
+			"color": 6,
+			"children": [0, 1]
+		}
+	]
+}

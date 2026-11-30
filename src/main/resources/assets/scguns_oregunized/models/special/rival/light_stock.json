@@ -1,0 +1,87 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "scguns_oregunized:item/rival"
+	},
+	"elements": [
+		{
+			"name": "light_stock",
+			"from": [7.58599, 3.59767, 13.02733],
+			"to": [8.38599, 4.39767, 17.52733],
+			"rotation": {"angle": 45, "axis": "z", "origin": [7.98599, 3.99767, 20.02733]},
+			"faces": {
+				"north": {"uv": [12.5, 11, 13, 11.5], "texture": "#0"},
+				"east": {"uv": [10, 9, 12.25, 9.5], "texture": "#0"},
+				"south": {"uv": [0, 13, 0.5, 13.5], "texture": "#0"},
+				"west": {"uv": [9.5, 10, 11.75, 10.5], "texture": "#0"},
+				"up": {"uv": [7, 12.25, 6.5, 10], "texture": "#0"},
+				"down": {"uv": [2.5, 10.5, 2, 12.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.46099, 3.47267, 17.52733],
+			"to": [8.51099, 4.52267, 18.02733],
+			"rotation": {"angle": 45, "axis": "z", "origin": [7.98599, 3.99767, 16.02733]},
+			"faces": {
+				"north": {"uv": [0.5, 13, 1, 13.5], "texture": "#0"},
+				"east": {"uv": [13.5, 1.5, 13.75, 2], "texture": "#0"},
+				"south": {"uv": [2, 13, 2.5, 13.5], "texture": "#0"},
+				"west": {"uv": [2, 13.5, 2.25, 14], "texture": "#0"},
+				"up": {"uv": [14, 2.25, 13.5, 2], "texture": "#0"},
+				"down": {"uv": [3, 13.5, 2.5, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.23599, 0.87267, 18.02733],
+			"to": [8.73599, 4.87267, 18.65233],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [6, 8, 6.75, 10], "texture": "#0"},
+				"east": {"uv": [9, 11, 9.25, 13], "texture": "#0"},
+				"south": {"uv": [8, 6, 8.75, 8], "texture": "#0"},
+				"west": {"uv": [11.5, 11.5, 11.75, 13.5], "texture": "#0"},
+				"up": {"uv": [6.75, 13.25, 6, 13], "texture": "#0"},
+				"down": {"uv": [13.75, 6, 13, 6.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "light_stock",
+			"from": [7.36099, 0.99767, 18.65233],
+			"to": [8.61099, 4.74767, 19.15233],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [8, 8, 8.75, 10], "texture": "#0"},
+				"east": {"uv": [1, 12, 1.25, 14], "texture": "#0"},
+				"south": {"uv": [8.5, 1, 9.25, 3], "texture": "#0"},
+				"west": {"uv": [1.5, 12, 1.75, 14], "texture": "#0"},
+				"up": {"uv": [13.75, 6.75, 13, 6.5], "texture": "#0"},
+				"down": {"uv": [7.75, 13, 7, 13.25], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "light_stock",
+			"origin": [8.475, -0.775, 8.875],
+			"scope": 0,
+			"color": 5,
+			"children": [
+				0,
+				1,
+				2,
+				3,
+				{
+					"name": "standard_grip",
+					"origin": [8, -5.55, 8.125],
+					"scope": 0,
+					"color": 6,
+					"children": []
+				}
+			]
+		}
+	]
+}

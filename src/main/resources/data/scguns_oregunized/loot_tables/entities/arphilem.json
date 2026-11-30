@@ -25,7 +25,7 @@
               "function": "minecraft:looting_enchant"
             }
           ],
-          "name": "scguns:gunpowder_dust"
+          "name": "minecraft:gunpowder"
         }
       ],
       "rolls": 1

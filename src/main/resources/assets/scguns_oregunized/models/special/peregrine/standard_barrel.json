@@ -1,0 +1,48 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/peregrine",
+		"particle": "scguns_oregunized:item/peregrine"
+	},
+	"elements": [
+		{
+			"name": "standard_barrel",
+			"from": [7.60094, 4.15, 1.3625],
+			"to": [8.60094, 5.15, 8.3625],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.07594, 4.525, 2.875]},
+			"faces": {
+				"north": {"uv": [6, 1.25, 6.25, 1.5], "texture": "#0"},
+				"east": {"uv": [3.25, 1.25, 5, 1.5], "texture": "#0"},
+				"south": {"uv": [3, 6.75, 3.25, 7], "texture": "#0"},
+				"west": {"uv": [4, 2, 5.75, 2.25], "texture": "#0"},
+				"up": {"uv": [3.5, 5.75, 3.25, 4], "texture": "#0"},
+				"down": {"uv": [3.75, 4, 3.5, 5.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "standard_barrel",
+			"from": [7.29184, 4.02892, 0.88358],
+			"to": [8.64184, 5.37892, 1.38358],
+			"rotation": {"angle": -45, "axis": "z", "origin": [7.91684, 4.62892, 0.85858]},
+			"faces": {
+				"north": {"uv": [6.75, 1.25, 7.125, 1.625], "texture": "#0"},
+				"east": {"uv": [7.75, 4.25, 7.875, 4.625], "texture": "#0"},
+				"south": {"uv": [1.5, 6.75, 1.875, 7.125], "texture": "#0"},
+				"west": {"uv": [4.5, 7.75, 4.625, 8.125], "texture": "#0"},
+				"up": {"uv": [5.875, 7.875, 5.5, 7.75], "texture": "#0"},
+				"down": {"uv": [6.375, 7.75, 6, 7.875], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "standard_barrel",
+			"origin": [8.26287, -2.30233, -1.14767],
+			"scope": 0,
+			"color": 4,
+			"children": [0, 1]
+		}
+	]
+}

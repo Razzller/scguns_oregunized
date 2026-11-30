@@ -10,6 +10,7 @@ import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.razetka.scguns_oregunized.init.ModItems;
 import net.razetka.scguns_oregunized.init.ModTags;
 
 import static net.razetka.scguns_oregunized.init.ModEffects.OVERLOAD;
@@ -34,20 +35,17 @@ public class ElectrumWeaponEventHandler {
     }
 
     private static void attemptAddEffect(Player player) {
-        ItemStack mainHandItem = player.getMainHandItem();
-        ItemStack offHandItem = player.getOffhandItem();
-        MobEffectInstance effect = player.getEffect(MobEffects.MOVEMENT_SPEED);
+        if (player.tickCount % 10 == 0) {
+            ItemStack mainHandItem = player.getMainHandItem();
+            ItemStack offHandItem = player.getOffhandItem();
 
-        boolean isHoldingSpecialItem = isElectrumWeapon(mainHandItem) || isElectrumWeapon(offHandItem);
+            boolean isHoldingSpecialItem = isElectrumWeapon(mainHandItem) || isElectrumWeapon(offHandItem);
 
-        if (isHoldingSpecialItem) {
-            if (isWearingFullSet(player) && isCorrectArmor(player)) {
-                player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, 1, false, false));
+            if (isHoldingSpecialItem) {
+                int amplifier = (isWearingFullSet(player) && isCorrectArmor(player)) ? 1 : 0;
+
+                player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, amplifier, false, false));
             }
-            else {
-                player.addEffect(new MobEffectInstance(OVERLOAD.get(), 20, 0, false, false));
-            } //
-              // Is there a better way to do this? There is. Am I going to fix this? Nah
         }
     }
 
@@ -78,7 +76,7 @@ public class ElectrumWeaponEventHandler {
         ArmorItem helmet = ((ArmorItem)player.getInventory().getArmor(3).getItem());
         OArmorMaterials electrumMaterial = OArmorMaterials.ELECTRUM;
 
-        return helmet.getMaterial() == electrumMaterial &&
+        return (helmet.getMaterial() == electrumMaterial || helmet == ModItems.ELECTRUM_MASK.get()) &&
                 chestplate.getMaterial() == electrumMaterial &&
                 leggings.getMaterial() == electrumMaterial &&
                 boots.getMaterial() == electrumMaterial;

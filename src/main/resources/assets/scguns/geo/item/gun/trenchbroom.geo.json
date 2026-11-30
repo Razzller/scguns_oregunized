@@ -265,8 +265,8 @@
 							}
 						},
 						{
-							"origin": [-0.09534, -1.95, 0.525],
-							"size": [0.19068, 0.1, 0.1],
+							"origin": [-0.1, -1.95, 0.525],
+							"size": [0.2, 0.1, 0.1],
 							"uv": {
 								"north": {"uv": [27, 13], "uv_size": [0.5, 0.5]},
 								"east": {"uv": [14, 27], "uv_size": [0.5, 0.5]},
@@ -367,6 +367,11 @@
 							}
 						}
 					]
+				},
+				{
+					"name": "attachment_bone",
+					"parent": "hatch",
+					"pivot": [-0.00188, -6.57875, 3.44059]
 				},
 				{
 					"name": "grips",
@@ -603,11 +608,6 @@
 					"name": "standard_grip",
 					"parent": "light_stock",
 					"pivot": [0, -3.75, 1.375]
-				},
-				{
-					"name": "attachment_bone",
-					"parent": "gun_body",
-					"pivot": [-0.00188, -6.57875, 3.44059]
 				},
 				{
 					"name": "left_arm",

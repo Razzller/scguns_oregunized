@@ -3,7 +3,7 @@
     "flash": {
       "size": 1.0,
       "yOffset": 4.6,
-      "zOffset": -13.7,
+      "zOffset": -8.5,
       "textureLocation": "muzzle_flash_1"
     }
   },
@@ -34,8 +34,8 @@
     },
     "zoom": {
       "fovModifier": 0.6,
-      "yOffset": 6.8,
-      "zOffset": 1.35
+      "yOffset": 6.95,
+      "zOffset": 1.15
     }
   },
   "projectile": {
@@ -64,15 +64,15 @@
     "emptyMagTimer": 10,
     "maxAmmo": 10,
     "reloadItem": "scguns:gibbs_round",
-    "reloadTimer": 30,
+    "reloadTimer": 80,
     "reloadType": "scguns:mag_fed"
   },
   "sounds": {
     "cock": "scguns:item.pistol.cock",
-    "enchantedFire": "scguns:item.heavier_rifle.fire",
-    "fire": "scguns:item.heavier_rifle.fire",
+    "enchantedFire": "scguns_oregunized:item.canter.fire",
+    "fire": "scguns_oregunized:item.canter.fire",
     "reload": "scguns:item.gauss.reload",
-    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "silencedFire": "scguns_oregunized:item.canter.silenced_fire",
     "flyby": "scguns:bullet.flyby1"
   }
 }

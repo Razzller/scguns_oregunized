@@ -14,7 +14,7 @@
     "rate": 8,
     "speedModifier": 1.0,
     "meleeDamage": 7.0,
-    "meleeReach": 2.5,
+    "meleeReach": 3.5,
     "meleeCooldownTicks": 10,
     "hotBarrelRate": 15,
     "usesCustomMeleeAnimation": true
@@ -69,10 +69,10 @@
   },
   "sounds": {
     "cock": "scguns:item.pistol.cock",
-    "enchantedFire": "scguns:item.bruiser.fire",
-    "fire": "scguns:item.bruiser.fire",
+    "enchantedFire": "scguns_oregunized:item.hermes.fire",
+    "fire": "scguns_oregunized:item.hermes.fire",
     "reload": "scguns:item.gauss.reload",
-    "silencedFire": "scguns:item.bruiser.silenced_fire",
+    "silencedFire": "scguns_oregunized:item.hermes.silenced_fire",
     "flyby": "scguns:bullet.flyby1"
   }
 }

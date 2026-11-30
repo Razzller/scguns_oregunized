@@ -166,22 +166,35 @@ dependencies {
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
     runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
+
     implementation fg.deobf("curse.maven:geckolib-388172:7020955")
     implementation fg.deobf("curse.maven:curios-309927:5367944")
     implementation fg.deobf("curse.maven:scorched-guns-802940:7232063")
+
     implementation fg.deobf("curse.maven:oreganized-769203:7182747")
     implementation fg.deobf("curse.maven:blueprint-382216:6408581")
+
     implementation fg.deobf("curse.maven:better-third-person-435044:4596768")
     implementation fg.deobf("curse.maven:damage-number-998849:7060656")
     implementation fg.deobf("curse.maven:jade-324717:6855440")
     implementation fg.deobf("curse.maven:yungs-api-421850:5769971")
+    implementation fg.deobf("curse.maven:field-guide-1470590:8256236")
+    implementation fg.deobf("curse.maven:advanced-loot-info-1205426:9208463")
+    implementation fg.deobf("curse.maven:advanced-core-info-1661923:9208458")
 
     implementation fg.deobf("curse.maven:worldedit-225608:4586218")
     implementation fg.deobf("curse.maven:construction-wand-399558:4684054") //I need these for building structures
 
-
     implementation fg.deobf("curse.maven:selene-499980:7119907")
     implementation fg.deobf("curse.maven:mmmmmmmmmmmm-225738:6860192")
+
+
+    // C&C, for the Marskrieg Ricoshot pistol
+    implementation fg.deobf("curse.maven:caverns-and-chasms-438005:7858283")
+    implementation fg.deobf("curse.maven:caverns-chasms-ingot-compat-1374190:7879334")
+    implementation fg.deobf("curse.maven:scorched-guns-caverns-chasms-compat-1369675:9389785")
+    implementation fg.deobf("curse.maven:gallery-1173553:6321203")
+
 
     //create
     implementation(fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false })

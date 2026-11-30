@@ -24,12 +24,19 @@ import static net.razetka.scguns_oregunized.common.entity.LeadRoundProjectileEnt
 
 
 public class ThrowingClubEntity extends ThrowableItemProjectile {
+    private boolean dropsOnBlockHit = true;
+
     public ThrowingClubEntity(EntityType<? extends ThrowingClubEntity> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 
     public ThrowingClubEntity(Level pLevel, LivingEntity pShooter) {
         super(ModEntities.THROWING_CLUB.get(), pShooter, pLevel);
+    }
+
+    public ThrowingClubEntity(Level pLevel, LivingEntity pShooter, boolean dropsOnBlockHit) {
+        super(ModEntities.THROWING_CLUB.get(), pShooter, pLevel);
+        this.dropsOnBlockHit = dropsOnBlockHit;
     }
 
     @Override
@@ -40,20 +47,24 @@ public class ThrowingClubEntity extends ThrowableItemProjectile {
     @Override
     protected void onHitEntity(EntityHitResult pResult) {
         super.onHitEntity(pResult);
-        LivingEntity entity = (LivingEntity) pResult.getEntity();
-        entity.hurt(this.damageSources().thrown(this, this.getOwner()), Config.COMMON.mauviteClubDamage.get());
-        entity.addEffect(new MobEffectInstance(OEffects.STUNNING.get(), Config.COMMON.mauviteClubEffectDuration.get(), 0, true, true));
-        entity.knockback(Config.COMMON.mauviteClubKnocbackMultiplier.get(), -Mth.sin(getYRot() *  Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
-
-        spawnParticles(entity, entity.level());
+        if (pResult.getEntity() instanceof LivingEntity livingEntity) {
+            livingEntity.hurt(this.damageSources().thrown(this, this.getOwner()), Config.COMMON.mauviteClubDamage.get());
+            livingEntity.knockback(Config.COMMON.mauviteClubKnocbackMultiplier.get(), -Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
+            spawnParticles(livingEntity, livingEntity.level());
+            if (Config.COMMON.mauviteClubEffectDuration.get() > 0) {
+                livingEntity.addEffect(new MobEffectInstance(OEffects.STUNNING.get(), Config.COMMON.mauviteClubEffectDuration.get(), 0, true, true));
+            }
+        }
     }
 
     @Override
     protected void onHitBlock(BlockHitResult pResult) {
         super.onHitBlock(pResult);
-        ItemEntity itemEntity = new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(ModItems.THROWING_CLUB.get()));
-        itemEntity.setPickUpDelay(10);
-        level().addFreshEntity(itemEntity);
+        if (dropsOnBlockHit) {
+            ItemEntity itemEntity = new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(ModItems.THROWING_CLUB.get()));
+            itemEntity.setPickUpDelay(10);
+            level().addFreshEntity(itemEntity);
+        }
     }
 
     @Override

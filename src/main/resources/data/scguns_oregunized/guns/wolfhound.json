@@ -12,10 +12,12 @@
     "fireMode": "scguns:semi_automatic",
     "gripType": "scguns:one_handed",
     "rate": 3,
-    "meleeDamage": 2.5,
+    "meleeDamage": 3.0,
     "meleeReach": 2.5,
-    "meleeCooldownTicks": 10,
-    "hotBarrelRate": 14
+    "meleeCooldownTicks": 14,
+    "hotBarrelRate": 14,
+    "recoilAdsReduction": 0.5,
+    "usesCustomMeleeAnimation": true
   },
   "modules": {
     "attachments": {
@@ -36,10 +38,12 @@
     }
   },
   "projectile": {
-    "recoilAngle": 3.0,
-    "recoilKick": 1.5,
-    "spread": 2.0,
-    "criticalChance": 0.08,
+    "recoilAngle": 5.0,
+    "recoilKick": 1.75,
+    "alwaysSpread": true,
+    "spread": 1.5,
+    "criticalChance": 0.1,
+    "critDamageMultiplier": 1.2,
     "advantage": "scguns:none",
     "damage": 7.0,
     "armorPen": 2.0,

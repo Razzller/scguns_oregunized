@@ -9,6 +9,7 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegistryObject;
+import net.razetka.scguns_oregunized.ScGunsOregunized;
 import top.ribs.scguns.init.ModCreativeModeTabs;
 import top.ribs.scguns.item.GunItem;
 
@@ -27,8 +28,11 @@ public class CreativeTabEvent {
     public static void populateTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == ModCreativeModeTabs.SCORCHED_GUNS_TAB.getKey()) {
             MutableHashedLinkedMap<ItemStack, CreativeModeTab.TabVisibility> entry = event.getEntries();
-            putGunItemsAfterGun(entry, SHARD_CULLER, JUPITER7, AMPERBREAKER, MACTRICIA, VOLTERSP, HARETROT, CANTER, JACKRABBIT, AVANTRIMA, HERMES, WHIRLWIND);
-            putGunItemsAfterGun(entry, ULTRA_KNIGHT_HAWK, TRENCHBROOM, DUSTER, MEGATHERIUM, NEMESIS, SABRETUSK, APOTHEOSIS, CHIMERA, PROSPECTOR, TIRONE_CONVERSION, TIRONE_SMG, WARTHOG, WOLFHOUND);
+            putGunItemsAfterGun(entry, SHARD_CULLER, NEODYMATH, JUPITER7, AMPERBREAKER, MACTRICIA, VOLTERSP, NANOWATT, HARETROT, AVIAN, CANTER, JACKRABBIT, AVANTRIMA, HERMES, WHIRLWIND);
+            putGunItemsAfterGun(entry, ULTRA_KNIGHT_HAWK, TRENCHBROOM, DUSTER, MEGATHERIUM, NEMESIS, SABRETUSK, ONAGER, FIREFLY, APOTHEOSIS, CHIMERA, PROSPECTOR, SKORPIO, WARTHOG, RIVAL, TIRONE_CONVERSION, TIRONE_SMG, WOLFHOUND);
+            if (ScGunsOregunized.scgunsCnCLoaded) {
+                putGunItemsAfterGun(entry, SKORPIO, MARSKRIEG);
+            }
         }
     }
 

@@ -1,0 +1,93 @@
+{
+  "display": {
+    "flash": {
+      "size": 1.0,
+      "yOffset": 5.35,
+      "zOffset": -3.5,
+      "textureLocation": "muzzle_flash_1"
+    }
+  },
+  "general": {
+    "weaponType": "pistol",
+    "fireMode": "scguns:semi_automatic",
+    "gripType": "scguns:one_handed",
+    "rate": 20,
+    "meleeDamage": 2.5,
+    "meleeCooldownTicks": 10,
+    "meleeReach": 2.5,
+    "hotBarrelRate": 24,
+    "allowAmmoChange": true
+  },
+  "modules": {
+    "attachments": {
+      "scope": {
+        "size": 0.8,
+        "yOffset": 7.05,
+        "zOffset": 3.3
+      },
+      "barrel": {
+        "yOffset": 3.9,
+        "zOffset": -6.1
+      },
+      "stock": {
+        "scale": 0.0
+      }
+    },
+    "zoom": {
+      "fovModifier": 0.6,
+      "yOffset": 5.85,
+      "zOffset": -1.5
+    }
+  },
+  "projectile": {
+    "recoilAngle": 1.0,
+    "recoilKick": 2.0,
+    "spread": 2.0,
+    "alwaysSpread": true,
+    "advantage": "scguns:none",
+    "damage": 6.0,
+    "ejectsCasing": true,
+    "gravity": true,
+    "item": "scguns_oregunized:flare_round",
+    "casingType": "scguns_oregunized:large_mauvite_casing",
+    "casingParticle": "scguns_oregunized:mauvite_casing",
+    "life": 50,
+    "size": 0.05,
+    "speed": 5.0,
+    "trailLengthMultiplier": 2.0,
+    "trailThickness": 0.5
+  },
+  "projectile_1": {
+    "recoilAngle": 1.0,
+    "recoilKick": 0.5,
+    "spread": 2.0,
+    "alwaysSpread": true,
+    "criticalChance": 0.05,
+    "visible": true,
+    "advantage": "scguns:none",
+    "damage": 16.0,
+    "gravity": false,
+    "item": "scguns:microjet",
+    "ejectsCasing": true,
+    "casingType": "scguns:small_iron_casing",
+    "casingParticle": "scguns:iron_casing",
+    "life": 50,
+    "size": 1.0,
+    "speed": 3.6,
+    "trailLengthMultiplier": 2.0
+  },
+  "reloads": {
+    "emptyMagTimer": 45,
+    "maxAmmo": 1,
+    "reloadItem": "scguns:compact_copper_round",
+    "reloadTimer": 30,
+    "reloadType": "scguns:mag_fed"
+  },
+  "sounds": {
+    "cock": "scguns:item.pistol.cock",
+    "enchantedFire": "scguns:item.gyrojet.fire",
+    "fire": "scguns:item.gyrojet.fire",
+    "reload": "scguns:item.gauss.reload",
+    "silencedFire": "scguns:item.gyrojet.fire"
+  }
+}

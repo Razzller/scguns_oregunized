@@ -1,0 +1,47 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "scguns_oregunized:item/skorpio"
+	},
+	"elements": [
+		{
+			"name": "advanced_silencer",
+			"from": [7.35303, 3, -1.1375],
+			"to": [8.85303, 4.5, 3.4375],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.05302, 3.625, 0.375]},
+			"faces": {
+				"north": {"uv": [6, 5.25, 6.375, 5.625], "texture": "#0"},
+				"east": {"uv": [4, 2.5, 5.125, 2.875], "texture": "#0"},
+				"south": {"uv": [5.75, 6, 6.125, 6.375], "texture": "#0"},
+				"west": {"uv": [4, 3, 5.125, 3.375], "texture": "#0"},
+				"up": {"uv": [4.375, 4.625, 4, 3.5], "texture": "#0"},
+				"down": {"uv": [4.625, 0, 4.25, 1.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "advanced_silencer",
+			"from": [7.5298, 3.35, 3.4375],
+			"to": [8.6798, 4.5, 3.9375],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8.22981, 3.725, 0.875]},
+			"faces": {
+				"north": {"uv": [6, 2.25, 6.25, 2.5], "texture": "#0"},
+				"east": {"uv": [6.75, 7.5, 6.875, 7.75], "texture": "#0"},
+				"south": {"uv": [4, 6, 4.25, 6.25], "texture": "#0"},
+				"west": {"uv": [2, 7.75, 2.125, 8], "texture": "#0"},
+				"up": {"uv": [8, 2.125, 7.75, 2], "texture": "#0"},
+				"down": {"uv": [2.5, 7.75, 2.25, 7.875], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "advanced_silencer",
+			"origin": [8.07197, -4.625, 8.9],
+			"scope": 0,
+			"color": 9,
+			"children": [0, 1]
+		}
+	]
+}
